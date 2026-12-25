@@ -59,16 +59,16 @@ def leak(sec, out):
     t_off = sorted(stops)[-2] if len(stops) > 2 else max(stops)  # robust: 2nd longest
     q_est = b.delta_v / t_off * 3600
 
-    fig = frame_base("SİMÜLASYON · GECE KAÇAĞI (00:00–05:00)",
-                     "Kaçak tankı boşaltır, pompa gece boyunca tekrar kalkar")
+    fig = frame_base("SIMULATION · NIGHT LEAK (00:00–05:00)",
+                     "The leak drains the vessel, and the pump restarts all night")
     axes = [fig.add_axes([300 / W, (H - 480) / H, 980 / W, 245 / H]),
             fig.add_axes([300 / W, (H - 835) / H, 980 / W, 245 / H])]
-    names = ["Kaçaksız bina", "Saatte 10 L boru kaçağı olan bina"]
+    names = ["Building without a leak", "Building with a 10 L/h pipe leak"]
     cols = [TEAL, RED]
     lines, fills = [], [None, None]
     for ax, nm, c in zip(axes, names, cols):
         ax.set_xlim(0, 5); ax.set_ylim(2.8, 4.3)
-        ax.set_ylabel("Basınç (bar)")
+        ax.set_ylabel("Pressure (bar)")
         ax.set_title(nm, loc="left", fontsize=19, color=c, weight="bold", pad=8)
         ax.grid(alpha=0.25); ax.spines[["top", "right"]].set_visible(False)
         ax.set_xticks(range(6)); ax.set_xticklabels([f"0{h}:00" for h in range(6)])
@@ -77,10 +77,10 @@ def leak(sec, out):
     sx = 1330 / W
     stat = []
     for i, (y, c) in enumerate([(1 - 300 / H, TEAL), (1 - 650 / H, RED)]):
-        fig.text(sx, y + 0.07, "Pompa kalkışı", fontsize=18, color="#35575B")
+        fig.text(sx, y + 0.07, "Pump starts", fontsize=18, color="#35575B")
         stat.append(fig.text(sx, y - 0.02, "0", fontsize=54, color=c, weight="bold"))
     res = fig.text(sx, 1 - 830 / H, "", fontsize=19, color=INK, weight="bold", linespacing=1.5)
-    leg = fig.text(232 / W, 1 - 903 / H, "Her testere dişi bir pompa kalkışıdır. Bina, tank ve gece kullanımı varsayım (repo: src/sim/leak_sim.py).",
+    leg = fig.text(232 / W, 1 - 903 / H, "Each sawtooth is one pump start. Building, vessel and night use are assumptions (repo: src/sim/leak_sim.py).",
                    fontsize=14, color="#5B7477")
     proc = pipe(out, sec)
     N = int(sec * FPS)
@@ -94,7 +94,7 @@ def leak(sec, out):
             idx = min(int(tcur * 3600), len(d["st"]) - 1)
             stat[i].set_text(str(int(d["st"][idx])))
         if k > N * 0.78:
-            res.set_text(f"Duruş süresi T_off ≈ {t_off/60:.0f} dk\nΔV / T_off ≈ {q_est:.1f} L/sa\n(gerçek: 10 L/sa)")
+            res.set_text(f"Stop time T_off ≈ {t_off/60:.0f} min\nΔV / T_off ≈ {q_est:.1f} L/h\n(true: 10 L/h)")
         fig.canvas.draw()
         proc.stdin.write(fig.canvas.buffer_rgba().tobytes())
     proc.stdin.close(); proc.wait()
@@ -102,12 +102,12 @@ def leak(sec, out):
 
 def tank(sec, out):
     d = json.load(open(f"{REPO}/results/tank_week_trace.json"))
-    keys = ["Şamandıra (hep dolu)", "Sabit takvim (kurulumda girilen)", "NABIZ (taban 18 sa)"]
-    labels = ["Şamandıra (hep dolu)", "Sabit takvim", "NABIZ"]
+    keys = ["Float valve (always full)", "Fixed schedule (set at installation)", "NABIZ (18 h base)"]
+    labels = ["Float valve (always full)", "Fixed schedule", "NABIZ"]
     cols = [RED, AMB, TEAL]
     h = np.arange(168)
     sup = np.array(d["supply_on"])
-    fig = frame_base("SİMÜLASYON · TAZE DEPO", "Takvim değişince sabit kural çöker, NABIZ uyum sağlar")
+    fig = frame_base("SIMULATION · FRESH TANK", "When the schedule changes, the fixed rule breaks down and NABIZ adapts")
     a1 = fig.add_axes([300 / W, (H - 530) / H, 1372 / W, 310 / H])
     a2 = fig.add_axes([300 / W, (H - 845) / H, 1372 / W, 240 / H], sharex=a1)
     for a in (a1, a2):
@@ -118,15 +118,15 @@ def tank(sec, out):
         ends = np.flatnonzero(np.diff(np.r_[off.astype(int), 0]) == -1)
         for s, e in zip(starts, ends):
             a.axvspan(s, e + 1, color=RED, alpha=0.09, lw=0)
-    a1.set_ylim(0, 10.8); a1.set_ylabel("Depo (m³)")
-    a2.set_ylim(0, 55); a2.set_ylabel("Su yaşı (saat)")
-    a2.set_xticks(range(0, 169, 24)); a2.set_xticklabels([f"Gün {i+1}" for i in range(8)])
+    a1.set_ylim(0, 10.8); a1.set_ylabel("Tank (m³)")
+    a2.set_ylim(0, 55); a2.set_ylabel("Water age (h)")
+    a2.set_xticks(range(0, 169, 24)); a2.set_xticklabels([f"Day {i+1}" for i in range(8)])
     plt.setp(a1.get_xticklabels(), visible=False)
     L1 = [a1.plot([], [], color=c, lw=2.6, label=l)[0] for c, l in zip(cols, labels)]
     L2 = [a2.plot([], [], color=c, lw=2.6)[0] for c in cols]
     a1.legend(loc="upper left", ncol=3, frameon=True, fontsize=16, bbox_to_anchor=(0, 1.16))
-    fig.text(1672 / W, 1 - 205 / H, "Kırmızı bant: şebekede su yok", fontsize=15, color=RED, ha="right")
-    fig.text(232 / W, 1 - 903 / H, "Kesinti takvimi her gün 08–22 olduktan sonraki bir hafta. Senaryo ve bina varsayım (repo: src/sim/tank_sim.py).",
+    fig.text(1672 / W, 1 - 205 / H, "Red band: no mains water", fontsize=15, color=RED, ha="right")
+    fig.text(232 / W, 1 - 903 / H, "One week after cuts became daily, 08–22. Scenario and building are assumptions (repo: src/sim/tank_sim.py).",
              fontsize=14, color="#5B7477")
     proc = pipe(out, sec)
     N = int(sec * FPS)

@@ -60,16 +60,16 @@
     ]
   },
   "type_accuracy_robustness": {
-    "boru N1=1.0": {
-      "acc": 0.967,
-      "n": 30
-    },
-    "rezervuar 0.3 L": {
+    "cistern 0.3 L": {
       "acc": 0.633,
       "n": 30
     },
-    "rezervuar 0.8 L": {
+    "cistern 0.8 L": {
       "acc": 1.0,
+      "n": 30
+    },
+    "pipe N1=1.0": {
+      "acc": 0.967,
       "n": 30
     }
   },

@@ -1,189 +1,189 @@
-# Fikir Havuzu v2: problemden başlayarak
+# Idea Pool v2: starting from the problem
 
-**Ana kriter:** Jüri en çok özgünlüğe bakacak.
-- P1 (SKAB ile pompa anomali tespiti, bkz. `idea-pool.md`) teknik yedek olarak kalıyor.
-- Linklerin hepsi 2026-11-17'de açılıp doğrulandı. Açamadığım kaynaklar "doğrulanamadı" diye işaretli.
-- `#n` numaraları `docs/datasets.md`'deki kaynakları gösteriyor.
+**Main criterion:** The jury will look most at originality.
+- P1 (pump anomaly detection with SKAB, see `idea-pool.md`) stays as a technical backup.
+- All links were opened and verified on 2026-11-17. Sources I could not open are marked "could not be verified".
+- `#n` numbers refer to the sources in `docs/datasets.md`.
 
-**Puanların anlamı:**
-- **Özgünlük (1–5):** Arama sonuçlarında ne kadar benzer çalışma veya ürün çıktığına göre verildi. 5, benzerini bulamadım demek. "Bulamadım", hiç yok anlamına gelmiyor.
-- **Wilo bağı:**
-  - Doğrudan: fikir, pompanın kendi verisini ya da kontrolünü kullanıyor.
-  - Dolaylı: fikir pompa işletmesini etkiliyor.
-- **Demo (1–5):** 3 günde çalışan bir demo çıkarılabilir mi.
+**What the scores mean:**
+- **Originality (1–5):** Based on how many similar studies or products appeared in the search results. 5 means I found nothing similar. "I found nothing" does not mean nothing exists.
+- **Link to Wilo:**
+  - Direct: the idea uses the pump's own data or control.
+  - Indirect: the idea affects pump operation.
+- **Demo (1–5):** Can a working demo be built in 3 days?
 
 ---
 
-## 1. Türkiye'de gerçek ama gözden kaçan su problemleri
+## 1. Real but overlooked water problems in Türkiye
 
-| # | Problem | Kanıt |
+| # | Problem | Evidence |
 |---|---|---|
-| T1 | **Şebekedeki su kaybı yasal hedefin çok üstünde.** *(Güncelleme 2026-11-17: %46 TÜİK bülteninden doğrulanamadı. Resmi rakam Bakanlık'ın %33,54 su kaybı oranı, bkz. `v1-validation.md` c.)* Faturalanamayan su 2024'te %46 (2023'te %47.9). Bu oran 1,391 belediyeyi kapsayan TÜİK anketine dayanıyor. Yasal hedef ise büyükşehir ve il belediyeleri için 2023'e kadar en fazla %30, 2028'e kadar en fazla %25. | %46: TÜİK 2024 verisine atıf yapan bir köşe yazısı, TÜİK bülteninin kendisini açamadım ([İstiklal, 22.09.2025](https://www.istiklal.com.tr/yazarlar/kentsel-su-sisteminde-kayip-ve-kacaklari-1063570h)). Hedefler: [Tarım ve Orman Bakanlığı Genelge 2021/47](https://www.tarimorman.gov.tr/Duyuru/1461/Icme-Suyu-Sistemlerinde-Su-Kayiplarinin-Azaltilmasina-Yonelik-Is-Termin-Plani-Genelgesi-Yururluge-Girmistir) |
-| T2 | **Apartman içi kaçaklar sahipsiz kalıyor.** Hidrofor tesisatı ortak alan sayılabiliyor. Kaçağın ortak mı yoksa daireye ait tesisattan mı geldiği önce belirlenmeli. Anlaşmazlıkta mahkeme yoluyla bilirkişi incelemesine gidiliyor. | [FFK Partner Hukuk, 2026 rehberi](https://www.ffkpartnerhukuk.com.tr/apartmanda-surekli-su-kacagi-sorunundan-yonetim-sorumlu-mudur-2026-guncel-rehber/) |
-| T3 | **Pompalar elektriğin pahalı saatlerinde çalışıyor.** Çok zamanlı tarifede saat dilimleri: gündüz 06–17, puant 17–22, gece 22–06. Nisan 2022 mesken fiyatlarına göre puant fiyatı gece fiyatının ~2.33 katı (hesaplama bana ait). Aynı haber, "gece tüketiminin de artık yüksek kademeden fiyatlandırıldığını" yazıyor. | [Türkiye Gazetesi, 21.04.2022](https://www.turkiyegazetesi.com.tr/ekonomi/tek-zamanli-tarife-ile-faturanizi-dusurebilirsiniz-850959). Fiyatlar eski, güncel EPDK tablosunu doğrulayamadım. |
-| T4 | **Kentsel ani sel ve kanalizasyon taşması.** 4 Temmuz 2026'da İstanbul'da sağanak oldu. Kağıthane'de rögarlar taştı ve bir kanalizasyon borusu patladı. Zincirlikuyu alt geçidi su doldu, Üsküdar Sahaflar Çarşısı yaklaşık 1 m su altında kaldı. | [Gazete Oksijen, 04.07.2026](https://gazeteoksijen.com/turkiye/istanbulda-saganak-etkili-oluyor-caddeler-su-icinde-kaldi-trafik-durdu-281275) |
-| T5 | **Kuraklık nedeniyle dönüşümlü kesinti.** İzmir'de 6 Ağustos 2025 ile 6 Şubat 2026 arasında 23:00–05:00 saatlerinde dönüşümlü kesinti yapıldı, 13 ilçe etkilendi. Tahtalı Barajı'nın aktif doluluğu 30 Aralık 2025'te %0.13'e düştü. | [İZSU, 06.02.2026](https://izsu.gov.tr/haberler/tahtali-yukselise-gecti-gece-kesintileri-sona-erdi), [BirGün, 06.08.2025](https://www.birgun.net/haber/izmirde-su-krizi-11-ilcede-uygulanacak-donusumlu-su-kesintisi-ne-zaman-basliyor-643774) |
-| T6 | **Konya'da yeraltı suyu çöküşü ve obruklar.** Bazı bölgelerde bir yılda 7–10 m, kimi yerlerde 20 m'nin üzerinde düşüş görüldü. 1 m'den derin kayıtlı obruk sayısı 604. | [Habertürk, 19.08.2024 (Prof. Dr. Fetullah Arık)](https://www.haberturk.com/uzmani-uyardi-iste-obrugun-belirtileri-3712664) |
-| T7 | **Depremden sonra şebeke kör kalıyor.** Hatay'da belediye "akut içme suyu probleminin artarak sürdüğünü" açıkladı ve analizler bitene kadar şebeke suyunun içilmemesini önerdi. Sağlık Bakanı da şebeke suyunun içme suyu olarak kullanılmamasını söyledi. | [Yetkin Report, 04.03.2023](https://yetkinreport.com/2023/03/04/hatayda-icme-suyu-problemi-buyuyor/), [Cumhuriyet, 22.02.2023](https://www.cumhuriyet.com.tr/turkiye/bakan-kocadan-deprem-bolgesi-icin-sebeke-suyu-uyarisi-asla-icme-suyu-olarak-kullanmayin-2054270) |
+| T1 | **Water loss in the network is far above the legal target.** *(Update 2026-11-17: 46% could not be confirmed from the TÜİK bulletin. The official figure is the Ministry's 33.54% water loss rate, see `v1-validation.md` c.)* Non-revenue water was 46% in 2024 (47.9% in 2023). The rate is based on a TÜİK survey covering 1,391 municipalities. The legal target for metropolitan and provincial municipalities is at most 30% by 2023 and at most 25% by 2028. | 46%: a newspaper column citing TÜİK 2024 data; I could not open the TÜİK bulletin itself ([İstiklal, 22.09.2025](https://www.istiklal.com.tr/yazarlar/kentsel-su-sisteminde-kayip-ve-kacaklari-1063570h)). Targets: [Ministry of Agriculture and Forestry Circular 2021/47](https://www.tarimorman.gov.tr/Duyuru/1461/Icme-Suyu-Sistemlerinde-Su-Kayiplarinin-Azaltilmasina-Yonelik-Is-Termin-Plani-Genelgesi-Yururluge-Girmistir) |
+| T2 | **Nobody owns leaks inside apartment buildings.** Booster pump plumbing can count as a common area. It must first be established whether the leak comes from common or apartment plumbing. Disputes go to court for an expert examination. | [FFK Partner Hukuk, 2026 guide](https://www.ffkpartnerhukuk.com.tr/apartmanda-surekli-su-kacagi-sorunundan-yonetim-sorumlu-mudur-2026-guncel-rehber/) |
+| T3 | **Pumps run in the expensive electricity hours.** Time bands of the multi-rate tariff: day 06–17, peak 17–22, night 22–06. At April 2022 residential prices, the peak price is ~2.33 times the night price (my calculation). The same article says night consumption is now also priced at the higher tier. | [Türkiye Gazetesi, 21.04.2022](https://www.turkiyegazetesi.com.tr/ekonomi/tek-zamanli-tarife-ile-faturanizi-dusurebilirsiniz-850959). The prices are old; I could not verify the current EPDK table. |
+| T4 | **Urban flash floods and sewer overflows.** On 4 July 2026 there was a downpour in Istanbul. Manholes overflowed and a sewer pipe burst in Kağıthane. The Zincirlikuyu underpass filled with water, and the Üsküdar Sahaflar Bazaar was under about 1 m of water. | [Gazete Oksijen, 04.07.2026](https://gazeteoksijen.com/turkiye/istanbulda-saganak-etkili-oluyor-caddeler-su-icinde-kaldi-trafik-durdu-281275) |
+| T5 | **Rotating cuts because of drought.** In İzmir there were rotating cuts between 23:00 and 05:00 from 6 August 2025 to 6 February 2026, affecting 13 districts. The active level of the Tahtalı Dam fell to 0.13% on 30 December 2025. | [İZSU, 06.02.2026](https://izsu.gov.tr/haberler/tahtali-yukselise-gecti-gece-kesintileri-sona-erdi), [BirGün, 06.08.2025](https://www.birgun.net/haber/izmirde-su-krizi-11-ilcede-uygulanacak-donusumlu-su-kesintisi-ne-zaman-basliyor-643774) |
+| T6 | **Falling groundwater and sinkholes in Konya.** In some areas the level dropped 7–10 m in a year, in places more than 20 m. There are 604 recorded sinkholes deeper than 1 m. | [Habertürk, 19.08.2024 (Prof. Dr. Fetullah Arık)](https://www.haberturk.com/uzmani-uyardi-iste-obrugun-belirtileri-3712664) |
+| T7 | **After an earthquake the network goes blind.** In Hatay the municipality announced that the acute drinking water problem was still growing and advised people not to drink tap water until the analyses were finished. The Minister of Health also said tap water should not be used for drinking. | [Yetkin Report, 04.03.2023](https://yetkinreport.com/2023/03/04/hatayda-icme-suyu-problemi-buyuyor/), [Cumhuriyet, 22.02.2023](https://www.cumhuriyet.com.tr/turkiye/bakan-kocadan-deprem-bolgesi-icin-sebeke-suyu-uyarisi-asla-icme-suyu-olarak-kullanmayin-2054270) |
 
 ---
 
-## 2. Fikirler
+## 2. Ideas
 
-### V1. Hidrofor bir kaçak sensörü olarak (yön a)
-- **Problem:** T2 ve T1. Apartmanlardaki gizli kaçaklar fatura gelene kadar fark edilmiyor. Fark edildikten sonra da kaçağın kaynağı tartışmalı oluyor.
-- **Fikir:** Ek bir sensör takmadan, pompanın kendi davranışından gece kaçağının debisini (L/h) tahmin etmek.
-  - **Basınç anahtarlı (sabit hızlı) hidroforlarda** bakılacak sinyaller: gece kalkış sayısı, duruş aralıkları, çalışma süresi ve motor akımı.
-  - **Frekans konvertörlü (VFD) ünitelerde** pompa sürekli düşük hızda çalıştığı için aç-kapa döngüsü olmuyor. Bunun yerine gece minimum güç ve frekans seviyesine bakılır.
-- **Neden özgün:**
-  - Benzeri var: [Grundfos SCALA](https://grundfos.com/uk/learn/research-and-insights/operational-risks-in-a-pressure-boosting-system) ev tipi booster pompasının bir "anti-cycling" özelliği var. Küçük bir kaçak ya da açık kalmış bir musluk algılayınca pompayı durduruyor.
-  - Fark 1: SCALA tek bir evde kaçağı algılayıp pompayı kapatıyor. Bizim fikir **çok daireli bir binada kaçağın debisini sayısal olarak tahmin ediyor**, gece kullanımını kaçaktan ayırıyor ve yöneticiye kanıt niteliğinde bir rapor veriyor.
-  - Fark 2: Kaçağın pompa döngüsünden nicel olarak tahmin edildiği bağımsız bir akademik çalışma bulamadım. Bulduğum kaynaklar üretici ve tesisatçı yazılarıydı.
-  - **Özgünlük: 4.**
-- **Veri:** Sentetik fizik simülasyonu (Python, ~150 satır).
-  - **Basınç tankı:** Boyle yasasıyla modellenir.
-  - **Pompa:** Pompa eğrisi H(Q), basınç anahtarı ya da VFD için PI kontrol.
-  - **Talep:** N daire, günün saatine göre Poisson dağılımlı musluk açma olayları.
-  - **Kaçak:** Sabit küçük bir debi. Etiketler bilindiği için doğruluk ölçülebilir.
-  - **Akım:** Hidrolik güç / verimden hesaplanır.
-  - Parametreler gerçek bir binadan değil, benim varsayımlarım.
-- **AI yöntemi:**
-  - Her gece için özellik çıkarımı (02–05 penceresi): döngü istatistikleri, minimum güç.
-  - Gradient boosting ile kaçak debisi regresyonu.
-  - Sahada etiket olmayacağı için her binanın kendi geçmişine göre değişim noktası (changepoint) tespiti.
-- **Wilo bağı: Doğrudan.** [Wilo-SiBoost Smart Helix VE](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2) konut binaları için tasarlanmış. Her pompada frekans konvertörü ve basma tarafında 4–20 mA basınç sensörü var. Tek pompalı küçük hidroforlar için genel pompa.
-- **Metrik:**
-  - Sabit yanlış alarm oranında (örn. ayda en fazla 1) tespit edilebilen en küçük kaçak (L/h).
-  - Kaçak debisi tahmininde MAE (L/h).
-  - Kaçak başladıktan sonra tespite kadar geçen gece sayısı.
-- **Demo: 4.** Fizik basit ve senin elektrik-elektronik bilginle örtüşüyor. Streamlit'te "kaçak kaydırıcısı → gece imzası değişiyor" gösterimi etkileyici olur.
-- **Riskler:**
-  - "Ek donanım yok" iddiası, kontrol ünitesinin verisine erişilebiliyorsa geçerli. SiBoost'un dışarıya veri verip vermediğini doğrulamadım. Erişilemiyorsa akım pensi gibi basit bir sensör gerekir.
-  - Gece meşru kullanımı (sifon, yaşlı sakinler) kaçakla karışabilir.
+### V1. The booster pump as a leak sensor (direction a)
+- **Problem:** T2 and T1. Hidden leaks in apartment buildings go unnoticed until the bill arrives. Even then, the source of the leak is disputed.
+- **Idea:** Estimate the flow of a night leak (L/h) from the pump's own behaviour, without adding a sensor.
+  - **With pressure-switch (fixed-speed) pumps**, the signals are: number of starts at night, stop intervals, run time and motor current.
+  - **In units with a frequency converter (VFD)**, the pump runs continuously at low speed, so there is no on-off cycle. Instead, look at the minimum power and frequency level at night.
+- **Why it is original:**
+  - Something similar exists: the home booster pump [Grundfos SCALA](https://grundfos.com/uk/learn/research-and-insights/operational-risks-in-a-pressure-boosting-system) has an "anti-cycling" feature. It stops the pump when it detects a small leak or a tap left open.
+  - Difference 1: SCALA detects a leak in a single home and switches the pump off. Our idea **estimates the leak flow numerically in a building with many apartments**, separates night use from the leak and gives the manager a report that can serve as evidence.
+  - Difference 2: I found no independent academic study that estimates the leak quantitatively from the pump cycle. The sources I found were texts by manufacturers and plumbers.
+  - **Originality: 4.**
+- **Data:** Synthetic physics simulation (Python, ~150 lines).
+  - **Pressure vessel:** Modelled with Boyle's law.
+  - **Pump:** Pump curve H(Q), with a pressure switch or PI control for a VFD.
+  - **Demand:** N apartments, with Poisson-distributed tap events by time of day.
+  - **Leak:** A small constant flow. The labels are known, so accuracy can be measured.
+  - **Current:** Computed from hydraulic power / efficiency.
+  - The parameters are my assumptions, not from a real building.
+- **AI method:**
+  - Feature extraction for each night (02–05 window): cycle statistics, minimum power.
+  - Regression of the leak flow with gradient boosting.
+  - Since there are no labels in the field, changepoint detection against each building's own history.
+- **Link to Wilo: Direct.** [Wilo-SiBoost Smart Helix VE](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2) is designed for residential buildings. Each pump has a frequency converter, and there is a 4–20 mA pressure sensor on the discharge side. Generic pump for small single-pump units.
+- **Metric:**
+  - Smallest detectable leak (L/h) at a fixed false alarm rate (e.g. at most 1 a month).
+  - MAE of the leak flow estimate (L/h).
+  - Number of nights from the start of the leak to detection.
+- **Demo: 4.** The physics is simple and suits an electrical-electronics background. Showing "leak slider → the night signature changes" in Streamlit would be impressive.
+- **Risks:**
+  - The claim "no extra hardware" holds only if the control unit's data is accessible. I did not verify whether SiBoost exposes data. If not, a simple sensor such as a current clamp is needed.
+  - Legitimate night use (flushes, elderly residents) can be mistaken for a leak.
 
-### V2. Su deposunu batarya gibi kullanmak (yön b)
-- **Problem:** T3. Depo dolumu tarifeden bağımsız yapılıyor, pompalar puant saatlerinde de çalışıyor.
-- **Fikir:** Talep tahmini ile çok zamanlı tarifeye göre bir pompa takvimi optimizasyonunu birleştirmek: depo gece dolsun, puantta pompa mümkün olduğunca dursun.
-- **Neden özgün:**
-  - Şebeke ölçeğinde **ticari ürünler var**. Örneğin [SUEZ Aquadvanced](https://suez.com/en/uk/water-network-management/real-time-management-and-optimisation/real-time-energy-management) "spot fiyat dahil her tarifeyi yönetebildiğini" söylüyor.
-  - Aramada çok sayıda akademik LP/MILP çalışması da çıktı (tam metinlerini açmadım).
-  - Özgün olabilecek tek açı **apartman ölçeği** (çatı deposu ve hidrofor). Bu ölçekte benzer çalışma aramadım, bilmiyorum.
-  - **Özgünlük: 2** (şebeke ölçeğinde) / **3?** (bina ölçeğinde).
-- **Veri:**
-  - Günlük talep seviyesi için #10 (İBB günlük tüketim).
-  - Saatlik profil sentetik olacak, çünkü `datasets.md`'de saatlik talep verisi yok.
-  - Depo ve pompa modeli için #2 WNTR ya da basit bir kütle dengesi.
-- **AI yöntemi:** Gradient boosting ile talep tahmini, ardından MILP ile pompa takvimi (PuLP veya scipy). Tahmin belirsizliği için güvenlik payı bırakılır.
-- **Wilo bağı: Doğrudan.** SiBoost Smart Helix VE'deki frekans konvertörlü pompalar ve [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) (sayfasında belediye şebekesi ve basınçlandırma kullanımı geçiyor).
-- **Metrik:**
-  - Günlük enerji maliyeti (TL). Karşılaştırma: "depo seviyesi düşünce pompala" kuralı.
-  - Depo minimum seviye ihlali sayısı 0 olmalı.
-  - Puant saatlerinde pompalanan su (m³).
+### V2. Using the water tank as a battery (direction b)
+- **Problem:** T3. Tanks are filled regardless of the tariff, and pumps also run in peak hours.
+- **Idea:** Combine a demand forecast with pump scheduling for the multi-rate tariff: fill the tank at night and keep the pump off as much as possible at peak.
+- **Why it is original:**
+  - At network scale **there are commercial products**. For example, [SUEZ Aquadvanced](https://suez.com/en/uk/water-network-management/real-time-management-and-optimisation/real-time-energy-management) says it can handle any tariff, including spot prices.
+  - The search also returned many academic LP/MILP studies (I did not open the full texts).
+  - The only angle that could be original is the **apartment scale** (roof tank and booster pump). I did not search for similar work at this scale; unknown.
+  - **Originality: 2** (network scale) / **3?** (building scale).
+- **Data:**
+  - #10 (İBB daily consumption) for the daily demand level.
+  - The hourly profile will be synthetic, because `datasets.md` has no hourly demand data.
+  - #2 WNTR or a simple mass balance for the tank and pump model.
+- **AI method:** Demand forecast with gradient boosting, then a pump schedule with MILP (PuLP or scipy). A safety margin is kept for forecast uncertainty.
+- **Link to Wilo: Direct.** The frequency-converter pumps in SiBoost Smart Helix VE, and [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) (its page mentions municipal network and boosting use).
+- **Metric:**
+  - Daily energy cost (TL). Comparison: the rule "pump when the tank level falls".
+  - Violations of the minimum tank level must be 0.
+  - Water pumped in peak hours (m³).
 - **Demo: 4.**
-- **Riskler:**
-  - Tarife fiyatları 2022'den kalma.
-  - Meskende gece fiyatı avantajı kalmamış olabilir (T3).
-  - İBB serileri **2024'te bitiyor**.
-  - Saatlik profil sentetik.
+- **Risks:**
+  - The tariff prices are from 2022.
+  - The night price advantage for homes may no longer exist (T3).
+  - The İBB series **end in 2024**.
+  - The hourly profile is synthetic.
 
-### V3. Yağış tahminiyle terfi istasyonu kuyusunu önceden boşaltmak (yön c)
-- **Problem:** T4. Islak kuyu pompaları seviyeye tepki vererek çalışıyor. Sağanak başladığında kuyu zaten dolu olduğu için taşma ve rögar taşması oluyor.
-- **Fikir:** Yağış tahmini, her kuyu için ayrı bir "önceden boşaltma" kararını tetikliyor. Kuru hava dönemindeki normal debi de tahmin edilerek kuyunun gereksiz yere boş kalması önleniyor.
-- **Neden özgün:**
-  - **Benzeri var.** [Icke ve ark., 2017 (DWES)](https://dwes.copernicus.org/articles/10/69/2017/) Hollanda'daki Bennekom atıksu arıtma tesisinde yağış ve kuru hava debisi tahminiyle prediktif kontrol uyguladı ve ön arıtmayı atlayan (bypass) hacmin yaklaşık %50'sinin önlenebileceğini gösterdi.
-  - Fark: Bu çalışma tesis girişini merkezî olarak kontrol ediyor. Bizim fikir **istasyon bazında**, pompanın kendi verisi ve herkese açık yağış tahminiyle çalışıyor ve Türkiye bağlamında.
-  - **Özgünlük: 3.**
-- **Veri:** #8 SWMM/pyswmm ile ıslak kuyu, toplama alanı ve pompa modeli. Gerçekçi yağış serisi için #10 (İBB baraj yağışları).
-- **AI yöntemi:**
-  - Yağıştan kuyuya gelecek debinin tahmini (gradient boosting).
-  - Basit model öngörülü kontrol (MPC) ya da kural tabanlı ön boşaltma.
-  - pyswmm ile kapalı döngü test.
-- **Wilo bağı: Doğrudan.**
-  - [Wilo-Rexa SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) harici Wilo-EFC ile hız kontrollü çalışıyor.
-  - [Wilo-Rexa SUPRA](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0) DDI üzerinden ModBus/TCP ve OPC UA destekliyor.
-- **Metrik:** Taşma hacmi (m³), pik pompa gücü (kW) ve pompa kalkış sayısı. Karşılaştırma: klasik seviye kontrolü.
-- **Demo: 3.** SWMM ıslak kuyu modelini sıfırdan kurmak gerekiyor.
-- **Riskler:**
-  - #10 **2024'te bitiyor**.
-  - Model sentetik.
-  - Tahmin yanlışsa kuyu boşuna boşaltılır ve fazladan enerji harcanır. Bu durum metrikte ayrıca gösterilmeli.
+### V3. Emptying the lift station well in advance using rainfall forecasts (direction c)
+- **Problem:** T4. Wet well pumps react to the level. When a downpour starts the well is already full, causing overflows and flooded manholes.
+- **Idea:** A rainfall forecast triggers a separate "pre-emptying" decision for each well. The normal dry-weather flow is also forecast, so that the well is not left empty unnecessarily.
+- **Why it is original:**
+  - **Something similar exists.** [Icke et al., 2017 (DWES)](https://dwes.copernicus.org/articles/10/69/2017/) applied predictive control with rainfall and dry-weather flow forecasts at the Bennekom wastewater treatment plant in the Netherlands and showed that about 50% of the volume bypassing pre-treatment could be avoided.
+  - Difference: that study controls the plant inlet centrally. Our idea works **per station**, with the pump's own data and publicly available rainfall forecasts, in the Turkish context.
+  - **Originality: 3.**
+- **Data:** Wet well, catchment and pump model with #8 SWMM/pyswmm. #10 (İBB dam rainfall) for a realistic rainfall series.
+- **AI method:**
+  - Forecast of the flow into the well from rainfall (gradient boosting).
+  - Simple model predictive control (MPC) or rule-based pre-emptying.
+  - Closed-loop test with pyswmm.
+- **Link to Wilo: Direct.**
+  - [Wilo-Rexa SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) runs with speed control through an external Wilo-EFC.
+  - [Wilo-Rexa SUPRA](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0) supports ModBus/TCP and OPC UA via DDI.
+- **Metric:** Overflow volume (m³), peak pump power (kW) and number of pump starts. Comparison: conventional level control.
+- **Demo: 3.** The SWMM wet well model must be built from scratch.
+- **Risks:**
+  - #10 **ends in 2024**.
+  - The model is synthetic.
+  - If the forecast is wrong, the well is emptied for nothing and extra energy is spent. The metric must show this separately.
 
-### V4. Kuyu pompası bir akifer sensörü olarak (yeni yön)
-- **Problem:** T6. Yeraltı suyu seviyesi hızla düşüyor ama binlerce sulama kuyusunun büyük çoğunluğunda seviye ölçülmüyor.
-- **Fikir:** Kuyu pompasının akım, gerilim ve (varsa) frekans verisinden **dinamik su seviyesini** tahmin etmek.
-  - Seviye düştükçe basma yüksekliği artar, pompanın çalışma noktası kayar ve güç ile debi değişir.
-  - Ek sensör gerekmez. Bütün kuyulardan toplanan veri bölgesel bir "akifer haritası" verir.
-- **Neden özgün:**
-  - Aramada motor akımından kuyu seviyesini çıkaran bir ABD patenti ("Non-invasive well level monitoring", US 12066313) ve bir IoT kuyu izleme çalışması çıktı. İkisini de açıp doğrulayamadım.
-  - Konya ölçeğinde, pompa filosunu ortak bir sensör ağı olarak kullanan bir çalışma bulamadım.
-  - **Özgünlük: 4** (patent doğrulanırsa 3'e iner).
-- **Veri:** Sentetik gri-kutu model. Bileşenler:
-  - **Pompa:** Pompa eğrisi H(Q) ve hız değişimi için afinite yasaları.
-  - **Motor:** Motor verimi.
-  - **Kuyu seviyesi:** Yıllık düşüş trendi, mevsimsellik ve pompalama sırasındaki düşüm (drawdown).
-  - Parametreler varsayım. T6'daki gerçek düşüş değerleri senaryo aralığı olarak kullanılabilir.
-- **AI yöntemi:**
-  - Fizik bilgili regresyon: pompa eğrisi parametreleri öğrenilir.
-  - Seviye trendi için Kalman filtresi.
-  - Karşılaştırma için sadece veriye dayalı gradient boosting.
-- **Wilo bağı: Doğrudan.** [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) ham su alma ve kuyu pompası, sayfasında tarım ve sulama kullanımı da geçiyor. Ürün sayfasında izleme seçeneği geçmediği için bu fikir doğrudan bir **eksikliği dolduruyor**.
-- **Metrik:** Dinamik seviye tahmininde MAE (m), yıllık düşüş trendi hatası (m/yıl) ve pompa aşınması gibi karıştırıcı etkiler altında sağlamlık.
-- **Demo: 4.** Fizik basit ve senin elektrik-elektronik bilginle örtüşüyor. Harita ile zaman serisi görselleştirmesi güçlü bir sunum çıkarır.
-- **Riskler:**
-  - Kum, aşınma ve filtre tıkanması da akımı değiştirir. Seviye etkisini bunlardan ayırmak için dönemsel bir manuel seviye ölçümüyle kalibrasyon gerekebilir.
-  - Gerçek veriyle doğrulanmamış olacak.
+### V4. The well pump as an aquifer sensor (new direction)
+- **Problem:** T6. The groundwater level is falling fast, but the level is not measured in most of the thousands of irrigation wells.
+- **Idea:** Estimate the **dynamic water level** from the well pump's current, voltage and (if available) frequency.
+  - As the level falls, the head rises, the pump's operating point shifts and its power and flow change.
+  - No extra sensor is needed. Data collected from all wells gives a regional "aquifer map".
+- **Why it is original:**
+  - The search returned a US patent that derives well level from motor current ("Non-invasive well level monitoring", US 12066313) and an IoT well monitoring study. I could not open and verify either.
+  - I found no study at the scale of Konya that uses a fleet of pumps as a shared sensor network.
+  - **Originality: 4** (falls to 3 if the patent is confirmed).
+- **Data:** Synthetic grey-box model. Components:
+  - **Pump:** Pump curve H(Q) and affinity laws for speed changes.
+  - **Motor:** Motor efficiency.
+  - **Well level:** Yearly downward trend, seasonality and drawdown during pumping.
+  - The parameters are assumptions. The real drops in T6 can be used as the scenario range.
+- **AI method:**
+  - Physics-informed regression: the pump curve parameters are learned.
+  - Kalman filter for the level trend.
+  - Purely data-driven gradient boosting for comparison.
+- **Link to Wilo: Direct.** [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) is a raw water intake and well pump, and its page mentions agriculture and irrigation. The product page mentions no monitoring option, so this idea directly **fills a gap**.
+- **Metric:** MAE of the dynamic level estimate (m), error in the yearly trend (m/year) and robustness against confounders such as pump wear.
+- **Demo: 4.** The physics is simple and suits an electrical-electronics background. A map with time series would make a strong presentation.
+- **Risks:**
+  - Sand, wear and filter clogging also change the current. Separating the effect of the level may require calibration with periodic manual measurements.
+  - It will not be validated with real data.
 
-### V5. Deprem sonrası hasarlı bölgeyi hızla bulmak ve önceliklendirmek (yeni yön)
-- **Problem:** T7. Depremden sonra şebekenin neresinin hasarlı olduğu bilinmiyor. Su verilmeye devam ettikçe hem su kaçıyor hem de kirlenme riski büyüyor.
-- **Fikir:** Az sayıdaki basınç sensörü ile pompa istasyonlarının debi ve güç verisinden hasarlı bölgeleri dakikalar içinde sıralamak. Ardından hangi vanaların kapatılacağına ve hangi pompaların çalışacağına karar vermek.
-- **Neden özgün:**
-  - [WNTR'de deprem modülü](https://usepa.github.io/WNTR/disaster_models.html) var: PGA, PGV, onarım oranı, kırılganlık (fragility) eğrileri.
-  - Derin öğrenmeyle afet sonrası onarım sıralaması üzerine çalışmalar var, örneğin [Alemzadeh ve ark., 2020](https://arxiv.org/abs/2007.05880). Bu çalışma birbirine bağımlı altyapılar üzerine, doğrudan su şebekesi değil.
-  - Aramada su şebekesi için GNN veya DRL ile onarım sıralaması çalışmaları da görüldü, açamadım.
-  - **Özgünlük: 3.**
-- **Veri:** #2 WNTR deprem senaryoları (Monte Carlo) #3 L-TOWN ya da WNTR'nin örnek ağı üzerinde. Etiketler simülasyondan gelir.
-- **AI yöntemi:** Sensör desenlerinden hasarlı bölgeyi sınıflandırma (gradient boosting veya GNN). Vana izolasyonu için açgözlü (greedy) arama.
-- **Wilo bağı: Dolaylı** (genel pompa). Pompa istasyonu verisi ek bir sensör olarak kullanılıyor.
-- **Metrik:** Hasarlı bölgeyi ilk 3 tahminde bulma oranı (top-3 accuracy) ve ilk 72 saatte hizmet verilen nüfus oranı (simülasyonda).
+### V5. Quickly finding and prioritising damaged areas after an earthquake (new direction)
+- **Problem:** T7. After an earthquake it is not known which parts of the network are damaged. As supply continues, water is lost and the contamination risk grows.
+- **Idea:** Rank damaged areas within minutes from a small number of pressure sensors and the flow and power data of pump stations. Then decide which valves to close and which pumps to run.
+- **Why it is original:**
+  - [WNTR has an earthquake module](https://usepa.github.io/WNTR/disaster_models.html): PGA, PGV, repair rate, fragility curves.
+  - There are studies on post-disaster repair sequencing with deep learning, e.g. [Alemzadeh et al., 2020](https://arxiv.org/abs/2007.05880). That study is about interdependent infrastructure, not water networks specifically.
+  - The search also showed repair sequencing studies for water networks with GNN or DRL, which I could not open.
+  - **Originality: 3.**
+- **Data:** #2 WNTR earthquake scenarios (Monte Carlo) on #3 L-TOWN or WNTR's example network. Labels come from the simulation.
+- **AI method:** Classification of the damaged area from sensor patterns (gradient boosting or GNN). Greedy search for valve isolation.
+- **Link to Wilo: Indirect** (generic pump). Pump station data is used as an additional sensor.
+- **Metric:** Share of cases where the damaged area is in the top 3 predictions (top-3 accuracy) and share of the population served in the first 72 hours (in simulation).
 - **Demo: 3.**
-- **Riskler:**
-  - WNTR deprem modülü düğüm koordinatlarının metre cinsinden olmasını istiyor. L-TOWN modelinin koordinat birimini doğrulamadım.
-  - Kapsamı büyük.
+- **Risks:**
+  - The WNTR earthquake module requires node coordinates in metres. I did not verify the coordinate unit of the L-TOWN model.
+  - The scope is large.
 
-### V6. Kuraklıkta adil dönüşümlü kesinti planı (yeni yön)
-- **Problem:** T5. Kesinti takvimi elle hazırlanıyor. Yüksek bölgeler ve şebeke sonundaki aboneler daha az su alıyor. Kesinti bitince bütün bölgeler aynı anda dolmaya çalıştığı için pompalarda pik oluşuyor.
-- **Fikir:** Hangi bölgenin hangi gece kesileceğini optimize etmek. Amaçlar: verilen su hacminde eşitlik ve dolum sırasındaki pompa pikini bölgeleri sırayla açarak düşürmek.
-- **Neden özgün:**
-  - **Benzeri var.** [Kurian ve ark., 2023 (Water Supply)](https://rbcdsai.iitm.ac.in/publications/equitable-supply-in-intermittently-operated-rural-water-networks) MINLP ile eşitliği optimize ediyor ve takvimin ölçümlerden de çıkarılabileceğini gösteriyor.
-  - Fark: Kesinti sonrası yeniden dolumda pompa pikini de hesaba katıyor ve büyükşehir ölçeğinde.
-  - **Özgünlük: 2.**
-- **Veri:** #2 WNTR, basınca bağlı talep (pressure-dependent demand) simülasyonuyla, #3 L-TOWN üzerinde.
-- **AI yöntemi:** Vekil (surrogate) model ile genetik algoritma veya Bayesian optimizasyon.
-- **Wilo bağı: Dolaylı** (genel pompa).
-- **Metrik:** Bölgelere verilen hacmin Gini katsayısı, tasarruf edilen su (m³) ve dolum sırasındaki pik pompa gücü (kW).
+### V6. A fair plan for rotating cuts in a drought (new direction)
+- **Problem:** T5. The cut schedule is made by hand. High areas and customers at the end of the network get less water. When a cut ends, all areas try to refill at the same time and the pumps hit a peak.
+- **Idea:** Optimise which area is cut on which night. Goals: equality in the volume supplied, and a lower pump peak during refill by opening areas one after another.
+- **Why it is original:**
+  - **Something similar exists.** [Kurian et al., 2023 (Water Supply)](https://rbcdsai.iitm.ac.in/publications/equitable-supply-in-intermittently-operated-rural-water-networks) optimises equality with MINLP and shows that the schedule can also be derived from measurements.
+  - Difference: ours also accounts for the pump peak during refill after a cut, at metropolitan scale.
+  - **Originality: 2.**
+- **Data:** #2 WNTR with pressure-dependent demand simulation on #3 L-TOWN.
+- **AI method:** Genetic algorithm or Bayesian optimisation with a surrogate model.
+- **Link to Wilo: Indirect** (generic pump).
+- **Metric:** Gini coefficient of the volume supplied to the areas, water saved (m³) and peak pump power during refill (kW).
 - **Demo: 3.**
-- **Riskler:**
-  - EPANET ve WNTR sürekli besleme için tasarlandı. Kesintili beslemeyi modellemek için ek modelleme gerekebilir.
+- **Risks:**
+  - EPANET and WNTR are designed for continuous supply. Modelling intermittent supply may need extra work.
 
-### Elenen yön
-- **Atıksu pompasında tıkanma tahmini (ıslak mendil):** [Wilo-Rexa SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid)'in zaten tıkanma algılama algoritması var, bu yüzden özgünlüğü düşük.
+### Direction dropped
+- **Predicting clogs in wastewater pumps (wet wipes):** [Wilo-Rexa SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) already has a clog detection algorithm, so originality is low.
 
 ---
 
-## 3. Karşılaştırma
+## 3. Comparison
 
-| Fikir | Özgünlük | Wilo bağı | Demo | Veri | Türkiye bağlamı |
+| Idea | Originality | Link to Wilo | Demo | Data | Turkish context |
 |---|---|---|---|---|---|
-| **V1** Hidrofor = kaçak sensörü | **4** | Doğrudan (SiBoost Smart Helix VE) | **4** | Sentetik fizik | T1, T2 |
-| **V4** Kuyu pompası = akifer sensörü | **4** (3?) | Doğrudan (Actun ZETOS) | **4** | Sentetik fizik | T6 (Konya) |
-| **V3** Yağış tahminli ön boşaltma | 3 | Doğrudan (Rexa SOLID / SUPRA) | 3 | pyswmm + İBB yağış | T4 (İstanbul) |
-| V5 Deprem sonrası hasar bölgesi | 3 | Dolaylı | 3 | WNTR deprem | T7 (Hatay) |
-| V2 Depo = batarya | 2 / 3? | Doğrudan (SiBoost, Actun ZETOS) | 4 | İBB tüketim + sentetik | T3 |
-| V6 Adil kesinti planı | 2 | Dolaylı | 3 | WNTR | T5 (İzmir) |
+| **V1** Booster pump = leak sensor | **4** | Direct (SiBoost Smart Helix VE) | **4** | Synthetic physics | T1, T2 |
+| **V4** Well pump = aquifer sensor | **4** (3?) | Direct (Actun ZETOS) | **4** | Synthetic physics | T6 (Konya) |
+| **V3** Pre-emptying from rainfall forecasts | 3 | Direct (Rexa SOLID / SUPRA) | 3 | pyswmm + İBB rainfall | T4 (Istanbul) |
+| V5 Damaged areas after an earthquake | 3 | Indirect | 3 | WNTR earthquake | T7 (Hatay) |
+| V2 Tank = battery | 2 / 3? | Direct (SiBoost, Actun ZETOS) | 4 | İBB consumption + synthetic | T3 |
+| V6 Fair cut plan | 2 | Indirect | 3 | WNTR | T5 (İzmir) |
 
-**Önerilen ilk 3** (önce özgünlük, sonra Wilo bağı, sonra demo puanına göre):
-1. **V1, Hidrofor = kaçak sensörü.**
-2. **V4, Kuyu pompası = akifer sensörü.**
-3. **V3, Yağış tahminli ön boşaltma.** Puanları V2'ye yakın, ama V2'nin şebeke ölçeğinde ticari karşılığı olduğu için özgünlükte geride kaldı.
+**Suggested top 3** (by originality, then link to Wilo, then demo score):
+1. **V1, Booster pump = leak sensor.**
+2. **V4, Well pump = aquifer sensor.**
+3. **V3, Pre-emptying from rainfall forecasts.** Its scores are close to V2, but V2 has commercial counterparts at network scale and fell behind on originality.
 
-**Not:** V1 ve V4 aynı tezi paylaşıyor: *"Pompa zaten bir sensör."* İkisi tek bir sunumda "Wilo pompası = sahadaki sensör ağı" olarak birleştirilebilir. Bu da Wilo'nun "Connecting" ayağına doğrudan oturur.
+**Note:** V1 and V4 share the same thesis: *"The pump is already a sensor."* The two could be combined in one presentation as "Wilo pumps = a sensor network in the field". That fits Wilo's "Connecting" pillar directly.

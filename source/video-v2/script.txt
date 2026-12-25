@@ -1,0 +1,46 @@
+NABIZ — Video narration script (2 min 58 s)
+
+
+[0:00 · Opening]
+A project for the Water AI Hackathon 2026.
+It is called NABIZ, Turkish for “pulse”.
+
+[0:09 · Problem]
+Water cuts made apartment buildings depend on basement tanks.
+When the tank is always full, water sits for days and degrades.
+Night leaks reach the bill without anyone noticing.
+
+[0:33 · Insight: the pump's pulse]
+When the pressure vessel empties, the pump starts: each start is a heartbeat.
+At night, with no one using water, a healthy building's pulse nearly stops.
+With a leak, the pump beats steadily all night. NABIZ listens to that rhythm.
+
+[0:59 · How it measures]
+NABIZ measures the silence between two pump beats.
+The volume drawn from the vessel is known; the time in between gives the leak rate.
+It separates night use from the leak: 10% error, versus 131% for the simple method.
+
+[1:21 · Leak type]
+It also identifies the leak type: a pipe leak flows smoothly with pressure.
+A toilet cistern refills in pulses.
+Together, the two signatures reached 97% accuracy in simulation.
+
+[1:39 · Fresh tank simulation]
+Simulation: one week after cuts moved to every day, 08–22.
+The float valve always fills up; water sits in the tank for up to two days.
+When the cuts change, the fixed schedule drains the tank to the bottom.
+NABIZ learns the cut pattern: it keeps a reserve and keeps water fresh.
+
+[2:04 · The manager's screen]
+Every Monday, the manager sees the building's water report on their phone.
+When outage risk rises, a suggestion arrives; the manager always decides.
+
+[2:21 · Evidence]
+In a pilot survey, 8 of 9 people found the weekly report useful.
+Even with a different building and usage, 97% of leaks ≥10 L/h were found.
+
+[2:36 · Next step: live test]
+A leak is opened on a 12 V rig, and the estimate is tested live.
+
+[2:50 · Closing]
+NABIZ: to keep building water fresh and plumbing leak-free. Thank you!

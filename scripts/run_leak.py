@@ -83,9 +83,9 @@ def main() -> None:
 
     # robustness: leak physics different from training (N1, cistern refill volume)
     rob = []
-    for label, lk in [("boru N1=1.0", lambda r: Leak("pipe", r, n1=1.0)),
-                      ("rezervuar 0.3 L", lambda r: Leak("reservoir", r, v_trig=0.3)),
-                      ("rezervuar 0.8 L", lambda r: Leak("reservoir", r, v_trig=0.8))]:
+    for label, lk in [("pipe N1=1.0", lambda r: Leak("pipe", r, n1=1.0)),
+                      ("cistern 0.3 L", lambda r: Leak("reservoir", r, v_trig=0.3)),
+                      ("cistern 0.8 L", lambda r: Leak("reservoir", r, v_trig=0.8))]:
         for rate in (10, 20, 50):
             for seed in range(200, 210):
                 rng = np.random.default_rng(seed)
@@ -142,16 +142,16 @@ def main() -> None:
     n0 = simulate_nights(b, rng_use, Leak("none", 0), 1, 7)[0]
     n5 = simulate_nights(b, rng_use, Leak("pipe", 5), 1, 7)[0]
     fig, ax = plt.subplots(2, 1, figsize=(11, 5.5), sharex=True)
-    for a, n, title in [(ax[0], n0, "Kaçak yok"), (ax[1], n5, "Boru kaçağı 5 L/sa")]:
+    for a, n, title in [(ax[0], n0, "No leak"), (ax[1], n5, "Pipe leak 5 L/h")]:
         h = (n.index - n.index[0]).total_seconds() / 3600
-        a.plot(h, n.pressure_bar, lw=0.6, color="#0F7C83", label="Basınç (0,1 bar adımlı)")
-        a.fill_between(h, 2.5, 2.5 + 0.4 * n.pump1_running, color="#E4572E", alpha=0.6, step="post", label="Pompa çalışıyor")
+        a.plot(h, n.pressure_bar, lw=0.6, color="#0F7C83", label="Pressure (0.1 bar steps)")
+        a.fill_between(h, 2.5, 2.5 + 0.4 * n.pump1_running, color="#E4572E", alpha=0.6, step="post", label="Pump running")
         a.set_ylabel("bar"); a.set_ylim(2.4, 4.4); a.set_title(title, loc="left", fontsize=11)
         med_flow = n.flow_calc_m3h.median() * 1000
-        a.text(4.98, 4.25, f"Hesaplanmış debi medyanı: {med_flow:.0f} L/sa", ha="right", fontsize=9)
+        a.text(4.98, 4.25, f"Median calculated flow: {med_flow:.0f} L/h", ha="right", fontsize=9)
     ax[0].legend(loc="lower left", fontsize=8, ncol=2)
-    ax[1].set_xlabel("Gece saati (00:00'dan itibaren)")
-    fig.suptitle("Kaçak, pompanın düzenli duruş-kalkış döngüsünde görünür; anlık debi okuması sıfırdır", fontsize=12)
+    ax[1].set_xlabel("Hours after midnight")
+    fig.suptitle("The leak shows in the pump's regular stop-start cycle; the instantaneous flow reading is zero", fontsize=12)
     fig.tight_layout(); fig.savefig(OUT / "leak_night_trace.png", dpi=130); plt.close(fig)
 
     # --- Fig 2: estimated vs true ---
@@ -159,12 +159,12 @@ def main() -> None:
     for kind, c in [("pipe", "#0F7C83"), ("reservoir", "#E4572E")]:
         d = leak[(leak.kind == kind) & leak.detected]
         ax.scatter(d.true_lph * (1 + 0.04 * (kind == "reservoir")), d.est_lph, s=14, alpha=0.6, c=c,
-                   label={"pipe": "Boru", "reservoir": "Rezervuar"}[kind])
+                   label={"pipe": "Pipe", "reservoir": "Toilet cistern"}[kind])
     p = leak.groupby("true_lph").naive_pumped_lph.median()
-    ax.plot(p.index, p.values, "k--", lw=1, label="Basit yöntem: pompalanan hacim / süre (medyan)")
+    ax.plot(p.index, p.values, "k--", lw=1, label="Simple method: pumped volume / time (median)")
     ax.plot([1, 60], [1, 60], color="#999", lw=0.8)
-    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("Gerçek kaçak (L/sa)"); ax.set_ylabel("Tahmin (L/sa)")
-    ax.set_title("NABIZ kaçak tahmini (yalnız tespit edilenler), test kümesi", fontsize=11)
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("True leak (L/h)"); ax.set_ylabel("Estimate (L/h)")
+    ax.set_title("NABIZ leak estimate (detected leaks only), test set", fontsize=11)
     ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(OUT / "leak_estimate_vs_true.png", dpi=130); plt.close(fig)
 
 

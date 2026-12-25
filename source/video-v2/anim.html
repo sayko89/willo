@@ -83,17 +83,17 @@ function building(g,t,o){ // o: {night, tankLevel, waterAge, mainOff, leak, drip
   g.strokeStyle='#7FB3B5';g.lineWidth=8;g.beginPath();g.moveTo(bx+bw-30,by+floors*fh+120);g.lineTo(bx+bw-30,by+20);g.stroke();
   // basement
   const gy=by+floors*fh;g.fillStyle='#08191C';g.fillRect(bx-40,gy,bw+80,230);
-  txt(g,'BODRUM',bx-20,gy+36,20,C.dim,700);
+  txt(g,'BASEMENT',bx-20,gy+36,20,C.dim,700);
   // city main
   g.strokeStyle=o.mainOff?C.coral:'#7FB3B5';g.lineWidth=12;g.beginPath();g.moveTo(0,gy+120);g.lineTo(bx+40,gy+120);g.stroke();
   if(o.mainOff){g.save();g.translate(150,gy+120);g.strokeStyle=C.coral;g.lineWidth=8;g.beginPath();g.moveTo(-22,-22);g.lineTo(22,22);g.moveTo(22,-22);g.lineTo(-22,22);g.stroke();g.restore();
-    txt(g,'Şebeke kesik',150,gy+80,24,C.coral,700,'center');}
+    txt(g,'Mains cut',150,gy+80,24,C.coral,700,'center');}
   else{for(let i=0;i<4;i++){const px=((t*160+i*60)%(bx+40));drop(g,px,gy+120,7,'#BFF3F3',.8)}}
   // tank
   tank(g,bx+70,gy+40,220,150,o.tankLevel,waterColor(o.waterAge),null);
-  txt(g,'Depo',bx+180,gy+218,22,C.muted,600,'center');
+  txt(g,'Tank',bx+180,gy+218,22,C.muted,600,'center');
   pumpIcon(g,bx+420,gy+120,1,o.pumpOn,t);
-  txt(g,'Hidrofor',bx+420,gy+182,22,C.muted,600,'center');
+  txt(g,'Booster pump',bx+420,gy+182,22,C.muted,600,'center');
   g.strokeStyle='#7FB3B5';g.lineWidth=8;g.beginPath();g.moveTo(bx+290,gy+120);g.lineTo(bx+386,gy+120);g.moveTo(bx+454,gy+120);g.lineTo(bx+bw-30,gy+120);g.stroke();
   // leak: toilet on floor 3
   if(o.leak){const fx=bx+430,fy=by+2*fh+62;
@@ -110,11 +110,11 @@ S.push({d:9,draw(g,t){bgfill(g);
   if(LOGO){g.save();g.globalAlpha=a;const s=.95+.05*eout(t/5);const w=1100*s,h=w*760/1200;g.drawImage(LOGO,W/2-w/2,H/2-h/2-30,w,h);g.restore();}
   const b=seg(t,5,6.2);
   txt(g,'NABIZ',W/2,H/2-20,190,C.white,800,'center',b);
-  txt(g,'Bodrumdaki hidrofor, binanın su nabzını zaten tutuyor.',W/2,H/2+80,44,C.green,500,'center',seg(t,5.6,6.8));
+  txt(g,'The booster pump in the basement already takes the building\'s water pulse.',W/2,H/2+80,44,C.green,500,'center',seg(t,5.6,6.8));
   // heartbeat line under
   if(t>5.8){g.save();g.globalAlpha=seg(t,5.8,6.6);g.strokeStyle=C.aqua;g.lineWidth=5;g.beginPath();const p=seg(t,5.8,8.6);
     for(let i=0;i<=200*p;i++){const x=W/2-500+i*5;const u=(i%50)/50;let y=H/2+170;if(u>.4&&u<.46)y-=60;else if(u>=.46&&u<.52)y+=40;g.lineTo(x,y)}g.stroke();g.restore();}
-  caption(g,[[0.4,4.8,'Merhaba, biz Periapsis.'],[5.2,9,'Projemizin adı NABIZ.']],t);}});
+  caption(g,[[0.4,4.8,'A project for the Water AI Hackathon 2026.'],[5.2,9,'It is called NABIZ, Turkish for “pulse”.']],t);}});
 // 2 problem
 S.push({d:24,draw(g,t){const night=seg(t,14,16);bgfill(g,night);
   const mainOff=t>3&&t<14; const level=t<3?lerp(.55,1,eout(t/3)):1;
@@ -123,23 +123,23 @@ S.push({d:24,draw(g,t){const night=seg(t,14,16);bgfill(g,night);
   // right side panel
   const x=1060;
   if(t<14){kicker(g,'PROBLEM',x,190,fade(t,.2,13.8));
-    title(g,'Kesinti korkusu,',x,260,fade(t,.4,13.8));title(g,'hep dolu depo',x,326,fade(t,.6,13.8));
+    title(g,'Fear of water cuts,',x,260,fade(t,.4,13.8));title(g,'a tank kept full',x,326,fade(t,.6,13.8));
     // clock card
-    card(g,x,380,680,150,fade(t,1,13.8));txt(g,'Kesinti takvimi',x+30,430,24,C.muted,600,'left',fade(t,1,13.8));
+    card(g,x,380,680,150,fade(t,1,13.8));txt(g,'Water cut schedule',x+30,430,24,C.muted,600,'left',fade(t,1,13.8));
     txt(g,'08:00 – 22:00',x+30,495,52,C.coral,800,'left',fade(t,1.4,13.8));
     // age card
-    const a2=fade(t,6,13.8);card(g,x,560,680,170,a2);txt(g,'Depodaki suyun yaşı',x+30,610,24,C.muted,600,'left',a2);
-    txt(g,`${Math.round(age)} saat`,x+30,690,64,mix('#2EC4C6','#C9B26A',seg(age,8,48)),800,'left',a2);
+    const a2=fade(t,6,13.8);card(g,x,560,680,170,a2);txt(g,'Age of water in the tank',x+30,610,24,C.muted,600,'left',a2);
+    txt(g,`${Math.round(age)} hours`,x+30,690,64,mix('#2EC4C6','#C9B26A',seg(age,8,48)),800,'left',a2);
     drop(g,x+600,650,40,waterColor(age),a2);
-    txt(g,'Diyarbakır, 200 konut: koliformlu örnek depo girişinde %35, çıkışında %52',x,780,22,C.txt,500,'left',fade(t,9,13.8));}
-  else{const a3=fade(t,14.6,24.5);kicker(g,'VE GECE',x,190,a3);title(g,'Kimse görmeden',x,260,a3);title(g,'akan su',x,326,a3);
+    txt(g,'Diyarbakır, 200 homes: coliform-positive samples 35% at inlet, 52% at outlet',x,780,22,C.txt,500,'left',fade(t,9,13.8));}
+  else{const a3=fade(t,14.6,24.5);kicker(g,'AND AT NIGHT',x,190,a3);title(g,'Water running',x,260,a3);title(g,'with no one watching',x,326,a3);
     const k=seg(t,16,22);card(g,x,390,680,350,a3);
-    txt(g,'Saatte 5 litrelik kaçak',x+30,445,26,C.muted,600,'left',a3);
-    txt(g,`${(3.6*k).toFixed(1).replace('.',',')} m³ su`,x+30,540,80,C.aqua,800,'left',a3);
-    txt(g,`≈ ${Math.round(241*k)} TL`,x+30,650,80,C.coral,800,'left',a3);txt(g,'ayda, ortak faturaya',x+30,700,26,C.muted,600,'left',a3);
-    txt(g,'İSKİ, Kasım 2026: 66,91 TL/m³',x,770,20,C.dim,500,'left',a3);}
-  caption(g,[[0.3,6,'Kesintiler apartmanları bodrum deposuna bağımlı yaptı.'],[6.2,13.8,'Depo hep tam doluyken su günlerce bekliyor ve bozuluyor.'],
-    [14.4,24,'Gece kaçakları ise kimse fark etmeden faturaya yansıyor.']],t);}});
+    txt(g,'A leak of 5 litres per hour',x+30,445,26,C.muted,600,'left',a3);
+    txt(g,`${(3.6*k).toFixed(1)} m³ water`,x+30,540,80,C.aqua,800,'left',a3);
+    txt(g,`≈ ${Math.round(241*k)} TL`,x+30,650,80,C.coral,800,'left',a3);txt(g,'per month, on the shared bill',x+30,700,26,C.muted,600,'left',a3);
+    txt(g,'İSKİ (Istanbul), November 2026: 66.91 TL/m³',x,770,20,C.dim,500,'left',a3);}
+  caption(g,[[0.3,6,'Water cuts made apartment buildings depend on basement tanks.'],[6.2,13.8,'When the tank is always full, water sits for days and degrades.'],
+    [14.4,24,'Night leaks reach the bill without anyone noticing.']],t);}});
 // 3 heartbeat monitor
 function monitorLane(g,x,y,w,h,arr,on,prog,color,label,t){
   card(g,x,y,w,h,1,C.line,'rgba(4,20,23,.9)');
@@ -156,30 +156,30 @@ function monitorLane(g,x,y,w,h,arr,on,prog,color,label,t){
   for(let hh=0;hh<=5;hh++)txt(g,`0${hh}:00`,x+hh*w/5,y+h+30,18,C.dim,500,hh===0?'left':hh===5?'right':'center');
 }
 S.push({d:26,draw(g,t){bgfill(g,.85);
-  kicker(g,'İÇGÖRÜ',120,140,fade(t,.2,26));title(g,'Pompa, binanın kalbi gibi atıyor',120,210,fade(t,.3,26));
+  kicker(g,'INSIGHT',120,140,fade(t,.2,26));title(g,'The pump beats like the building\'s heart',120,210,fade(t,.3,26));
   const prog=ease(seg(t,3.5,22));
   const n0=DATA.none,n1=DATA.pipe;
-  monitorLane(g,120,260,1280,270,n0.p,n0.on,prog,C.aqua,'Kaçaksız bina · gece',t);
-  monitorLane(g,120,600,1280,270,n1.p,n1.on,prog,C.coral,'Saatte 10 L kaçağı olan bina · gece',t);
+  monitorLane(g,120,260,1280,270,n0.p,n0.on,prog,C.aqua,'Building without a leak · night',t);
+  monitorLane(g,120,600,1280,270,n1.p,n1.on,prog,C.coral,'Building with a 10 L/h leak · night',t);
   // beat counters with heart
   for(const [k,y,c] of [[n0,260,C.aqua],[n1,600,C.coral]]){
     const idx=Math.min(k.on.length-1,Math.floor(k.on.length*prog));let beats=0,prev=0;for(let i=0;i<=idx;i++){if(k.on[i]&&!prev)beats++;prev=k.on[i]}
     const beating=k.on[idx];const s=beating?1.15+.1*Math.sin(t*20):1;
     card(g,1440,y,360,270,1,C.line,'rgba(4,20,23,.9)');heart(g,1620,y+95,58*s,c);
-    txt(g,String(beats),1620,y+205,72,C.white,800,'center');txt(g,'pompa kalkışı',1620,y+245,22,C.muted,600,'center');}
-  caption(g,[[0.4,7.5,'Basınç tankı boşalınca pompa kalkar: her kalkış bir nabız atışı.'],
-    [7.7,15.5,'Gece kimse su kullanmazken sağlıklı bir binanın nabzı neredeyse durur.'],
-    [15.7,26,'Kaçak varsa pompa bütün gece düzenli atar. NABIZ bu ritmi dinler.']],t);}});
+    txt(g,String(beats),1620,y+205,72,C.white,800,'center');txt(g,'pump starts',1620,y+245,22,C.muted,600,'center');}
+  caption(g,[[0.4,7.5,'When the pressure vessel empties, the pump starts: each start is a heartbeat.'],
+    [7.7,15.5,'At night, with no one using water, a healthy building\'s pulse nearly stops.'],
+    [15.7,26,'With a leak, the pump beats steadily all night. NABIZ listens to that rhythm.']],t);}});
 // 4 measure T_off
 S.push({d:22,draw(g,t){bgfill(g,.6);
-  kicker(g,'NASIL ÖLÇÜYOR',120,140,fade(t,.2,22));title(g,'İki atış arasındaki sessizlik = kaçağın debisi',120,210,fade(t,.3,22));
+  kicker(g,'HOW IT MEASURES',120,140,fade(t,.2,22));title(g,'The silence between two beats = the leak rate',120,210,fade(t,.3,22));
   // pressure vessel
   const cyc=9; const u=(t-1)%cyc/cyc; const filling=u>.88; const lvl=filling?lerp(.25,.9,(u-.88)/.12):lerp(.9,.25,u/.88);
   const vx=240,vy=320,vw=300,vh=460;
   g.save();rr(g,vx,vy,vw,vh,150);g.fillStyle='rgba(255,255,255,.04)';g.fill();g.clip();
   g.fillStyle=C.aqua;g.globalAlpha=.85;g.fillRect(vx,vy+vh*(1-lvl),vw,vh*lvl);g.restore();
   g.lineWidth=5;g.strokeStyle='#CFE7E8';rr(g,vx,vy,vw,vh,150);g.stroke();
-  txt(g,'Basınç tankı',vx+vw/2,vy+vh+50,26,C.muted,600,'center');
+  txt(g,'Pressure vessel',vx+vw/2,vy+vh+50,26,C.muted,600,'center');
   pumpIcon(g,vx+vw/2,vy-60,1,filling,t);
   // leak drip from bottom
   for(let i=0;i<3;i++){const p=(t*1.2+i/3)%1;drop(g,vx+vw+40,vy+vh-40+p*80,10,C.coral,1-p)}
@@ -188,24 +188,24 @@ S.push({d:22,draw(g,t){bgfill(g,.6);
   const sw=filling?0:u/.88*27; const swx=820,swy=470;
   g.save();g.globalAlpha=fade(t,1.5,22);g.beginPath();g.arc(swx,swy,120,0,7);g.fillStyle='rgba(4,20,23,.9)';g.fill();g.lineWidth=6;g.strokeStyle=C.line;g.stroke();
   g.beginPath();g.arc(swx,swy,120,-Math.PI/2,-Math.PI/2+2*Math.PI*sw/30);g.strokeStyle=C.amber;g.lineWidth=10;g.stroke();g.restore();
-  txt(g,`${Math.floor(sw)} dk`,swx,swy+20,58,C.white,800,'center',fade(t,1.5,22));
-  txt(g,'Duruş süresi (T_off)',swx,swy+170,24,C.muted,600,'center',fade(t,1.5,22));
+  txt(g,`${Math.floor(sw)} min`,swx,swy+20,58,C.white,800,'center',fade(t,1.5,22));
+  txt(g,'Stop time (T_off)',swx,swy+170,24,C.muted,600,'center',fade(t,1.5,22));
   // formula
   const fa=fade(t,7,22);card(g,1080,300,720,260,fa);
-  txt(g,'Kaçak  =  ΔV  ÷  T_off',1120,380,48,C.white,800,'left',fa);
-  txt(g,'4,5 L  ÷  27 dk  ≈  10 L/sa',1120,470,48,C.green,800,'left',seg(t,9,10.5)*fa);
-  txt(g,'ΔV: kurulumda test vanasıyla bir kez ölçülür',1120,525,22,C.muted,500,'left',fa);
+  txt(g,'Leak  =  ΔV  ÷  T_off',1120,380,48,C.white,800,'left',fa);
+  txt(g,'4.5 L  ÷  27 min  ≈  10 L/h',1120,470,48,C.green,800,'left',seg(t,9,10.5)*fa);
+  txt(g,'ΔV: measured once at installation with a test valve',1120,525,22,C.muted,500,'left',fa);
   // error bars
-  const ea=fade(t,13,22);card(g,1080,600,720,250,ea);txt(g,'Simülasyonda debi hatası',1120,650,24,C.muted,600,'left',ea);
+  const ea=fade(t,13,22);card(g,1080,600,720,250,ea);txt(g,'Flow error in simulation',1120,650,24,C.muted,600,'left',ea);
   const k=eout(seg(t,13.5,16));
-  txt(g,'Basit yöntem',1120,712,24,C.txt,600,'left',ea);g.save();g.globalAlpha=ea;g.fillStyle=C.coral;rr(g,1310,690,380*k,30,8);g.fill();g.restore();txt(g,'%131',1310+380*k+14,714,26,C.coral,800,'left',ea);
-  txt(g,'NABIZ',1120,792,24,C.txt,600,'left',ea);g.save();g.globalAlpha=ea;g.fillStyle=C.green;rr(g,1310,770,Math.max(4,380*k*10/131),30,8);g.fill();g.restore();txt(g,'%10',1310+380*k*10/131+14,794,26,C.green,800,'left',ea);
-  caption(g,[[0.4,6.8,'NABIZ iki pompa atışı arasındaki sessizliği ölçer.'],[7,12.8,'Tanktan çekilen su belli; aradaki süre kaçağın debisini verir.'],
-    [13,22,'Gece kullanımını kaçaktan ayırır: hata %10, basit yöntemde %131.']],t);}});
+  txt(g,'Simple method',1120,712,24,C.txt,600,'left',ea);g.save();g.globalAlpha=ea;g.fillStyle=C.coral;rr(g,1310,690,380*k,30,8);g.fill();g.restore();txt(g,'131%',1310+380*k+14,714,26,C.coral,800,'left',ea);
+  txt(g,'NABIZ',1120,792,24,C.txt,600,'left',ea);g.save();g.globalAlpha=ea;g.fillStyle=C.green;rr(g,1310,770,Math.max(4,380*k*10/131),30,8);g.fill();g.restore();txt(g,'10%',1310+380*k*10/131+14,794,26,C.green,800,'left',ea);
+  caption(g,[[0.4,6.8,'NABIZ measures the silence between two pump beats.'],[7,12.8,'The volume drawn from the vessel is known; the time in between gives the leak rate.'],
+    [13,22,'It separates night use from the leak: 10% error, versus 131% for the simple method.']],t);}});
 // 5 type: pipe vs reservoir
 S.push({d:18,draw(g,t){bgfill(g,.6);
-  kicker(g,'KAÇAĞIN TÜRÜ',120,140,fade(t,.2,18));title(g,'Boru mu, klozet rezervuarı mı?',120,210,fade(t,.3,18));
-  const L=[[120,'Boru kaçağı','Basınçla akar: sürekli ve düzgün',C.aqua,'pipe'],[990,'Klozet rezervuarı','Darbelerle dolar: kesik kesik',C.amber,'res']];
+  kicker(g,'LEAK TYPE',120,140,fade(t,.2,18));title(g,'Pipe or toilet cistern?',120,210,fade(t,.3,18));
+  const L=[[120,'Pipe leak','Driven by pressure: continuous and smooth',C.aqua,'pipe'],[990,'Toilet cistern','Refills in pulses: on and off',C.amber,'res']];
   for(const [x,h,sub,c,kind] of L){const a=fade(t,kind==='pipe'?.6:3.5,18);card(g,x,270,810,600,a);
     txt(g,h,x+40,330,36,c,800,'left',a);txt(g,sub,x+40,372,24,C.muted,500,'left',a);
     g.save();g.globalAlpha=a;
@@ -225,20 +225,20 @@ S.push({d:18,draw(g,t){bgfill(g,.6);
       if(kind==='pipe'){v=u<.93?1-Math.pow(u/.93,0.85)*0.85:0.15+(u-.93)/.07*0.85;}
       else{const step=Math.floor(u/.93*5);v=u<.93?1-step*0.17-((u/.93*5)%1<.08?((u/.93*5)%1)/.08*0.17:0.17)+0.17:0.15+(u-.93)/.07*0.85;}
       const px=gx+i*gw/NP,py=gy+gh-14-v*(gh-40);i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();
-    txt(g,(kind==='pipe'?'Basınç izi: düzgün iniş':'Basınç izi: basamaklı iniş')+' (şematik)',gx,gy-14,20,C.dim,600,'left');g.restore();}
+    txt(g,(kind==='pipe'?'Pressure trace: smooth fall':'Pressure trace: stepped fall')+' (schematic)',gx,gy-14,20,C.dim,600,'left');g.restore();}
   const ba=seg(t,12.5,13.5);if(ba>0){g.save();g.globalAlpha=ba;g.beginPath();g.arc(W/2,560,110*eout(ba),0,7);g.fillStyle=C.green;g.fill();g.restore();
-    txt(g,'%97',W/2,580,72,C.bg,800,'center',ba);txt(g,'doğru ayrıldı',W/2,625,22,C.bg,700,'center',ba);}
-  caption(g,[[0.4,8.5,'Kaçağın türünü de ayırır: boru kaçağı basınçla düzgün akar.'],[8.7,12.8,'Klozet rezervuarı ise darbelerle dolar.'],[13,18,'İki imza birlikte simülasyonda %97 doğrulukla ayrıldı.']],t);}});
+    txt(g,'97%',W/2,580,72,C.bg,800,'center',ba);txt(g,'told apart',W/2,625,22,C.bg,700,'center',ba);}
+  caption(g,[[0.4,8.5,'It also identifies the leak type: a pipe leak flows smoothly with pressure.'],[8.7,12.8,'A toilet cistern refills in pulses.'],[13,18,'Together, the two signatures reached 97% accuracy in simulation.']],t);}});
 // 6 tank week
 S.push({d:25,draw(g,t){bgfill(g,.3);
-  kicker(g,'TAZE DEPO',120,140,fade(t,.2,25));title(g,'Kesinti takvimi değişince kim ne yapıyor?',120,210,fade(t,.3,25));
+  kicker(g,'FRESH TANK',120,140,fade(t,.2,25));title(g,'When the cut schedule changes, who does what?',120,210,fade(t,.3,25));
   const T=DATA.tank,N=T.supply.length;const prog=seg(t,4,21);const hi=Math.min(N-1,Math.floor(N*prog));
   // supply timeline
   const tx=120,ty=275,tw=1680;g.save();g.globalAlpha=fade(t,.8,25);
   for(let i=0;i<N;i++){g.fillStyle=T.supply[i]?'rgba(46,196,198,.35)':'rgba(228,87,46,.75)';g.fillRect(tx+i*tw/N,ty,tw/N+.5,26)}
   g.fillStyle='#fff';g.fillRect(tx+hi*tw/N-2,ty-10,4,46);g.restore();
-  txt(g,'Şebeke suyu',tx,ty-14,20,C.muted,600,'left',fade(t,.8,25));txt(g,`Gün ${Math.floor(hi/24)+1}`,tx+tw,ty-14,22,C.white,700,'right',fade(t,.8,25));
-  const names=['Şamandıra','Sabit takvim','NABIZ'];const cols=[C.coral,C.amber,C.green];
+  txt(g,'Mains water',tx,ty-14,20,C.muted,600,'left',fade(t,.8,25));txt(g,`Day ${Math.floor(hi/24)+1}`,tx+tw,ty-14,22,C.white,700,'right',fade(t,.8,25));
+  const names=['Float valve','Fixed schedule','NABIZ'];const cols=[C.coral,C.amber,C.green];
   for(let k=0;k<3;k++){const x=180+k*560,y=360;const pol=T.pol[k];const lev=pol.level[hi]/10,age=pol.age[hi];let sa=0;for(let i=0;i<=hi;i++)sa+=pol.age[i];const avg=sa/(hi+1);
     const a=fade(t,1+k*.4,25);
     // dry hours so far
@@ -247,85 +247,84 @@ S.push({d:25,draw(g,t){bgfill(g,.3);
     card(g,x-40,y-20,480,560,a,isDry?C.coral:(k===2?C.green:C.line));
     txt(g,names[k],x+200,y+30,32,cols[k],800,'center',a);
     tank(g,x+60,y+60,280,240,lev,waterColor(age),null,a);
-    if(isDry){txt(g,'SUSUZ!',x+200,y+200,46,C.coral,800,'center',a*(.6+.4*Math.sin(t*12)))}
-    txt(g,'Ort. su yaşı',x+20,y+360,22,C.muted,600,'left',a);txt(g,`${Math.round(avg)} sa`,x+20,y+410,44,mix('#2EC4C6','#C9B26A',seg(avg,10,40)),800,'left',a);
-    txt(g,'Susuz saat',x+380,y+360,22,C.muted,600,'right',a);txt(g,String(dry),x+380,y+410,44,dry?C.coral:C.white,800,'right',a);
+    if(isDry){txt(g,'DRY!',x+200,y+200,46,C.coral,800,'center',a*(.6+.4*Math.sin(t*12)))}
+    txt(g,'Avg. water age',x+20,y+360,22,C.muted,600,'left',a);txt(g,`${Math.round(avg)} h`,x+20,y+410,44,mix('#2EC4C6','#C9B26A',seg(avg,10,40)),800,'left',a);
+    txt(g,'Dry hours',x+380,y+360,22,C.muted,600,'right',a);txt(g,String(dry),x+380,y+410,44,dry?C.coral:C.white,800,'right',a);
     drop(g,x+200,y+470,22,waterColor(age),a);}
-  caption(g,[[0.4,6.5,'Simülasyon: kesintiler her gün 08–22 arasına kaydığında bir hafta.'],[6.7,13.5,'Şamandıra hep doldurur; su depoda iki güne kadar bekler.'],
-    [13.7,19,'Sabit takvim değişen kesintide depoyu dibe kadar boşaltır.'],[19.2,25,'NABIZ kesinti desenini öğrenir: yedeği korur, suyu taze tutar.']],t);}});
+  caption(g,[[0.4,6.5,'Simulation: one week after cuts moved to every day, 08–22.'],[6.7,13.5,'The float valve always fills up; water sits in the tank for up to two days.'],
+    [13.7,19,'When the cuts change, the fixed schedule drains the tank to the bottom.'],[19.2,25,'NABIZ learns the cut pattern: it keeps a reserve and keeps water fresh.']],t);}});
 // 7 phone
 S.push({d:17,draw(g,t){bgfill(g,.2);
-  kicker(g,'YÖNETİCİNİN EKRANI',120,140,fade(t,.2,17));title(g,'Her pazartesi tek ekranda bina su karnesi',120,210,fade(t,.3,17));
+  kicker(g,'THE MANAGER\'S SCREEN',120,140,fade(t,.2,17));title(g,'Every Monday: the building\'s water report on one screen',120,210,fade(t,.3,17));
   const px=760,py=245,pw=400,ph=700;const a=eout(seg(t,.4,1.4));
   g.save();g.translate(0,(1-a)*60);g.globalAlpha=a;
   rr(g,px,py,pw,ph,48);g.fillStyle='#0A1A1D';g.fill();g.lineWidth=6;g.strokeStyle='#3B6D73';g.stroke();
   rr(g,px+18,py+18,pw-36,ph-36,34);g.fillStyle='#F4FAFA';g.fill();
-  txt(g,'Bina su karnesi',px+46,py+90,30,'#0B2E33',800);txt(g,'17–23 Kasım · Örnek ekran',px+46,py+124,18,'#5B6B6E',500);
-  const rows=[['Depodaki su yaşı','22 saat','#0F7C83'],['Kesinti yedeği','26 saat','#0F7C83'],['Gece kaçağı','6 L/sa · ≈289 TL/ay','#E4572E'],['Kaçak türü','Rezervuar (olası)','#E4572E'],['Depo temizliği','41 gün sonra','#0F7C83']];
+  txt(g,'Water report',px+46,py+90,30,'#0B2E33',800);txt(g,'17–23 November · Sample screen',px+46,py+124,18,'#5B6B6E',500);
+  const rows=[['Water age in tank','22 hours','#0F7C83'],['Outage reserve','26 hours','#0F7C83'],['Night leak','6 L/h · ≈289 TL/mo','#E4572E'],['Leak type','Cistern (likely)','#E4572E'],['Tank cleaning','in 41 days','#0F7C83']];
   rows.forEach((r,i)=>{const ra=eout(seg(t,1.6+i*.6,2.4+i*.6));const y=py+150+i*84;g.save();g.globalAlpha*=ra;g.translate((1-ra)*30,0);
     rr(g,px+40,y,pw-80,72,14);g.fillStyle=i===2?'#FDECE7':'#E6F2F2';g.fill();
     txt(g,r[0],px+62,y+29,18,'#5B6B6E',600);txt(g,r[1],px+62,y+58,24,r[2],800);g.restore();});
   // button
   const ba=seg(t,6,6.6);const tap=seg(t,7.4,8.2);rr(g,px+40,py+590,pw-80,64,32);g.fillStyle=`rgba(15,124,131,${ba})`;g.fill();
-  txt(g,'Tesisatçıya gönder',px+pw/2,py+631,24,'#fff',700,'center',ba);
+  txt(g,'Send to plumber',px+pw/2,py+631,24,'#fff',700,'center',ba);
   if(tap>0&&tap<1){g.beginPath();g.arc(px+pw/2,py+622,20+120*tap,0,7);g.fillStyle=`rgba(255,255,255,${.5*(1-tap)})`;g.fill();}
   g.restore();
   // notification
   const na=eout(seg(t,10,10.8))*fade(t,10,17);if(na>0){g.save();g.globalAlpha=na;g.translate(0,(1-na)*-40);
-    card(g,1240,330,560,190,1,C.amber,'rgba(18,66,74,.97)');txt(g,'⚠  Kesinti riski yüksek',1270,385,28,C.amber,800);
-    txt(g,'Yarın 08–22 kesinti bekleniyor.',1270,428,22,C.txt,500);txt(g,'Depoyu doldurayım mı?',1270,462,22,C.txt,500);
-    rr(g,1270,478,150,0,0);pill(g,'Onayla',1590,470,C.green,1,20);g.restore();}
+    card(g,1240,330,560,190,1,C.amber,'rgba(18,66,74,.97)');txt(g,'⚠  High outage risk',1270,385,28,C.amber,800);
+    txt(g,'A cut is expected tomorrow, 08–22.',1270,428,22,C.txt,500);txt(g,'Shall I fill the tank?',1270,462,22,C.txt,500);
+    rr(g,1270,478,150,0,0);pill(g,'Approve',1590,470,C.green,1,20);g.restore();}
   // side notes
   const sa=fade(t,3,17);card(g,120,330,560,330,sa);
-  txt(g,'Wilo-Monitor modülü',150,390,30,C.white,800,'left',sa);
-  ['Ek sayaç yok: pompa verisi yetiyor','Karar hep yöneticide (öneri modu)','Kaçak → tesisatçıya iş emri'].forEach((s,i)=>{drop(g,166,450+i*62,12,C.green,sa);txt(g,s,192,460+i*62,24,C.txt,500,'left',sa)});
-  caption(g,[[0.4,9.8,'Yönetici her pazartesi telefonunda binanın su karnesini görür.'],[10,17,'Kesinti riski artınca öneri gelir; karar hep yöneticide kalır.']],t);}});
+  txt(g,'Wilo-Monitor module',150,390,30,C.white,800,'left',sa);
+  ['No extra meter: pump data is enough','Manager decides (suggestion mode)','Leak → work order for the plumber'].forEach((s,i)=>{drop(g,166,450+i*62,12,C.green,sa);txt(g,s,192,460+i*62,24,C.txt,500,'left',sa)});
+  caption(g,[[0.4,9.8,'Every Monday, the manager sees the building\'s water report on their phone.'],[10,17,'When outage risk rises, a suggestion arrives; the manager always decides.']],t);}});
 // 8 evidence
 S.push({d:15,draw(g,t){bgfill(g,.2);
-  kicker(g,'KANITLAR',120,140,fade(t,.2,15));title(g,'Sahadan ve simülasyondan',120,210,fade(t,.3,15));
+  kicker(g,'EVIDENCE',120,140,fade(t,.2,15));title(g,'From the field and from simulation',120,210,fade(t,.3,15));
   // people
   const yes=[1,1,1,1,1,1,1,1,0];for(let i=0;i<9;i++){const x=180+i*130,y=420;const on=seg(t,1+i*.25,1.5+i*.25)*(yes[i]?1:.35);
     g.save();g.globalAlpha=fade(t,.6,15);const c=yes[i]?mix('#2A4E54',C.green,on):'#2A4E54';
     g.beginPath();g.arc(x,y-60,34,0,7);g.fillStyle=c;g.fill();rr(g,x-48,y-16,96,110,40);g.fill();g.restore();
     const leak=[1,0,0,1,0,1,1,0,0][i]; if(leak&&t>6){drop(g,x+40,y-90,16,C.coral,seg(t,6+i*.1,6.6+i*.1))}}
-  txt(g,'9 kişilik ön anket: 8 kişi haftalık karneyi yararlı buldu',180,600,32,C.white,700,'left',fade(t,3,15));
-  txt(g,'4 kişi daha önce kaçak ya da şamandıra arızası yaşamış',180,648,26,C.coral,600,'left',fade(t,6.5,15));
+  txt(g,'Pilot survey of 9 people: 8 found the weekly report useful',180,600,32,C.white,700,'left',fade(t,3,15));
+  txt(g,'4 had already experienced a leak or a float valve failure',180,648,26,C.coral,600,'left',fade(t,6.5,15));
   // ring
   const ra=fade(t,8.5,15);const k=eout(seg(t,8.8,11));g.save();g.globalAlpha=ra;
   g.lineWidth=26;g.strokeStyle='#1E3F44';g.beginPath();g.arc(1580,480,150,0,7);g.stroke();
   g.strokeStyle=C.green;g.beginPath();g.arc(1580,480,150,-Math.PI/2,-Math.PI/2+2*Math.PI*.97*k);g.stroke();g.restore();
-  txt(g,`%${Math.round(97*k)}`,1580,505,76,C.white,800,'center',ra);
-  txt(g,'Kurmadığımız bina koşullarında',1580,690,24,C.muted,600,'center',ra);txt(g,'≥10 L/sa kaçak tespiti',1580,724,24,C.muted,600,'center',ra);
-  caption(g,[[0.4,8.3,'Ön ankette 9 kişiden 8\'i haftalık karneyi yararlı buldu.'],[8.5,15,'Farklı bina ve kullanımda bile ≥10 L/sa kaçakların %97\'si bulundu.']],t);}});
+  txt(g,`${Math.round(97*k)}%`,1580,505,76,C.white,800,'center',ra);
+  txt(g,'In building conditions it was not',1580,690,24,C.muted,600,'center',ra);txt(g,'designed for: leaks ≥10 L/h detected',1580,724,24,C.muted,600,'center',ra);
+  caption(g,[[0.4,8.3,'In a pilot survey, 8 of 9 people found the weekly report useful.'],[8.5,15,'Even with a different building and usage, 97% of leaks ≥10 L/h were found.']],t);}});
 // 9 test day rig
 S.push({d:14,draw(g,t){bgfill(g,.4);
-  kicker(g,'5 ARALIK · CANLI TEST',120,140,fade(t,.2,14));title(g,'Gerçek debiyi teraziyle ölçüp tahminle karşılaştıracağız',120,210,fade(t,.3,14),48);
+  kicker(g,'NEXT STEP · LIVE TEST',120,140,fade(t,.2,14));title(g,'Weigh the true leak, then compare it with the estimate',120,210,fade(t,.3,14),48);
   const a=fade(t,.5,14);g.save();g.globalAlpha=a;
   // bucket
   g.fillStyle='#2A6A72';g.beginPath();g.moveTo(180,520);g.lineTo(380,520);g.lineTo(355,760);g.lineTo(205,760);g.closePath();g.fill();
-  g.fillStyle=C.aqua;g.globalAlpha=a*.8;g.fillRect(200,560,160,190);g.globalAlpha=a;txt(g,'Su',280,800,22,C.muted,600,'center');
+  g.fillStyle=C.aqua;g.globalAlpha=a*.8;g.fillRect(200,560,160,190);g.globalAlpha=a;txt(g,'Water',280,800,22,C.muted,600,'center');
   g.strokeStyle='#7FB3B5';g.lineWidth=10;g.beginPath();g.moveTo(300,600);g.lineTo(300,470);g.lineTo(520,470);g.stroke();
-  const pon=(t%4)<1.2;pumpIcon(g,560,470,1.1,pon,t);txt(g,'12 V hidrofor',560,560,22,C.muted,600,'center');
+  const pon=(t%4)<1.2;pumpIcon(g,560,470,1.1,pon,t);txt(g,'12 V pump',560,560,22,C.muted,600,'center');
   g.beginPath();g.moveTo(598,470);g.lineTo(780,470);g.stroke();
-  rr(g,780,380,120,180,50);g.fillStyle='rgba(255,255,255,.06)';g.fill();g.strokeStyle='#CFE7E8';g.lineWidth=4;g.stroke();txt(g,'Akümülatör',840,600,22,C.muted,600,'center');
+  rr(g,780,380,120,180,50);g.fillStyle='rgba(255,255,255,.06)';g.fill();g.strokeStyle='#CFE7E8';g.lineWidth=4;g.stroke();txt(g,'Accumulator',840,600,22,C.muted,600,'center');
   g.strokeStyle='#7FB3B5';g.lineWidth=10;g.beginPath();g.moveTo(900,470);g.lineTo(1080,470);g.lineTo(1080,560);g.stroke();
-  g.fillStyle=C.amber;g.beginPath();g.arc(1080,500,16,0,7);g.fill();txt(g,'İğneli vana',1120,505,22,C.amber,700);
+  g.fillStyle=C.amber;g.beginPath();g.arc(1080,500,16,0,7);g.fill();txt(g,'Needle valve',1120,505,22,C.amber,700);
   for(let i=0;i<3;i++){const p=(t*1.1+i/3)%1;drop(g,1080,580+p*120,9,C.aqua,1-p)}
   // scale
   rr(g,980,720,200,50,10);g.fillStyle='#CFE7E8';g.fill();rr(g,1010,660,140,60,8);g.fillStyle='rgba(46,196,198,.4)';g.fill();
-  txt(g,`${(t*2.8).toFixed(1).replace('.',',')} g`,1080,755,24,C.bg,800,'center');txt(g,'Terazi',1080,805,22,C.muted,600,'center');
+  txt(g,`${(t*2.8).toFixed(1)} g`,1080,755,24,C.bg,800,'center');txt(g,'Scale',1080,805,22,C.muted,600,'center');
   g.restore();
   // laptop compare
-  const la=fade(t,3,14);card(g,1300,330,500,360,la);txt(g,'Canlı karşılaştırma',1330,385,26,C.white,800,'left',la);
-  txt(g,'Gerçek debi (terazi)',1330,460,22,C.muted,600,'left',la);txt(g,'ölçülecek',1330,510,40,C.aqua,800,'left',la);
-  txt(g,'NABIZ tahmini (basınç + duruş)',1330,580,22,C.muted,600,'left',la);txt(g,'tahmin edilecek',1330,630,40,C.green,800,'left',la);
-  caption(g,[[0.4,14,'Hackathon günü 12 V\'luk bir düzenekte kaçak açıp tahmini canlı sınayacağız.']],t);}});
+  const la=fade(t,3,14);card(g,1300,330,500,360,la);txt(g,'Live comparison',1330,385,26,C.white,800,'left',la);
+  txt(g,'True flow (scale)',1330,460,22,C.muted,600,'left',la);txt(g,'to be measured',1330,510,40,C.aqua,800,'left',la);
+  txt(g,'NABIZ estimate (pressure + stop time)',1330,580,22,C.muted,600,'left',la);txt(g,'to be estimated',1330,630,40,C.green,800,'left',la);
+  caption(g,[[0.4,14,'A leak is opened on a 12 V rig, and the estimate is tested live.']],t);}});
 // 10 end
 S.push({d:8,draw(g,t){bgfill(g);
   if(LOGO){const a=fade(t,.2,8.2,.8);g.save();g.globalAlpha=a;const w=820,h=w*760/1200;g.drawImage(LOGO,W/2-w/2,90,w,h);g.restore();}
-  txt(g,'Safiye Özkan · Emir Metin · Uğur Furkan Yeşil',W/2,720,34,C.txt,600,'center',seg(t,.8,1.8));
-  txt(g,'sayko89.github.io/willo',W/2,790,30,C.green,700,'center',seg(t,1.2,2.2));
-  caption(g,[[1.5,8,'NABIZ: bina suyunu taze, tesisatı sızdırmaz tutmak için. Teşekkürler!']],t);}});
+  txt(g,'sayko89.github.io/willo',W/2,750,34,C.green,700,'center',seg(t,1.2,2.2));
+  caption(g,[[1.5,8,'NABIZ: to keep building water fresh and plumbing leak-free. Thank you!']],t);}});
 
 const starts=[];let acc=0;for(const s of S){starts.push(acc);acc+=s.d}
 const TOTAL=acc;

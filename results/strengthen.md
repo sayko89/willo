@@ -1,43 +1,43 @@
-# Ek deneyler: büyük tank ve model dışı test
+# Extra experiments: large vessel and out-of-model test
 
-Tarih: 2026-11-23 · Betik: `scripts/run_strengthen.py` · Ham sonuçlar: `results/strengthen_runs.csv`, `results/strengthen_summary.json` · 810 koşu
+Date: 2026-11-23 · Script: `scripts/run_strengthen.py` · Raw results: `results/strengthen_runs.csv`, `results/strengthen_summary.json` · 810 runs
 
-Bütün sonuçlar **simülasyondur**. Örneklem küçük (her hücrede 12–15 koşu), oranları ±%10–15 belirsizlikle okuyun.
+All results come from **simulation**. The samples are small (12–15 runs per cell), so read the rates with an uncertainty of ±10–15%.
 
-## A. Büyük tank: yöntem büyük sitede çalışıyor mu?
+## A. Large vessel: does the method work in a large complex?
 
-İlk hedef segment Wilo SiBoost'lu büyük siteler. Bu binalarda basınç tankı büyük, gece kullanımı fazla. Tespit oranını tank boyu ve kullanılan gece sayısına göre ölçtük. Boru kaçağı, gece kullanımı saatte 0,5–3 olay.
+The first target segment is large complexes with Wilo SiBoost. These buildings have a large pressure vessel and more night use. We measured the detection rate by vessel size and number of nights used. Pipe leak, night use 0.5–3 events per hour.
 
-**Tespit oranı, 7 gece (kaçak debisine göre):**
+**Detection rate, 7 nights (by leak rate):**
 
-| Tank | 5 L/sa | 10 L/sa | 20 L/sa | 50 L/sa | Yanlış alarm (kaçaksız) | Debi hatası |
+| Vessel | 5 L/h | 10 L/h | 20 L/h | 50 L/h | False alarms (no leak) | Flow error |
 |---|---|---|---|---|---|---|
-| 24 L | %92 | %100 | %100 | %100 | %8 | %2 |
-| 50 L | %50 | %100 | %100 | %100 | %17 | %5 |
-| 100 L | %25 | %75 | %100 | %100 | %17 | %11 |
+| 24 L | 92% | 100% | 100% | 100% | 8% | 2% |
+| 50 L | 50% | 100% | 100% | 100% | 17% | 5% |
+| 100 L | 25% | 75% | 100% | 100% | 17% | 11% |
 
-**Okuma:**
-- **Tespit eşiği tank boyuyla artıyor.** Fiziği basit: duruş süresi T_off = ΔV / Q. Büyük tankta küçük bir kaçağın duruşu, gecenin sessiz aralığına sığmayacak kadar uzuyor. 24 L tankta 5 L/sa, 50 L tankta 10 L/sa, 100 L tankta 20 L/sa ve üstü güvenilir.
-- **Daha çok gece kullanmak çözüm değil.** 14 ve 21 gecede tespit oranı değişmedi. Büyük tankta yanlış alarm ise arttı (100 L, 21 gece: %67). Bu yüzden 7 gece kalıyor.
-- **Ürüne yansıması:** Kurulumda ΔV ölçülüyor (test vanasıyla kalibrasyon), dolayısıyla binanın tespit eşiği baştan biliniyor. Karnede şu satır yer alır: "Bu binada görebildiğimiz en küçük kaçak: X L/sa". Büyük sitede 20 L/sa eşiği küçük görünmeyebilir, ama bu tek bir dairedeki sürekli akan bir rezervuara denk; ayda ≈14 m³ ve ≈960 TL eder.
-- **Sunumdaki segment ifadesi** buna göre düzeltildi: "SiBoost'lu siteler, büyük tankta eşik ≈20 L/sa; basit hidroforlu apartmanlar, eşik 5–10 L/sa".
+**Reading:**
+- **The detection limit grows with vessel size.** The physics is simple: stop time T_off = ΔV / Q. With a large vessel, the stop caused by a small leak becomes too long to fit into the quiet part of the night. Detection is reliable from 5 L/h with a 24 L vessel, 10 L/h with 50 L and 20 L/h with 100 L.
+- **Using more nights is not the answer.** The detection rate did not change with 14 and 21 nights, while false alarms rose with the large vessel (100 L, 21 nights: 67%). We therefore stay with 7 nights.
+- **What it means for the product:** ΔV is measured at installation (test-valve calibration), so the building's detection limit is known from the start. The report carries this line: "Smallest leak we can see in this building: X L/h". A 20 L/h limit may not sound small for a large complex, but it equals one continuously running cistern in a single apartment: ≈14 m³ and ≈960 TL a month.
+- **The segment statement in the slides** was corrected accordingly: "complexes with SiBoost, limit ≈20 L/h with a large vessel; buildings with simple pumps, limit 5–10 L/h".
 
-## B. Model dışı test: sonuç simülatörün kendi varsayımlarına mı bağlı?
+## B. Out-of-model test: does the result depend on the simulator's own assumptions?
 
-Tahminci, simülatörün varsayılan binası ve gece kullanımıyla geliştirildi. Bu testte bina ve kullanım bilerek **farklı** seçildi, tahmincinin kodu değişmedi:
-- eski tip rezervuar (8–12 L, daha hızlı dolum)
-- daha uzun musluk kullanımları (10–60 sn)
-- daha kalabalık gece (saatte 1–3 olay)
-- farklı pompa ayarı (2,5–3,5 bar)
-- 2 kat basınç sensörü gürültüsü
+The estimator was developed with the simulator's default building and night use. In this test the building and usage were deliberately **different**, and the estimator code was unchanged:
+- old-style cistern (8–12 L, faster refill)
+- longer tap use (10–60 s)
+- busier nights (1–3 events per hour)
+- different pump setpoints (2.5–3.5 bar)
+- twice the pressure sensor noise
 
-| | Ana deney (aynı model) | Model dışı test |
+| | Main experiment (same model) | Out-of-model test |
 |---|---|---|
-| Tespit, ≥10 L/sa | %85–100 | **%97** |
-| Tespit, 5 L/sa | — | %52 |
-| Debi hatası (tespit edilenlerde) | %10 | **%10** |
-| Yanlış alarm | %5 | **%0** |
+| Detection, ≥10 L/h | 85–100% | **97%** |
+| Detection, 5 L/h | — | 52% |
+| Flow error (detected leaks) | 10% | **10%** |
+| False alarms | 5% | **0%** |
 
-Tür ayrımı bu testte ölçülmedi, çünkü tür modeli varsayılan bina verisiyle eğitildi. Yeni bina tipinde yeniden eğitim ya da kurulum kalibrasyonu gerekir. Bu, finaldeki düzenek testinin konusu.
+Type separation was not measured in this test, because the type model was trained on default building data. A new building type needs retraining or calibration at installation. That is a subject for the rig test in the final.
 
-**Sınır:** Bu test de bir simülasyon. "Farklı varsayımlar altında da çalışıyor" gösteriyor, "gerçek binada çalışıyor" göstermiyor. O sorunun cevabı 12 V düzenek testi ve gerçek bir SiBoost kaydı (`docs/v1-test-rig.md`, `docs/canvas-draft.md` §8).
+**Limit:** This test is also a simulation. It shows that the method "also works under different assumptions", not that it "works in a real building". The answer to that question is the 12 V rig test and a real SiBoost record (`docs/v1-test-rig.md`, `docs/canvas-draft.md` §8).

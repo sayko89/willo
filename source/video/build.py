@@ -71,7 +71,7 @@ fc.append(f"{prev}subtitles=subs.ass:fontsdir=/usr/share/fonts/opentype/inter,"
 run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(fc),
      "-map", "[v]", "-t", f"{total:.2f}", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast",
      "-pix_fmt", "yuv420p", "-movflags", "+faststart", "tmp_final.mp4"])
-os.rename("tmp_final.mp4", "../Periapsis_NABIZ_Video.mp4")
+os.rename("tmp_final.mp4", "../NABIZ_Video.mp4")
 print("total", round(total, 2))
-open("../NABIZ_video_metni.txt", "w").write("NABIZ — Video anlatım metni (Periapsis)\n\n" + "\n\n".join(
-    f"[Sahne {i} · {ts(s)[2:7]}]\n" + "\n".join(ls) for i, ((_, ls), s) in enumerate(zip(SCENES, starts), 1)) + "\n")
+open("../NABIZ_video_script.txt", "w").write("NABIZ — Video narration script\n\n" + "\n\n".join(
+    f"[Scene {i} · {ts(s)[2:7]}]\n" + "\n".join(ls) for i, ((_, ls), s) in enumerate(zip(SCENES, starts), 1)) + "\n")

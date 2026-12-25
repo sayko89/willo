@@ -22,6 +22,6 @@ desktop.ini
 .vscode/
 .idea/
 
-# Kişisel çalışma notları (yerelde kalır, repoya gönderilmez)
+# Personal working notes (kept local, not pushed)
 CLAUDE.md
 .claude/

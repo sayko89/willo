@@ -1,12 +1,12 @@
-"""Ek deneyler (ara teslim sonrası güçlendirme).
+"""Extra experiments (strengthening after the interim submission).
 
-A) Büyük tank: tespit oranı tank boyu (24/50/100 L) ve kullanılan gece sayısıyla (7/14/21) nasıl değişiyor?
-   Soru: hedef segment büyük siteler (büyük tank, kalabalık gece); yöntem orada çalışıyor mu?
-B) Model dışı test: tahminciyi kurarken varsaydığımızdan FARKLI bir bina ve kullanım
-   (eski rezervuar 8-12 L, daha uzun musluk kullanımı, 2,5-3,5 bar ayar, 2 kat sensör gürültüsü).
-   Soru: sonuç, simülatörün kendi varsayımlarına mı bağlı?
+A) Large tank: how does the detection rate change with tank size (24/50/100 L) and nights used (7/14/21)?
+   Question: the target segment is large complexes (large tank, busy nights); does the method work there?
+B) Out-of-model test: a building and usage DIFFERENT from what we assumed when building the estimator
+   (old cistern 8-12 L, longer tap use, 2.5-3.5 bar setpoints, twice the sensor noise).
+   Question: does the result depend on the simulator's own assumptions?
 
-Hepsi simülasyon; parametreler varsayım [V]. Çıktı: results/strengthen_summary.json, results/strengthen.md
+All simulation; parameters are assumptions [V]. Output: results/strengthen_summary.json, results/strengthen.md
 """
 from __future__ import annotations
 

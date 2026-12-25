@@ -15,26 +15,26 @@
         0,
         60
       ],
-      "label": "3 günde 1, 23-05"
+      "label": "every 3rd day, 23-05"
     },
     {
       "days": [
         60,
         120
       ],
-      "label": "2 günde 1, 09-21"
+      "label": "every 2nd day, 09-21"
     },
     {
       "days": [
         120,
         180
       ],
-      "label": "her gün, 08-22"
+      "label": "every day, 08-22"
     }
   ],
   "policies": [
     {
-      "policy": "Şamandıra (hep dolu)",
+      "policy": "Float valve (always full)",
       "mean_age_h": 39.365,
       "share_over_limit": 0.072,
       "dry_hours": 0.85,
@@ -42,7 +42,7 @@
       "mean_level_l": 9054.751
     },
     {
-      "policy": "Sabit takvim (kurulumda girilen)",
+      "policy": "Fixed schedule (set at installation)",
       "mean_age_h": 24.183,
       "share_over_limit": 0.0,
       "dry_hours": 38.0,
@@ -50,7 +50,7 @@
       "mean_level_l": 5493.741
     },
     {
-      "policy": "Sabit kural (0.75 günlük)",
+      "policy": "Fixed rule (0.75-day)",
       "mean_age_h": 14.735,
       "share_over_limit": 0.0,
       "dry_hours": 285.55,
@@ -58,7 +58,7 @@
       "mean_level_l": 3070.195
     },
     {
-      "policy": "Sabit kural (1 günlük)",
+      "policy": "Fixed rule (1-day)",
       "mean_age_h": 19.075,
       "share_over_limit": 0.0,
       "dry_hours": 53.95,
@@ -66,7 +66,7 @@
       "mean_level_l": 4324.596
     },
     {
-      "policy": "Sabit kural (1.25 günlük)",
+      "policy": "Fixed rule (1.25-day)",
       "mean_age_h": 24.529,
       "share_over_limit": 0.0,
       "dry_hours": 8.15,
@@ -74,7 +74,7 @@
       "mean_level_l": 5628.3
     },
     {
-      "policy": "Sabit kural (1.5 günlük)",
+      "policy": "Fixed rule (1.5-day)",
       "mean_age_h": 30.204,
       "share_over_limit": 0.002,
       "dry_hours": 3.65,
@@ -82,7 +82,7 @@
       "mean_level_l": 6940.221
     },
     {
-      "policy": "Sabit kural (1.75 günlük)",
+      "policy": "Fixed rule (1.75-day)",
       "mean_age_h": 35.891,
       "share_over_limit": 0.025,
       "dry_hours": 1.75,
@@ -90,7 +90,7 @@
       "mean_level_l": 8253.12
     },
     {
-      "policy": "NABIZ (taban 6 sa)",
+      "policy": "NABIZ (6 h base)",
       "mean_age_h": 18.613,
       "share_over_limit": 0.0,
       "dry_hours": 29.9,
@@ -98,7 +98,7 @@
       "mean_level_l": 4270.922
     },
     {
-      "policy": "NABIZ (taban 12 sa)",
+      "policy": "NABIZ (12 h base)",
       "mean_age_h": 20.613,
       "share_over_limit": 0.0,
       "dry_hours": 16.05,
@@ -106,7 +106,7 @@
       "mean_level_l": 4742.852
     },
     {
-      "policy": "NABIZ (taban 18 sa)",
+      "policy": "NABIZ (18 h base)",
       "mean_age_h": 25.468,
       "share_over_limit": 0.0,
       "dry_hours": 6.2,
@@ -114,7 +114,7 @@
       "mean_level_l": 5859.898
     },
     {
-      "policy": "NABIZ (taban 24 sa)",
+      "policy": "NABIZ (24 h base)",
       "mean_age_h": 31.376,
       "share_over_limit": 0.004,
       "dry_hours": 2.9,
@@ -122,5 +122,5 @@
       "mean_level_l": 7218.157
     }
   ],
-  "headline_policy": "NABIZ (taban 18 sa)"
+  "headline_policy": "NABIZ (18 h base)"
 }

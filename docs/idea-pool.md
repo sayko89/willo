@@ -1,198 +1,198 @@
-# Fikir Havuzu
+# Idea Pool
 
-**Kurallar:**
-- Veri referansları `docs/datasets.md`'deki kaynak numaralarıdır (#n).
-- Wilo ürün bilgileri 2026-11-17'de ürün sayfaları açılarak doğrulandı. Sayfası doğrulanmayan yerlerde "genel pompa" yazıyor.
-- Metrikler tanım olarak verildi. Hedef sayı yazılmadı, çünkü hedefin ancak bir baseline ölçüldükten sonra konması gerekiyor.
+**Rules:**
+- Data references are the source numbers in `docs/datasets.md` (#n).
+- Wilo product information was verified on 2026-11-17 by opening the product pages. Where no page was verified, it says "generic pump".
+- Metrics are given as definitions. No target numbers are written, because a target should only be set after a baseline has been measured.
 
-## Kullanılan Wilo ürünleri
+## Wilo products used
 
-| Ürün | Doğrulanan özellik | Kaynak |
+| Product | Verified feature | Source |
 |---|---|---|
-| Wilo-SiBoost Smart Helix VE | Basınçlandırma ünitesi. 2–4 paralel Helix VE pompası, her pompada entegre frekans konvertörü (25–60 Hz). Basma tarafında 4–20 mA basınç sensörü, emme tarafında basınç sensörü, kuru çalışma algılama. | [wilo.com](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2) |
-| Wilo-Rexa SUPRA | Dalgıç atıksu pompası. Conta ve sızıntı odasında kaçak algılama, opsiyonel titreşim ve yatak sıcaklığı izleme. Wilo-DDI ile Ethernet bağlantısı, ModBus/TCP ve OPC UA desteği. | [wilo.com](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0) |
-| Wilo-Rexa SOLID | Akıllı atıksu pompası. Tıkanma algılama algoritması, kendini temizleme, harici Wilo-EFC frekans konvertörü. DDI üzerinden sargı sıcaklığı, kaçak ve titreşim izleme, veri kaydedici. | [wilo.com](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) |
-| Wilo-Actun ZETOS | Ham su alma ve kuyu pompası. Kullanım alanları: şehir şebekesi, içme suyu, tarım ve sulama. Sayfada izleme veya sensör seçeneği geçmiyor. | [wilo.com](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) |
+| Wilo-SiBoost Smart Helix VE | Pressure boosting unit. 2–4 parallel Helix VE pumps, each with an integrated frequency converter (25–60 Hz). 4–20 mA pressure sensor on the discharge side, pressure sensor on the suction side, dry-run detection. | [wilo.com](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2) |
+| Wilo-Rexa SUPRA | Submersible wastewater pump. Leak detection in the seal and leakage chamber, optional vibration and bearing temperature monitoring. Ethernet connection via Wilo-DDI, ModBus/TCP and OPC UA support. | [wilo.com](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0) |
+| Wilo-Rexa SOLID | Smart wastewater pump. Clog detection algorithm, self-cleaning, external Wilo-EFC frequency converter. Winding temperature, leak and vibration monitoring via DDI, data logger. | [wilo.com](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) |
+| Wilo-Actun ZETOS | Raw water intake and well pump. Uses: municipal network, drinking water, agriculture and irrigation. The page mentions no monitoring or sensor option. | [wilo.com](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) |
 
-**Wilo bağı ölçeği:**
-- **Doğrudan:** Fikir pompanın kendi sensör verisini kullanıyor ya da pompanın kontrolünü değiştiriyor.
-- **Dolaylı:** Fikir pompa işletmesini etkileyen sistem verisini kullanıyor.
-- **Yok.**
-
----
-
-## 1. Su Temini
-
-### A1. Baraj doluluk tahmini (İstanbul)
-- **Problem:** Kuraklık dönemlerinde ham su alma ve pompalama planı geç yapılıyor.
-- **Veri:** #9 (baraj bazında günlük doluluk, 2000–2024), #10 (günlük yağış ve tüketim, 2011–2024). Login yok.
-- **AI yöntemi:** Gecikmeli (lag) yağış ve tüketim özellikleriyle LightGBM veya SARIMAX. 7 ve 30 gün sonrası için tahmin.
-- **Wilo bağı:** Dolaylı. Ham su alma pompalarının işletme planına girdi olur, örneğin [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos).
-- **Metrik:** Test döneminde MAE (yüzde puan). Baseline olarak "bugünkü değer yarın da aynı kalır" (persistence) tahmini kullanılır.
-- **Demo puanı: 5.** Veri küçük, temiz ve login gerektirmiyor. Klasik zaman serisi işi.
-- **Riskler:**
-  - İBB serileri **2024 Şubat'ta bitiyor**. Demo "geçmiş üzerinde backtest" olarak sunulmalı.
-  - #9'daki iki dosyanın ölçeği farklı (0–1 oran ve %).
-
-### A2. İstanbul günlük su talebi tahmini
-- **Problem:** Talep zirveleri (yaz, bayram) önceden bilinmezse pompalar plansız çalışıyor.
-- **Veri:** #10 (İstanbul günlük tüketimi, m³/gün). Aylık çapraz kontrol için #11.
-- **AI yöntemi:** Gradient boosting. Özellikler: takvim (gün, ay, tatil) ve yağış lag'ları. Karşılaştırma için Prophet.
-- **Wilo bağı:** Dolaylı. Basınçlandırma ve terfi pompalarının günlük çalışma çizelgesine girdi olur (genel pompa).
-- **Metrik:** 1 ve 7 gün sonrası için MAPE. Baseline: geçen haftanın aynı günü.
-- **Demo puanı: 5.** Tek bir seri, hızlı sonuç verir.
-- **Riskler:**
-  - İBB serileri **2024 Şubat'ta bitiyor**.
-  - #11'de 2020 öncesi ve sonrası arasında **~1000 kat birim farkı** var, Aralık 2019 değeri de anormal. #11 kullanılırsa önce normalize edilmeli.
-  - Sıcaklık verisi `datasets.md`'de yok, bu yüzden yaz zirvesini açıklayan önemli bir değişken eksik.
-
-## 2. İçme Suyu Arıtımı
-
-### B1. Su kalitesi parametrelerinden içilebilirlik sınıflandırması
-- **Problem:** Laboratuvar sonucunu beklemeden riskli su erkenden işaretlenebilir.
-- **Veri:** #19. Kaggle hesabı gerekiyor.
-- **AI yöntemi:** Eksik değer doldurma (imputation) ve ardından gradient boosting, açıklanabilirlik için SHAP.
-- **Wilo bağı:** Yok. Doğrulanmış bir arıtma ürünü bağlantısı bulamadım (genel pompa).
-- **Metrik:** ROC-AUC ve F1.
-- **Demo puanı: 4.** Teknik olarak kolay ama değeri zayıf.
-- **Riskler:**
-  - Verinin nereden ve nasıl toplandığı belli değil.
-  - Sonradan eksik değer eklenmiş.
-  - Jüri verinin güvenilirliğini sorgulayabilir.
-
-## 3. Dağıtım / Basınçlandırma
-
-### C1. Şebekede kaçak tespiti (SCADA basınç ve debi)
-- **Problem:** Kaçaklar haftalar sonra fark ediliyor. Su kaybı ve gereksiz pompa enerjisi oluşuyor.
-- **Veri:** #3 BattLeDIM. 2018–2019 basınç, debi ve seviye verisi ile kaçak etiketleri. CSV'ler yaklaşık 190 MB. Login yok.
-- **AI yöntemi:** Her sensör için beklenen basıncı tahmin eden bir model (regresyon veya LSTM). Gerçek değerle tahmin arasındaki farka (residual) CUSUM uygulanarak alarm üretilir.
-- **Wilo bağı:** Dolaylı. [Wilo-SiBoost Smart Helix VE](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2) basma tarafında zaten bir basınç sensörü taşıyor, bu sensör bir kaçak göstergesi olarak kullanılabilir. Ancak BattLeDIM'deki sensörler şebeke sensörleri, pompa sensörü değil.
-- **Metrik:** Kaçak tespit F1'i ve tespite kadar geçen ortalama süre (saat). Doğruluk `2018/2019_Leakages.csv` dosyalarına göre ölçülür.
-- **Demo puanı: 4.** Etiket hazır. Ancak sensör sayısı ve örnekleme aralığı henüz doğrulanmadı, README'nin okunması gerekiyor.
-- **Riskler:**
-  - Kaçağın yerini bulmak (lokalizasyon) 3 güne sığmaz. Kapsam yalnız tespitle sınırlı tutulmalı.
-
-### C2. Basınç yönetimi için pompa hızı optimizasyonu
-- **Problem:** Gece talep düşükken yüksek basınç hem kaçağı hem de enerji tüketimini artırıyor.
-- **Veri:** #2 WNTR ile #1 veya #3'teki EPANET modeli (`L-TOWN.inp`) üzerinde simülasyon.
-- **AI yöntemi:** Simülasyondan bir vekil (surrogate) model öğrenilir. Ardından minimum basınç kısıtı altında pompa hızı optimize edilir. Pekiştirmeli öğrenme (RL) bir alternatif.
-- **Wilo bağı:** **Doğrudan.** SiBoost Smart Helix VE'deki her pompanın 25–60 Hz frekans konvertörü var. Fikir, bu pompaların hız ayarını belirliyor ([wilo.com](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2)).
-- **Metrik:** Simüle edilen enerji (kWh/gün) ve kaçak hacmi. Sabit hız senaryosuyla karşılaştırılır. Minimum basınç kısıtı ihlal edilmemeli.
-- **Demo puanı: 3.** Simülasyon, vekil model ve optimizasyon üç ayrı katman. 3 gün için riskli.
-- **Riskler:**
-  - L-TOWN modelinde pompa olup olmadığı doğrulanmadı.
-
-## 4. Pompa sağlığı (tüm halkalarda geçerli)
-
-### P1. Pompa anomali tespiti (titreşim, akım, basınç, debi)
-- **Problem:** Pompa arızaları fark edildiğinde iş işten geçmiş oluyor. Plansız duruş ve servis maliyeti doğuyor.
-- **Veri:** #5 SKAB. Su pompalı sirkülasyon düzeneğinden 8 sensör ile `anomaly` ve `changepoint` etiketleri. Login yok.
-- **AI yöntemi:** Isolation Forest, LSTM autoencoder ve değişim noktası (changepoint) tespiti karşılaştırılır. Alarm eşiği normal çalışma verisinden kalibre edilir.
-- **Wilo bağı:** **Doğrudan.**
-  - [Wilo-Rexa SUPRA](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0) ve [Wilo-Rexa SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) DDI üzerinden titreşim, sıcaklık ve kaçak izliyor. Fikir, bu sinyaller üzerine kurulacak bir AI katmanı.
-  - Gömülü sistem ve sensör bilgin burada doğrudan işe yarar.
-- **Metrik:** Nokta anomaliler için F1, değişim noktaları için tespit gecikmesi (saniye) ve aylık yanlış alarm sayısı.
-- **Demo puanı: 5.** Veri küçük ve etiketli, CSV olarak hazır. Canlı akış simülasyonu Streamlit'te kolay.
-- **Riskler:**
-  - **SKAB GPL-3.0 lisanslı.** Veri repoya konmamalı, `data/raw/` altında tutulup indirme scripti ile alınmalı.
-  - Test düzeneği Wilo pompası değil. Gerçek saha verisine genellenmesi kanıtlanmış değil.
-
-### P2. Pompa arıza öncesi uyarı (kestirimci bakım)
-- **Problem:** Bir yılda 7 arıza yaşanmış, belirgin bir örüntü görülmüyor. Arızadan önce uyarı vermek gerekiyor.
-- **Veri:** #18. 52 sensörlü gerçek su pompası verisi. Kaggle hesabı gerekiyor.
-- **AI yöntemi:** Arızadan önceki N saati pozitif olarak etiketleyip sınıflandırma (gradient boosting) yapılır. Alternatif olarak sadece normal veriyle eğitilmiş autoencoder kullanılır.
-- **Wilo bağı:** **Doğrudan** (pompa verisi), ama pompanın markası bilinmiyor (genel pompa).
-- **Metrik:** Arızadan kaç saat önce uyarı verildiği (lead time), yakalanan arıza oranı (7 arızanın kaçı) ve yanlış alarm sayısı.
-- **Demo puanı: 4.** Veri gerçek ve hikâyesi güçlü. Ancak etiket sütunu doğrulanmadı ve 7 olay istatistik için az.
-- **Riskler:**
-  - **Lisans "Unknown".**
-  - Kaggle girişi gerekiyor.
-  - Sütun adları ve etiket değerleri doğrulanmadı.
-
-### P3. Pompa iç kaçağı derecelendirmesi
-- **Problem:** Pompa iç kaçağı verimi düşürüyor ama dışarıdan görülmüyor.
-- **Veri:** #6 UCI Hydraulic Systems. 2,205 döngü, `internal pump leakage` etiketi 0/1/2 seviyeli. Login yok.
-- **AI yöntemi:** Basınç, motor gücü ve debi sinyallerinden istatistiksel ve FFT özellikleri çıkarılır, ardından random forest veya gradient boosting ile sınıflandırılır.
-- **Wilo bağı:** **Doğrudan, ama kısmi.** Rexa SUPRA'da conta ve sızıntı odası için kaçak algılama var ([wilo.com](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0)). Ancak veri hidrolik yağ devresinden geliyor, su pompasından değil.
-- **Metrik:** 3 sınıf için macro-F1 ve karışıklık matrisi.
-- **Demo puanı: 5.** Veri temiz, CC BY 4.0 lisanslı, `ucimlrepo` ile tek satırda yükleniyor.
-- **Riskler:**
-  - Akışkan suyla aynı değil. Jüriye "yöntem transferi" olarak anlatılmalı.
-
-## 5. Atıksu Transferi
-
-### D1. Yağış tahminine dayalı terfi istasyonu pompa kontrolü
-- **Problem:** Islak kuyu pompaları seviyeye tepki vererek çalışıyor. Yağmur başlamadan kuyuyu boşaltmadıkları için taşma ve enerji zirvesi oluşuyor.
-- **Veri:** #8 SWMM/pyswmm simülasyonu, yağış girdisi olarak #10.
-- **AI yöntemi:** Gelen debi tahmin edilir (gradient boosting). Pompa çalışma takvimi buna göre kurallarla veya MPC ile önceden ayarlanır. pyswmm ile kapalı döngüde test edilir.
-- **Wilo bağı:** **Doğrudan.** Rexa SOLID harici Wilo-EFC ile hız kontrollü çalışıyor. Rexa SUPRA, DDI üzerinden ModBus/TCP ve OPC UA ile entegre olabiliyor ([SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid), [SUPRA](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0)).
-- **Metrik:** Taşma hacmi (m³) ve pompa enerjisi (kWh). Klasik seviye kontrolüyle karşılaştırılır.
-- **Demo puanı: 3.** Hazır bir SWMM modeli `datasets.md`'de yok, örnek ıslak kuyu modelini sıfırdan kurmak gerekiyor.
-- **Riskler:**
-  - #10 **2024'te bitiyor**, ama simülasyon girdisi olarak yeterli.
-  - Model sentetik olacak.
-
-## 6. Atıksu Arıtımı
-
-### E1. Arıtma tesisi çıkış kalitesi tahmini
-- **Problem:** Çıkış BOİ ve KOİ değerleri geç ölçülüyor, deşarj limiti aşımı sonradan fark ediliyor.
-- **Veri:** #7 UCI Water Treatment Plant. 527 gün, 38 değişken. Login yok. Bağlam için #14.
-- **AI yöntemi:** Giriş ve ara aşama ölçümlerinden çıkış BOİ, KOİ ve AKM için regresyon. Tesis durumlarını bulmak için kümeleme.
-- **Wilo bağı:** Yok veya dolaylı (genel pompa). Doğrulanmış bir arıtma ürünü bağlantısı yok.
-- **Metrik:** Çıkış parametreleri için MAE ve R², limit aşımını yakalama oranı.
-- **Demo puanı: 4.** Veri çok küçük ve hızlı çalışılır.
-- **Riskler:**
-  - Veri 1993 tarihli ve tek tesisten.
-  - 527 örnek genelleme için az.
-
-## 7. Sulama / Yeniden Kullanım
-
-### F1. Park sulama suyu ihtiyacı analizi
-- **Problem:** Yeşil alan sulaması, yağışa bakılmadan sabit bir planla yapılıyor.
-- **Veri:** #15 (yıllık sulama suyu, 2017–2025, 9 satır) ve #10 (yağış).
-- **AI yöntemi:** Basit regresyon veya kural tabanlı model.
-- **Wilo bağı:** Dolaylı. [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) sayfasında tarım ve sulama kullanım alanı olarak geçiyor.
-- **Metrik:** Yağışa göre ayarlanmış senaryoda tasarruf edilen su (m³).
-- **Demo puanı: 2.** 9 yıllık nokta model eğitmeye yetmiyor. Günlük sulama verisi yok.
-- **Riskler:**
-  - Veri yetersiz.
-  - #10 **2024'te bitiyor**.
-
-## 8. Taşkın Önleme
-
-### G1. Kentsel taşkın için hızlı vekil model (SWMM emülatörü)
-- **Problem:** Fiziksel simülasyon yavaş olduğu için yağış anında hızlı risk haritası çıkarılamıyor.
-- **Veri:** #8 SWMM ile yağış senaryoları üretilir, gerçekçi yağış profili için #10 kullanılır.
-- **AI yöntemi:** Çok sayıda SWMM koşusundan yağış → düğüm taşkın hacmi eşlemesini öğrenen bir vekil model (gradient boosting veya MLP).
-- **Wilo bağı:** Dolaylı (genel pompa). Yağmur suyu pompa istasyonu ürünü doğrulanmadı.
-- **Metrik:** Vekil modelin SWMM'ye göre taşkın hacmi hatası (MAE) ve hızlanma katsayısı.
-- **Demo puanı: 3.** SWMM modeli kurmak ve senaryo üretmek zaman alıyor.
-- **Riskler:**
-  - #10 **2024'te bitiyor**.
-  - Model sentetik.
+**Scale for the link to Wilo:**
+- **Direct:** The idea uses the pump's own sensor data or changes how the pump is controlled.
+- **Indirect:** The idea uses system data that affects pump operation.
+- **None.**
 
 ---
 
-## En güçlü 3 fikir
+## 1. Water Supply
 
-**Seçim kriteri:**
-- Demo puanı ≥4 ve Wilo bağı "Doğrudan" olmalı.
-- Eşitlik olursa Türkiye verisi kullanan fikir tercih edilir.
-- Kriterlere uyan tam olarak 3 fikir var. Hiçbiri Türkiye verisi kullanmıyor.
+### A1. Dam level forecast (Istanbul)
+- **Problem:** In dry periods, raw water intake and pumping are planned too late.
+- **Data:** #9 (daily level per dam, 2000–2024), #10 (daily rainfall and consumption, 2011–2024). No login.
+- **AI method:** LightGBM or SARIMAX with lagged rainfall and consumption features. Forecasts 7 and 30 days ahead.
+- **Link to Wilo:** Indirect. Input for the operating plan of raw water intake pumps, e.g. [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos).
+- **Metric:** MAE (percentage points) on the test period. Baseline: "tomorrow equals today" (persistence).
+- **Demo score: 5.** The data is small and clean and needs no login. A classic time series task.
+- **Risks:**
+  - The İBB series **end in February 2024**. The demo should be presented as a "backtest on the past".
+  - The two files in #9 use different scales (0–1 ratio and %).
 
-| | P1. Pompa anomali tespiti | P3. Pompa iç kaçağı | P2. Arıza öncesi uyarı |
+### A2. Daily water demand forecast for Istanbul
+- **Problem:** If demand peaks (summer, holidays) are not known in advance, pumps run without a plan.
+- **Data:** #10 (Istanbul's daily consumption, m³/day). #11 for a monthly cross-check.
+- **AI method:** Gradient boosting. Features: calendar (day, month, holiday) and rainfall lags. Prophet for comparison.
+- **Link to Wilo:** Indirect. Input for the daily schedule of boosting and lift pumps (generic pump).
+- **Metric:** MAPE 1 and 7 days ahead. Baseline: the same day last week.
+- **Demo score: 5.** A single series that gives quick results.
+- **Risks:**
+  - The İBB series **end in February 2024**.
+  - #11 has a **~1000× unit difference** between before and after 2020, and the December 2019 value is abnormal. If #11 is used it must be normalised first.
+  - `datasets.md` has no temperature data, so an important variable explaining the summer peak is missing.
+
+## 2. Drinking Water Treatment
+
+### B1. Classifying potability from water quality parameters
+- **Problem:** Risky water could be flagged early, without waiting for the laboratory result.
+- **Data:** #19. Needs a Kaggle account.
+- **AI method:** Imputation followed by gradient boosting, with SHAP for explainability.
+- **Link to Wilo:** None. I found no verified link to a treatment product (generic pump).
+- **Metric:** ROC-AUC and F1.
+- **Demo score: 4.** Technically easy but of little value.
+- **Risks:**
+  - It is not clear where or how the data was collected.
+  - Missing values were added afterwards.
+  - The jury may question how reliable the data is.
+
+## 3. Distribution / Pressure Boosting
+
+### C1. Leak detection in the network (SCADA pressure and flow)
+- **Problem:** Leaks are noticed weeks later, causing water loss and wasted pump energy.
+- **Data:** #3 BattLeDIM. Pressure, flow and level data for 2018–2019 with leak labels. The CSVs are about 190 MB. No login.
+- **AI method:** A model that predicts the expected pressure for each sensor (regression or LSTM). An alarm is raised by applying CUSUM to the residual between actual and predicted values.
+- **Link to Wilo:** Indirect. [Wilo-SiBoost Smart Helix VE](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2) already has a pressure sensor on the discharge side, which could serve as a leak indicator. The sensors in BattLeDIM, however, are network sensors, not pump sensors.
+- **Metric:** Leak detection F1 and mean time to detection (hours). Accuracy is measured against the `2018/2019_Leakages.csv` files.
+- **Demo score: 4.** Labels are ready. The number of sensors and sampling interval are not yet verified; the README must be read.
+- **Risks:**
+  - Locating the leak does not fit into 3 days. The scope must be limited to detection.
+
+### C2. Optimising pump speed for pressure management
+- **Problem:** At night, when demand is low, high pressure increases both leakage and energy use.
+- **Data:** Simulation with #2 WNTR on the EPANET model from #1 or #3 (`L-TOWN.inp`).
+- **AI method:** A surrogate model is learned from the simulation. Pump speed is then optimised under a minimum pressure constraint. Reinforcement learning (RL) is an alternative.
+- **Link to Wilo:** **Direct.** Each pump in SiBoost Smart Helix VE has a 25–60 Hz frequency converter. The idea sets the speed of these pumps ([wilo.com](https://wilo.com/gb/en/Products/en/application/wilo-siboost-smart-helix-ve?page=2)).
+- **Metric:** Simulated energy (kWh/day) and leak volume, compared with a fixed-speed scenario. The minimum pressure constraint must not be violated.
+- **Demo score: 3.** Simulation, surrogate model and optimisation are three separate layers. Risky for 3 days.
+- **Risks:**
+  - It was not verified whether the L-TOWN model has a pump.
+
+## 4. Pump health (applies to all stages)
+
+### P1. Pump anomaly detection (vibration, current, pressure, flow)
+- **Problem:** By the time a pump fault is noticed it is too late, leading to unplanned downtime and service costs.
+- **Data:** #5 SKAB. 8 sensors from a circulation rig with a water pump, with `anomaly` and `changepoint` labels. No login.
+- **AI method:** Comparison of Isolation Forest, an LSTM autoencoder and changepoint detection. The alarm threshold is calibrated on normal operating data.
+- **Link to Wilo:** **Direct.**
+  - [Wilo-Rexa SUPRA](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0) and [Wilo-Rexa SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid) monitor vibration, temperature and leaks via DDI. The idea is an AI layer on top of these signals.
+  - Knowledge of embedded systems and sensors is directly useful here.
+- **Metric:** F1 for point anomalies, detection delay (seconds) for changepoints, and false alarms per month.
+- **Demo score: 5.** The data is small, labelled and ready as CSV. A live stream simulation is easy in Streamlit.
+- **Risks:**
+  - **SKAB is GPL-3.0 licensed.** The data must not be put in the repository; it should be kept under `data/raw/` and fetched with a download script.
+  - The test rig does not use a Wilo pump. Generalisation to real field data is not proven.
+
+### P2. Early warning before pump failure (predictive maintenance)
+- **Problem:** 7 failures in a year with no obvious pattern. A warning is needed before the failure.
+- **Data:** #18. Data from a real water pump with 52 sensors. Needs a Kaggle account.
+- **AI method:** Label the N hours before a failure as positive and classify (gradient boosting). Alternatively, an autoencoder trained only on normal data.
+- **Link to Wilo:** **Direct** (pump data), but the pump's brand is unknown (generic pump).
+- **Metric:** How many hours before the failure the warning comes (lead time), share of failures caught (out of 7) and number of false alarms.
+- **Demo score: 4.** The data is real and tells a strong story. The label column was not verified, though, and 7 events are few for statistics.
+- **Risks:**
+  - **Licence "Unknown".**
+  - A Kaggle login is needed.
+  - Column names and label values were not verified.
+
+### P3. Grading internal pump leakage
+- **Problem:** Internal leakage lowers the pump's efficiency but is not visible from outside.
+- **Data:** #6 UCI Hydraulic Systems. 2,205 cycles, `internal pump leakage` label with levels 0/1/2. No login.
+- **AI method:** Statistical and FFT features are extracted from pressure, motor power and flow signals, then classified with random forest or gradient boosting.
+- **Link to Wilo:** **Direct, but partial.** Rexa SUPRA has leak detection for the seal and leakage chamber ([wilo.com](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0)). The data, however, comes from a hydraulic oil circuit, not a water pump.
+- **Metric:** Macro-F1 over 3 classes and a confusion matrix.
+- **Demo score: 5.** The data is clean, CC BY 4.0 licensed and loads in one line with `ucimlrepo`.
+- **Risks:**
+  - The fluid is not water. It must be presented to the jury as "method transfer".
+
+## 5. Wastewater Transport
+
+### D1. Lift station pump control based on rainfall forecasts
+- **Problem:** Wet well pumps react to the level. They do not empty the well before the rain starts, which leads to overflows and energy peaks.
+- **Data:** #8 SWMM/pyswmm simulation, with #10 as rainfall input.
+- **AI method:** Inflow is forecast (gradient boosting). The pump schedule is set in advance accordingly, with rules or MPC, and tested in a closed loop with pyswmm.
+- **Link to Wilo:** **Direct.** Rexa SOLID runs with speed control through an external Wilo-EFC. Rexa SUPRA can be integrated via DDI with ModBus/TCP and OPC UA ([SOLID](https://wilo.com/ng/en/Catalogue/en/products-expertise/wilo-rexa-solid), [SUPRA](https://wilo.com/gb/en/Products/en/products-expertise/wilo-rexa-supra?t=0)).
+- **Metric:** Overflow volume (m³) and pump energy (kWh), compared with conventional level control.
+- **Demo score: 3.** `datasets.md` has no ready SWMM model, so a sample wet well model must be built from scratch.
+- **Risks:**
+  - #10 **ends in 2024**, but this is sufficient as simulation input.
+  - The model will be synthetic.
+
+## 6. Wastewater Treatment
+
+### E1. Forecasting effluent quality of a treatment plant
+- **Problem:** Effluent BOD and COD are measured late, so exceeding the discharge limit is noticed afterwards.
+- **Data:** #7 UCI Water Treatment Plant. 527 days, 38 variables. No login. #14 for context.
+- **AI method:** Regression of effluent BOD, COD and suspended solids from inlet and intermediate measurements. Clustering to find plant states.
+- **Link to Wilo:** None or indirect (generic pump). There is no verified link to a treatment product.
+- **Metric:** MAE and R² for effluent parameters, share of limit exceedances caught.
+- **Demo score: 4.** The data is very small and quick to work with.
+- **Risks:**
+  - The data is from 1993 and from a single plant.
+  - 527 samples are few for generalisation.
+
+## 7. Irrigation / Reuse
+
+### F1. Analysis of irrigation water needs in parks
+- **Problem:** Green areas are watered on a fixed plan, regardless of rainfall.
+- **Data:** #15 (yearly irrigation water, 2017–2025, 9 rows) and #10 (rainfall).
+- **AI method:** Simple regression or a rule-based model.
+- **Link to Wilo:** Indirect. The [Wilo-Actun ZETOS](https://wilo.com/us/en_us/Products/en/products-expertise/wilo-actun-zetos) page lists agriculture and irrigation as uses.
+- **Metric:** Water saved (m³) in a rainfall-adjusted scenario.
+- **Demo score: 2.** 9 yearly points are not enough to train a model. There is no daily irrigation data.
+- **Risks:**
+  - Insufficient data.
+  - #10 **ends in 2024**.
+
+## 8. Flood Prevention
+
+### G1. A fast surrogate model for urban flooding (SWMM emulator)
+- **Problem:** Physical simulation is slow, so a risk map cannot be produced quickly while it is raining.
+- **Data:** Rainfall scenarios are generated with #8 SWMM, using #10 for a realistic rainfall profile.
+- **AI method:** A surrogate model (gradient boosting or MLP) that learns the mapping from rainfall to node flood volume from many SWMM runs.
+- **Link to Wilo:** Indirect (generic pump). No stormwater pump station product was verified.
+- **Metric:** Flood volume error (MAE) of the surrogate relative to SWMM, and the speed-up factor.
+- **Demo score: 3.** Building the SWMM model and generating scenarios takes time.
+- **Risks:**
+  - #10 **ends in 2024**.
+  - The model is synthetic.
+
+---
+
+## The 3 strongest ideas
+
+**Selection criteria:**
+- The demo score must be ≥4 and the link to Wilo "Direct".
+- In a tie, an idea that uses Turkish data is preferred.
+- Exactly 3 ideas meet the criteria. None of them uses Turkish data.
+
+| | P1. Pump anomaly detection | P3. Internal pump leakage | P2. Early failure warning |
 |---|---|---|---|
-| Veri | #5 SKAB | #6 UCI Hydraulic | #18 Kaggle pump |
-| Login | Yok | Yok | **Kaggle hesabı** |
-| Etiket | anomaly + changepoint | pompa kaçağı 0/1/2 | 7 arıza (sütun doğrulanmadı) |
-| Lisans | GPL-3.0 (veri repo dışında tutulmalı) | CC BY 4.0 | **Unknown** |
-| Akışkan | Su | Hidrolik yağ | Su |
-| AI | Isolation Forest / AE / changepoint | Özellik çıkarımı + sınıflandırma | Arıza öncesi pencere sınıflandırma |
-| Wilo ürünü | Rexa SUPRA / SOLID (DDI: titreşim, sıcaklık, kaçak) | Rexa SUPRA (conta kaçak algılama) | genel pompa |
-| Metrik | F1, tespit gecikmesi, yanlış alarm | macro-F1 | Uyarı süresi, yakalanan arıza oranı, yanlış alarm |
-| Demo puanı | 5 | 5 | 4 |
-| Ana risk | Test düzeneği gerçek saha değil | Su değil yağ | Lisans belirsiz, 7 olay az |
+| Data | #5 SKAB | #6 UCI Hydraulic | #18 Kaggle pump |
+| Login | No | No | **Kaggle account** |
+| Labels | anomaly + changepoint | pump leakage 0/1/2 | 7 failures (column not verified) |
+| Licence | GPL-3.0 (data must stay outside the repo) | CC BY 4.0 | **Unknown** |
+| Fluid | Water | Hydraulic oil | Water |
+| AI | Isolation Forest / AE / changepoint | Feature extraction + classification | Pre-failure window classification |
+| Wilo product | Rexa SUPRA / SOLID (DDI: vibration, temperature, leak) | Rexa SUPRA (seal leak detection) | generic pump |
+| Metric | F1, detection delay, false alarms | macro-F1 | Lead time, share of failures caught, false alarms |
+| Demo score | 5 | 5 | 4 |
+| Main risk | The test rig is not a real site | Oil, not water | Unclear licence, only 7 events |
 
-**Not:** Kriterlerin sonucunda üç fikrin üçü de pompa sağlığı üzerine. Daha çeşitli bir set istersen kriter dışında kalan en iyi iki aday şunlar:
-- **A2 (talep tahmini):** Puanı 5, Türkiye verisi kullanıyor, ama Wilo bağı dolaylı.
-- **C1 (kaçak tespiti):** Puanı 4, ama Wilo bağı dolaylı.
+**Note:** The criteria lead to three ideas that are all about pump health. For a more varied set, the two best candidates outside the criteria are:
+- **A2 (demand forecast):** Score 5, uses Turkish data, but the link to Wilo is indirect.
+- **C1 (leak detection):** Score 4, but the link to Wilo is indirect.

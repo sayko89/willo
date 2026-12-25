@@ -1,190 +1,190 @@
-# Simülasyon sonuçları
+# Simulation results
 
-Tarih: 2026-11-23. Bütün sonuçlar **simülasyondur**. Gerçek bina verisi yok. Parametrelerin çoğu varsayım [V]; kaynaklı olanlar [K] diye işaretli (`src/sim/*.py`). Yeniden üretmek için:
+Date: 2026-11-23. All results come from **simulation**. There is no real building data. Most parameters are assumptions [V]; sourced ones are marked [K] (`src/sim/*.py`). To reproduce:
 
 ```powershell
 python scripts\run_leak.py
 python scripts\run_tank.py
-python scripts\run_checks.py   # ek sağlamlık testleri A–F (run_leak.py'den sonra)
+python scripts\run_checks.py   # extra robustness tests A–F (after run_leak.py)
 ```
 
 ---
 
-## 1. Kaçak (V1): hidrofor verisinden gece kaçağı
+## 1. Leak (V1): night leaks from booster pump data
 
-**Kurgu.**
-- Gece 00:00–05:00 penceresi, 1 sn okuma aralığı, sabit hızlı pompa (SC, iki eşikli kontrol). Membranlı basınç tankı Boyle yasasıyla modellendi.
-- Gece kullanımı: sifon ve musluk olayları, saatte 0,5–3 olay [V].
-- Kaçak modelleri: boru (orifis, Q ∝ √p) ve klozet rezervuarı (dönemsel dolum darbeleri).
-- Modele giden veri Modbus'tan okunacak veriye benziyor:
-  - Basınç: 0,1 bar adımlı, ±0,02 bar gürültülü.
-  - Pompa "çalışıyor" biti.
-  - Hesaplanmış debi: yalnız karşılaştırma için kullanıldı.
-- Tank hacmi koşudan koşuya değişiyor: 24, 50 veya 100 L [V].
-- Her tahmin **7 gecelik** veriden yapılıyor.
+**Setup.**
+- Night window 00:00–05:00, 1 s polling, fixed-speed pump (SC, two-threshold control). The diaphragm pressure vessel is modelled with Boyle's law.
+- Night use: flush and tap events, 0.5–3 events per hour [V].
+- Leak models: pipe (orifice, Q ∝ √p) and toilet cistern (periodic refill pulses).
+- The data given to the model resembles what would be read over Modbus:
+  - Pressure: 0.1 bar steps, ±0.02 bar noise.
+  - Pump "running" bit.
+  - Calculated flow: used only for comparison.
+- Vessel volume varies between runs: 24, 50 or 100 L [V].
+- Each estimate is made from **7 nights** of data.
 
-**Yöntem** (`src/sim/leak_estimator.py`):
-- Pompa dururken kaçak tankı boşaltır, bu yüzden duruş süresi T_off ≈ ΔV / Q olur.
-- Gece kullanımı duruşu yalnız **kısaltır**. Bu yüzden 7 gecedeki en uzun duruşlar ΔV / Q etrafında dar bir küme oluşturur.
-- Kaçak kararı için üç koşul aranıyor:
-  1. Küme dar olmalı (değişim katsayısı ≤ 0,10).
-  2. Kümede en az 4 duruş olmalı.
-  3. Küme en az 3 farklı gecede görülmeli.
-- ΔV, kurulumda bir kez **bilinen 10 L/sa'lik test vanası** açılarak kalibre ediliyor. Bunun nedeni pompanın kapama basıncını biraz aşması ve Boyle hesabının gerçekte çekilen hacmi eksik vermesi.
-- Eşik 15 eğitim tohumunda seçildi, sonuçlar 20 ayrı test tohumunda ölçüldü. Toplam 260 test koşusu var.
+**Method** (`src/sim/leak_estimator.py`):
+- While the pump is stopped the leak drains the vessel, so the stop time is T_off ≈ ΔV / Q.
+- Night use only **shortens** a stop. The longest stops over 7 nights therefore form a narrow cluster around ΔV / Q.
+- Three conditions must hold to report a leak:
+  1. The cluster must be narrow (coefficient of variation ≤ 0.10).
+  2. It must contain at least 4 stops.
+  3. It must appear on at least 3 different nights.
+- ΔV is calibrated once at installation by opening a **test valve with a known 10 L/h flow**. The reason is that the pump slightly overshoots its cut-out pressure, so Boyle's law underestimates the volume actually drawn.
+- The threshold was chosen on 15 training seeds and results were measured on 20 separate test seeds. There are 260 test runs in total.
 
-**Sonuçlar (test kümesi)**
+**Results (test set)**
 
-| Gösterge | Değer |
+| Indicator | Value |
 |---|---|
-| Kaçak yokken yanlış alarm | 20 koşudan 1'inde (%5) |
-| %90+ tespit edilen en küçük kaçak | **20 L/sa** (10 L/sa'te %85–90) |
-| Tespit edilen kaçaklarda debi hatası (MAPE) | **%10** |
-| Basit yöntem: pompalanan hacim / süre | Ortalama %131 hata. Gece kullanımını da kaçak sayıyor, medyan sapma +6,3 L/sa. |
-| Anlık hesaplanmış debi (Seviye 2 register) | Bütün senaryolarda medyan **0 L/sa**. Pompa gece çoğunlukla duruyor. |
+| False alarms with no leak | 1 in 20 runs (5%) |
+| Smallest leak with 90%+ detection | **20 L/h** (85–90% at 10 L/h) |
+| Flow error on detected leaks (MAPE) | **10%** |
+| Simple method: pumped volume / time | 131% mean error. It also counts night use as a leak; median bias +6.3 L/h. |
+| Instantaneous calculated flow (Level 2 register) | Median **0 L/h** in every scenario. The pump is stopped for most of the night. |
 
-Kaçak debisine göre tespit oranı:
+Detection rate by leak rate:
 
-| Kaçak (L/sa) | 2 | 3 | 5 | 10 | 20 | 50 |
+| Leak (L/h) | 2 | 3 | 5 | 10 | 20 | 50 |
 |---|---|---|---|---|---|---|
-| Boru | 0,15 | 0,30 | 0,60 | 0,85 | 1,00 | 1,00 |
-| Rezervuar | 0,20 | 0,30 | 0,65 | 0,90 | 1,00 | 1,00 |
+| Pipe | 0.15 | 0.30 | 0.60 | 0.85 | 1.00 | 1.00 |
+| Cistern | 0.20 | 0.30 | 0.65 | 0.90 | 1.00 | 1.00 |
 
-- Tank büyüdükçe tespit zorlaşıyor. Tespit oranı 24 L tankta %74, 50 L'de %62, 100 L'de %50 (bütün kaçak debileri birlikte). Büyük tankta ΔV büyük olduğu için küçük kaçağın duruş süresi gece penceresini aşıyor.
-- **Maliyet bağlamı:** İSKİ konut 1. kademe Kasım 2026 tarifesiyle (su 44,63 + atıksu 22,28 = 66,91 TL/m³, KDV hariç; [Endeks24, 19.11.2026](https://www.endeks24.com/istanbul-da-suya-her-ay-zam-2027-de-de-surecek-tavan-yuzde-2)) 10 L/sa ≈ 482 TL/ay, 20 L/sa ≈ 963 TL/ay. Tarife her ay güncellendiği için bu rakamlar da değişir.
+- Detection gets harder as the vessel grows. The rate is 74% with a 24 L vessel, 62% with 50 L and 50% with 100 L (all leak rates combined). A large vessel has a large ΔV, so the stop time of a small leak exceeds the night window.
+- **Cost context:** at the İSKİ (Istanbul) residential tier 1 tariff for November 2026 (water 44.63 + wastewater 22.28 = 66.91 TL/m³, excl. VAT; [Endeks24, 19.11.2026](https://www.endeks24.com/istanbul-da-suya-her-ay-zam-2027-de-de-surecek-tavan-yuzde-2)) 10 L/h ≈ 482 TL/month and 20 L/h ≈ 963 TL/month. The tariff is updated monthly, so these figures change too.
 
-**Kaçak türü: boru mu, klozet rezervuarı mı?**
+**Leak type: pipe or toilet cistern?**
 
-İlk denemede tek bir özellik (basıncın darbeli düşmesi) kullanıldı. Bu yalnız 24 L tankta işe yaradı. 50–100 L tankta rezervuarın dolum darbesi 0,1 bar adımın altında kalıyor. Bu yüzden ikinci bir fiziksel imza eklendi:
+The first attempt used a single feature (the pulsed fall in pressure). It worked only with the 24 L vessel; with 50–100 L vessels the cistern's refill pulse stays below the 0.1 bar step. A second physical signature was therefore added:
 
-- **Basınca bağımlılık:** Boru kaçağının debisi basınca bağlı (Q ∝ p^N1). Bu yüzden boru kaçağı tankı döngünün yüksek basınçlı ilk yarısında daha hızlı boşaltır. Rezervuar kaçağının debisi basınçtan bağımsızdır.
-  - Ölçüm: (orta basıncın altında geçen süre) / (üstünde geçen süre).
-  - Bu oran temiz döngülerin medyanından alınıyor. Tek bir döngüde fark 0,1 bar adımın altında kalıyor, ama 7 gecedeki onlarca döngünün medyanında görülebiliyor.
-  - Kurulum testindeki vana boru gibi davrandığı için oran o testteki değere bölünerek normalize ediliyor.
-- **Darbeli düşüş:** Rezervuar suyu darbelerle çektiği için basınç basamak basamak düşüyor. Ölçüm: 30 saniyelik düşüşlerin 99. yüzdeliğinin ortalamaya oranı. Bu imza küçük tankta görülüyor.
-- **Sınıflandırıcı:** İki imza, kaçak debisi ve ΔV ile bunların etkileşimleri bir lojistik regresyona veriliyor. Hangi imzanın işe yaradığı tank boyuna bağlı olduğu için etkileşim terimleri gerekiyor; onlarsız test doğruluğu %89'du.
+- **Pressure dependence:** The flow of a pipe leak depends on pressure (Q ∝ p^N1), so it drains the vessel faster in the high-pressure first half of the cycle. The flow of a cistern leak is independent of pressure.
+  - Measure: (time spent below mid pressure) / (time spent above it).
+  - The ratio is taken from the median of clean cycles. In a single cycle the difference is below the 0.1 bar step, but it becomes visible in the median of dozens of cycles over 7 nights.
+  - The valve in the installation test behaves like a pipe, so the ratio is normalised by its value in that test.
+- **Pulsed fall:** A cistern draws water in pulses, so pressure falls in steps. Measure: the 99th percentile of 30-second drops divided by their mean. This signature is visible with small vessels.
+- **Classifier:** The two signatures, the leak rate, ΔV and their interactions go into a logistic regression. The interaction terms are needed because which signature helps depends on vessel size; without them test accuracy was 89%.
 
-| Tür sınıflandırması (tespit edilen kaçaklar) | Doğruluk |
+| Type classification (detected leaks) | Accuracy |
 |---|---|
-| Test kümesi, toplam (159 kaçak) | **%97** |
-| 24 L / 50 L / 100 L tank | %100 / %94 / %92 |
-| Sağlamlık: boru kaçağı, N1 = 1,0 (eğitimde 0,5) | %97 (30 koşu) |
-| Sağlamlık: rezervuar dolum hacmi 0,8 L (eğitimde 0,5) | %100 (30 koşu) |
-| Sağlamlık: rezervuar dolum hacmi **0,3 L** | **%63** (30 koşu) |
+| Test set, overall (159 leaks) | **97%** |
+| 24 L / 50 L / 100 L vessel | 100% / 94% / 92% |
+| Robustness: pipe leak, N1 = 1.0 (0.5 in training) | 97% (30 runs) |
+| Robustness: cistern refill volume 0.8 L (0.5 in training) | 100% (30 runs) |
+| Robustness: cistern refill volume **0.3 L** | **63%** (30 runs) |
 
-**Okuma:**
-- Kaçak türü simülasyonda büyük ölçüde ayrılıyor.
-- Rezervuar küçük darbelerle doluyorsa ayrım zayıflıyor. Gerçek rezervuarların dolum davranışını bilmiyoruz [V].
-- Bu iddia, finalde test düzeneğinde gerçek bir klozet rezervuarı ve iğneli vanayla sınanacak.
+**Reading:**
+- Leak types can largely be told apart in simulation.
+- The separation weakens if the cistern refills in small pulses. We do not know how real cisterns refill [V].
+- This claim will be tested in the final on the rig, with a real toilet cistern and a needle valve.
 
-**Grafikler:** `leak_night_trace.png` (kaçaksız gece ile 5 L/sa kaçaklı gece), `leak_estimate_vs_true.png`.
+**Charts:** `leak_night_trace.png` (a night without a leak and a night with a 5 L/h leak), `leak_estimate_vs_true.png`.
 
 ---
 
-## 2. Taze Depo: kesinti takvimi değişirken depo seviyesi
+## 2. Fresh Tank: tank level while the cut schedule changes
 
-**Kurgu.**
-- Bina: 12 daire, 36 kişi, kişi başı 146 L/gün [K, ikincil kaynak], yani günde ≈5,3 m³.
-- Depo 10 m³ [V]. Şebekeden dolum 4 m³/sa [V].
-- 180 gün, saatlik adım. İlk 14 gün ölçüme katılmıyor.
-- Su yaşı tam karışım modeliyle hesaplandı (EPANET "MIXED").
-- Kesinti senaryosu [V]. İki gerçek olaydan esinlenildi: İzmir'de kesinti sıklığının değişmesi ve Ankara'da suyun yalnız az tüketilen saatlerde verilmesi. Üç dönem var:
-  - Gün 0–60: 3 günde bir, 23:00–05:00.
-  - Gün 60–120: 2 günde bir, 09:00–21:00.
-  - Gün 120–180: her gün 08:00–22:00.
-  - Bunlara ek olarak ayda yaklaşık 2 habersiz kesinti, 4–16 saat.
-- 20 rastgele senaryonun ortalaması alındı.
+**Setup.**
+- Building: 12 apartments, 36 people, 146 L per person per day [K, secondary source], or ≈5.3 m³ a day.
+- Tank 10 m³ [V]. Refill from the mains 4 m³/h [V].
+- 180 days in hourly steps. The first 14 days are excluded from the measurement.
+- Water age is computed with a fully mixed model (EPANET "MIXED").
+- Outage scenario [V], inspired by two real events: the changing frequency of cuts in İzmir, and Ankara supplying water only in low-use hours. There are three phases:
+  - Days 0–60: every 3rd day, 23:00–05:00.
+  - Days 60–120: every 2nd day, 09:00–21:00.
+  - Days 120–180: every day, 08:00–22:00.
+  - In addition, about 2 unannounced cuts a month, each 4–16 hours.
+- Results are the mean of 20 random scenarios.
 
-**Karşılaştırılan politikalar:**
-- **Şamandıra:** Bugünkü durum, depo hep dolu.
-- **Sabit kural:** Depoda k günlük ortalama tüketim kadar su tutulur.
-- **Sabit takvim:** Kurulumda girilen ilk kesinti takvimine göre önceden doldurur (Tanktronic benzeri). Takvim sonradan değişse de güncellenmez.
+**Policies compared:**
+- **Float valve:** Today's situation, tank always full.
+- **Fixed rule:** The tank holds k days of average use.
+- **Fixed schedule:** Fills in advance according to the first cut schedule, entered at installation (similar to Tanktronic). It is not updated when the schedule changes.
 - **NABIZ:**
-  - Binanın kendi kesinti desenini son 10 günden öğrenir. Şebekede su olup olmadığını her saat kısa bir vana testiyle anlar [V].
-  - Tüketimi saat bazında 90. yüzdelikle tahmin eder.
-  - Beklenen bir sonraki kesintiyi köprüleyecek kadar su tutar. Habersiz kesintiler için de bir "taban yedek" bırakır.
+  - Learns the building's own outage pattern from the last 10 days. It checks every hour whether the mains has water with a short valve test [V].
+  - Forecasts demand by hour of day at the 90th percentile.
+  - Holds enough water to bridge the next expected cut, plus a "base reserve" for unannounced cuts.
 
-| Politika | Ortalama su yaşı (sa) | Susuz saat (166 gün) |
+| Policy | Mean water age (h) | Dry hours (166 days) |
 |---|---|---|
-| Şamandıra (hep dolu) | 39,4 | 0,9 |
-| Sabit takvim (kurulumda girilen) | 24,2 | **38,0** |
-| Sabit kural, 1 günlük | 19,1 | 54,0 |
-| Sabit kural, 1,25 günlük | 24,5 | 8,2 |
-| Sabit kural, 1,5 günlük | 30,2 | 3,7 |
-| **NABIZ, taban 12 sa** | 20,6 | 16,1 |
-| **NABIZ, taban 18 sa** | 25,5 | 6,2 |
-| **NABIZ, taban 24 sa** | 31,4 | 2,9 |
+| Float valve (always full) | 39.4 | 0.9 |
+| Fixed schedule (set at installation) | 24.2 | **38.0** |
+| Fixed rule, 1 day | 19.1 | 54.0 |
+| Fixed rule, 1.25 days | 24.5 | 8.2 |
+| Fixed rule, 1.5 days | 30.2 | 3.7 |
+| **NABIZ, 12 h base** | 20.6 | 16.1 |
+| **NABIZ, 18 h base** | 25.5 | 6.2 |
+| **NABIZ, 24 h base** | 31.4 | 2.9 |
 
-**Dürüst okuma:**
-- **Şamandıraya göre:** NABIZ (taban 18 sa) suyun yaşını **%35 düşürüyor** (39 → 25 sa). Bunun karşılığında 166 günde yaklaşık 6 susuz saat var. Şamandırada bu süre 1 saatin altında.
-- **Kurulumda girilen sabit takvime göre:** Aynı tazelikte (≈25 sa) **6 kat daha az susuz saat** (38 → 6). Takvim değişince sabit takvim çöküyor. "Basit zamanlayıcı neden yetmez?" sorusunun doğrudan cevabı bu.
-- **Sabit kurala göre:** Kazanç **küçük**. En iyi ayarlanmış sabit kural (1,25 gün) NABIZ eğrisine çok yakın. Fark taze uçta açılıyor: yaklaşık 20 saatlik yaşta NABIZ 16 susuz saat veriyor, 1 günlük sabit kural 54. Doğru k değerini ise ancak sonradan bilebiliyoruz.
-- Habersiz kesintiler öngörülemiyor. Bu kesintilerin riskini "taban yedek" belirliyor, yani tazelik ile güvence arasındaki seçimi yöneticiye bırakan bir ayar var.
+**An honest reading:**
+- **Compared with the float valve:** NABIZ (18 h base) **lowers water age by 35%** (39 → 25 h). The price is about 6 dry hours in 166 days; with the float valve it is under 1 hour.
+- **Compared with a fixed schedule set at installation:** **6 times fewer dry hours** (38 → 6) at the same freshness (≈25 h). When the schedule changes, the fixed schedule breaks down. This directly answers "why isn't a simple timer enough?".
+- **Compared with a fixed rule:** The gain is **small**. The best-tuned fixed rule (1.25 days) comes very close to the NABIZ curve. The gap opens at the fresh end: at an age of about 20 hours, NABIZ gives 16 dry hours and the 1-day fixed rule 54. The right value of k, however, is only known in hindsight.
+- Unannounced cuts cannot be predicted. Their risk is set by the "base reserve", a setting that leaves the choice between freshness and security to the manager.
 
-**Grafikler:** `tank_tradeoff.png` (tazelik ve güvence eğrisi), `tank_week_trace.png` (kesinti her güne geçtikten sonraki bir hafta).
+**Charts:** `tank_tradeoff.png` (freshness vs. security curve), `tank_week_trace.png` (one week after cuts became daily).
 
 ---
 
-## 3. Ek sağlamlık testleri (`scripts/run_checks.py`)
+## 3. Extra robustness tests (`scripts/run_checks.py`)
 
-Ana test kümesinin dışında, yöntemi zorlayan altı durum denendi (A–F). A–E, 20 ayrı test binasında koşuldu; tank boyu ve gece kullanımı ana testteki gibi rastgele. Kaçak türü sınıflandırıcısı ana testte eğitilen modeldir, burada yeniden eğitilmedi (A hariç, aşağıda açıklandı).
+Outside the main test set, six conditions that stress the method were tried (A–F). A–E were run on 20 separate test buildings; vessel size and night use are random as in the main test. The leak type classifier is the model trained in the main test and was not retrained here (except in A, explained below).
 
-**A. Frekans konvertörlü kontrol (SCe).**
-- Kılavuza göre SCe basıncı sabit tutuyor ve belirli aralıklarla bir "sıfır debi testi" yapıyor: debi yoksa pompayı durduruyor, basınç düşünce yeniden çalıştırıyor ([SC2.0-Booster kılavuzu, s.14](https://cms.media.wilo.com/dcidocpfinder/wilo629451/7984526/wilo629451.pdf)). Testin debi eşiği ve aralığı fabrika ayarı; bilmiyoruz. Varsayılan eşik 30 L/sa, aralık 60 sn [V].
-- **Eşiğin altındaki kaçaklar:** Pompa yine durup kalkıyor, yöntem çalışıyor. 5 L/sa'te %85–90, 10 L/sa ve üstünde %100 tespit; debi hatası %8.
-- **Eşiğin üstündeki kaçaklar:** Sıfır debi testi geçmediği için pompa bütün gece çalışıyor. Yöntem bunu "gece boyunca durmadı" diye yakalıyor ve **büyük kaçak** olarak işaretliyor (50 L/sa'te %100). Debisini Seviye 1 veriyle söyleyemiyor.
-- Eşik değişirse sınır da kayıyor: eşik 15 L/sa olunca 20 L/sa'lik kaçak da "büyük kaçak" oluyor; 60 L/sa olunca 50 L/sa'lik kaçak debisiyle ölçülüyor.
-- **Kaçak türü:** SC verisiyle eğitilen sınıflandırıcı SCe'de çalışmadı (%52, yazı tura). SCe'de basınç 3,5–4,0 bar arasında dolaşıyor, SC'de 3,0–4,0. Aynı yöntemle SCe verisinden ayrı eğitilen bir sınıflandırıcı (eğitim tohumları 1–15) testte **%99** doğruluk verdi. Yani her kontrol modu için ayrı model gerekiyor. Eğitim aralığının dışındaki bir debide (eşik 60 iken 50 L/sa) bu model de yanıldı.
-- Yanlış alarm: 20 kaçaksız binanın 2'sinde (%10). Biri 0,8, diğeri 4,1 L/sa gibi küçük bir değer verdi.
+**A. Control with a frequency converter (SCe).**
+- According to the manual, SCe keeps the pressure constant and runs a "zero-flow test" at intervals: if there is no flow it stops the pump, and restarts it when pressure falls ([SC2.0-Booster manual, p.14](https://cms.media.wilo.com/dcidocpfinder/wilo629451/7984526/wilo629451.pdf)). The flow threshold and interval of the test are factory settings that we do not know. Assumed threshold 30 L/h, interval 60 s [V].
+- **Leaks below the threshold:** The pump still stops and starts, and the method works. Detection is 85–90% at 5 L/h and 100% at 10 L/h and above; flow error is 8%.
+- **Leaks above the threshold:** The zero-flow test never passes, so the pump runs all night. The method catches this as "did not stop all night" and flags a **large leak** (100% at 50 L/h). It cannot give the flow from Level 1 data.
+- If the threshold changes, the boundary moves too: with a 15 L/h threshold a 20 L/h leak also becomes a "large leak"; with 60 L/h, the flow of a 50 L/h leak is measured.
+- **Leak type:** The classifier trained on SC data did not work on SCe (52%, a coin toss). Pressure moves between 3.5 and 4.0 bar in SCe, and between 3.0 and 4.0 in SC. A classifier trained separately on SCe data with the same method (training seeds 1–15) reached **99%** on the test set. Each control mode therefore needs its own model. That model also failed at a flow outside its training range (50 L/h with a threshold of 60).
+- False alarms: 2 of 20 buildings without a leak (10%). They reported small values, 0.8 and 4.1 L/h.
 
-**B. Basınç tankının hava basıncını kaybetmesi.**
-- Membranlı tankların ön dolum basıncı zamanla düşer. Kurulumda yapılan test vanası kalibrasyonu (ΔV) eskir ve debi tahmini kayar.
-- Kurulumdan sonra 0,3 / 0,6 / 1,0 bar kayıpta debi hatası %11 / %22 / %34'e çıktı. Tespit ve tür doğruluğu etkilenmedi (%98–100).
-- **Çözüm denendi:** ΔV, pompanın her çalışmasının süresinden yeniden hesaplanırsa (ΔV ≈ pompa debisi × çalışma süresi, kurulumdaki oranla ölçeklenmiş; pompa debisi 2 m³/sa [V]) hata **%3**'e iniyor. Bu, finalde modele eklenecek.
-- Not: Tank hava kaybı kendi başına bir bakım ihtiyacı. Aynı hesap ΔV'nin zamanla küçüldüğünü göstereceği için ayrıca "tankın havası azaldı" uyarısı verilebilir. Bu simülasyonda test edilmedi.
+**B. The pressure vessel losing its air charge.**
+- The pre-charge pressure of diaphragm vessels falls over time. The test-valve calibration made at installation (ΔV) goes stale and the flow estimate drifts.
+- With losses of 0.3 / 0.6 / 1.0 bar after installation, flow error rose to 11% / 22% / 34%. Detection and type accuracy were not affected (98–100%).
+- **Fix tried:** if ΔV is recomputed from the length of each pump run (ΔV ≈ pump flow × run time, scaled by the ratio at installation; pump flow 2 m³/h [V]), the error falls to **3%**. This will be added to the model in the final.
+- Note: vessel air loss is a maintenance need in itself. The same calculation would show ΔV shrinking over time, so a separate "vessel is losing air" warning is possible. This was not tested in simulation.
 
-**C. Daha gürültülü basınç sensörü (±0,05 bar, ana testte ±0,02).** Tespit %94, debi hatası %2, tür %96, yanlış alarm %5. Etkisi küçük.
+**C. Noisier pressure sensor (±0.05 bar, ±0.02 in the main test).** Detection 94%, flow error 2%, type 96%, false alarms 5%. The effect is small.
 
-**D. Daha kalabalık geceler (saatte 3–5 kullanım, ana testte 0,5–3).** Tespit **%73**'e düştü, yanlış alarm **%10** (20 binada 2). Kullanım arttıkça temiz duruşlar azalıyor. Gece vardiyalı ya da kalabalık binalarda daha uzun gözlem (7 yerine 14 gece) gerekebilir; denenmedi.
+**D. Busier nights (3–5 uses per hour, 0.5–3 in the main test).** Detection fell to **73%** and false alarms were **10%** (2 of 20 buildings). The more use there is, the fewer clean stops remain. Buildings with night-shift workers or many residents may need longer observation (14 nights instead of 7); this was not tried.
 
-**E. Veri buluttan, seyrek aralıkla gelirse (10 sn / 60 sn / 5 dk).**
-- Neden önemli: Wilo'nun uzaktan izleme platformu Wilo-Monitor. Veri oraya saniyede bir değil, daha seyrek gidebilir; aralığı bilmiyoruz. Algoritmanın bodrumda bir cihazda mı, yoksa doğrudan Wilo-Monitor'da mı çalışabileceğini bu belirliyor.
-- **"Pompa çalışıyor" biti seyrek okunursa yöntem çöküyor.** Pompa her seferinde yalnız ≈9 saniye çalışıyor; seyrek örnekleme bu çalışmaların çoğunu kaçırıyor. Tespit 10 sn'de %54'e, 60 sn'de %6'ya düşüyor.
-- **Kalkış sayacı kullanılırsa çalışıyor.** Wilo kontrol ünitesinin kümülatif kalkış sayacı (register 40077/40081) hiçbir kalkışı kaçırmıyor. Kalkış anlarını sayacın arttığı okumalardan alan varyantta (`start_intervals`) sonuçlar:
+**E. Sparse data arriving from the cloud (10 s / 60 s / 5 min).**
+- Why it matters: Wilo's remote monitoring platform is Wilo-Monitor. Data may reach it less often than once a second; we do not know the interval. It decides whether the algorithm can run directly in Wilo-Monitor or needs a device in the basement.
+- **If the "pump running" bit is read sparsely, the method breaks down.** Each pump run lasts only ≈9 seconds, so sparse sampling misses most of them. Detection falls to 54% at 10 s and 6% at 60 s.
+- **With the start counter it works.** The cumulative start counter of the Wilo control unit (register 40077/40081) misses no start. Results for the variant that takes start times from the readings where the counter increased (`start_intervals`):
 
-| Okuma aralığı | Tespit | Debi hatası | Yanlış alarm |
+| Polling interval | Detection | Flow error | False alarms |
 |---|---|---|---|
-| 10 sn | %88 | %5 | %5 |
-| 60 sn | %88 | %5 | %5 |
-| 5 dk | %85 | %12 | %10 |
+| 10 s | 88% | 5% | 5% |
+| 60 s | 88% | 5% | 5% |
+| 5 min | 85% | 12% | 10% |
 
-- Kaçak debisine göre (60 sn): 5 L/sa %62, 10 L/sa %88, 20 ve 50 L/sa %100. Bu, ana testteki saniyelik verinin sonuçlarıyla aynı seviyede.
-- **Kaçak türü bu varyantta yok.** Tür ayrımı basıncın döngü içindeki şeklini kullanıyor ve saniyelik basınç istiyor.
-- **Sonuç (mimari):** Debi, maliyet ve depo önerisi doğrudan Wilo-Monitor'da, 1 dakikalık kalkış sayacı verisiyle hesaplanabilir; bodrumda ayrı bir cihaz gerekmez. Kaçak türü için hesabın kontrol ünitesinin içinde ya da yanında, saniyelik veriyle yapılması gerekir. Bu ikinci aşama olabilir.
+- By leak rate (60 s): 62% at 5 L/h, 88% at 10 L/h, 100% at 20 and 50 L/h. This is on a par with the per-second data in the main test.
+- **This variant does not give the leak type.** Type separation uses the shape of the pressure within a cycle and needs per-second pressure.
+- **Conclusion (architecture):** Flow, cost and the tank suggestion can be computed directly in Wilo-Monitor from 1-minute start counter data; no separate device is needed in the basement. Leak type needs per-second data, computed inside or next to the control unit. That can be a second phase.
 
-**F. Kaçağın pompaya yükü (fazladan kalkış).** Kaçak tankı boşalttıkça pompa kendiliğinden kalkar; kalkış sayısı ≈ kaçak debisi / ΔV. Simülasyonda (gece kullanımı yokken, saatte):
+**F. The load a leak puts on the pump (extra starts).** As a leak drains the vessel, the pump starts on its own; number of starts ≈ leak rate / ΔV. In simulation (no night use, per hour):
 
-| Tank | ΔV | 5 L/sa | 10 L/sa | 20 L/sa |
+| Vessel | ΔV | 5 L/h | 10 L/h | 20 L/h |
 |---|---|---|---|---|
-| 24 L | 4,6 L | 1,0 | 2,0 | 4,0 |
-| 50 L | 9,5 L | 0,4 | 1,0 | 2,0 |
-| 100 L | 19,0 L | 0,2 | 0,4 | 1,0 |
+| 24 L | 4.6 L | 1.0 | 2.0 | 4.0 |
+| 50 L | 9.5 L | 0.4 | 1.0 | 2.0 |
+| 100 L | 19.0 L | 0.2 | 0.4 | 1.0 |
 
-- Kaçak gece gündüz sürdüğü için 24 L tankta 10 L/sa'lik bir kaçak günde ≈48 fazladan kalkış demek. Kaçak yokken gece kullanımı (saatte 1,5 olay) yalnız ≈0,9 kalkış/sa üretiyor.
-- Kalkışın pompa ömrüne etkisini sayısallaştırmadık. Bunun için pompa ve motorun izin verilen kalkış sayısı Wilo'dan öğrenilmeli. Enerji etkisi küçük: kaybolan su zaten basılıyor, fazladan enerji kaçak hacmiyle orantılı.
+- A leak runs day and night, so a 10 L/h leak with a 24 L vessel means ≈48 extra starts a day. Without a leak, night use (1.5 events per hour) produces only ≈0.9 starts/h.
+- We did not quantify the effect of starts on pump life. That needs the permitted number of starts for the pump and motor from Wilo. The energy effect is small: the lost water is being pumped anyway, and the extra energy is proportional to the leak volume.
 
-**Simüle edilmeyen ama bilinen bir risk: pompanın çek valfi sızdırırsa.** Pompa dururken su çek valften depoya geri kaçar. Bu da tankı basınca bağlı bir hızla boşaltır, yani NABIZ'a "boru kaçağı" gibi görünür. Su kaybolmuyor (depoya dönüyor) ama pompa boşuna çalışıyor ve valfin bakımı gerekiyor. Seviye 1 veriyle bina içi kaçaktan ayrılamaz. Tesisatçı kontrolünde ilk bakılacak yer olarak raporda belirtilmeli.
+**A known risk that was not simulated: a leaking pump check valve.** While the pump is stopped, water flows back into the tank through the check valve. This also drains the vessel at a pressure-dependent rate, so to NABIZ it looks like a "pipe leak". No water is lost (it returns to the tank), but the pump runs for nothing and the valve needs maintenance. Level 1 data cannot tell it apart from a leak inside the building. The report should name it as the first place for the plumber to check.
 
 ---
 
-## 4. Ek deneyler: büyük tank ve model dışı test
+## 4. Extra experiments: large vessel and out-of-model test
 
-Ayrıntı: [`strengthen.md`](strengthen.md) (`scripts/run_strengthen.py`).
-- Tespit eşiği tank boyuyla artıyor: 24 L'de 5 L/sa, 50 L'de 10 L/sa, 100 L'de 20 L/sa. Gece sayısını 7'den 14–21'e çıkarmak tespiti artırmıyor, büyük tankta yanlış alarmı artırıyor.
-- Tahminciyi kurmadığımız bina ve kullanımda (eski rezervuar, 2,5–3,5 bar, 2× gürültü): ≥10 L/sa tespit %97, debi hatası %10, yanlış alarm %0.
+Details: [`strengthen.md`](strengthen.md) (`scripts/run_strengthen.py`).
+- The detection limit grows with vessel size: 5 L/h at 24 L, 10 L/h at 50 L, 20 L/h at 100 L. Using 14–21 nights instead of 7 does not improve detection, and with a large vessel it raises false alarms.
+- In a building and usage the estimator was not designed for (old cistern, 2.5–3.5 bar, 2× noise): detection of ≥10 L/h leaks 97%, flow error 10%, false alarms 0%.
 
-## Sınırlar
-- SCe sıfır debi testinin gerçek eşiği ve davranışı bilinmiyor; modeldeki değerler varsayım.
-- Basınç tankının hacmi, ön dolum basıncı ve Wilo'nun gerçek kontrol davranışı varsayım.
-- Depodaki karışım modeli varsayım. LIFO tipi bir depoda yaş daha yüksek çıkar.
-- Gerçek veri ya da düzenek ölçümü yok. Sıradaki adım `docs/v1-test-rig.md`.
+## Limits
+- The real threshold and behaviour of the SCe zero-flow test are unknown; the values in the model are assumptions.
+- The pressure vessel volume, its pre-charge pressure and Wilo's real control behaviour are assumptions.
+- The mixing model of the tank is an assumption. In a LIFO-type tank the age would be higher.
+- There are no real or rig measurements. The next step is `docs/v1-test-rig.md`.

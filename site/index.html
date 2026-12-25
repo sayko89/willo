@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NABIZ — Hidrofor binanın su nabzını tutuyor</title>
-<meta name="description" content="Water AI Hackathon 2026 · Binalar · Apartman deposunu taze, tesisatı sızdırmaz tutan yapay zekâ.">
+<title>NABIZ — The booster pump takes the building's water pulse</title>
+<meta name="description" content="Water AI Hackathon 2026 · Buildings · AI that keeps the apartment water tank fresh and the plumbing leak-free.">
 <style>
 :root{
   --ink:#0B2E33; --ink2:#12424A; --teal:#0F7C83; --aqua:#2EC4C6; --mist:#E8F4F4;
@@ -130,7 +130,7 @@ nav a.brand{border-bottom:none}
 .pager a:hover{border-color:var(--aqua);color:#fff}
 .pager a b{display:block;color:#fff;font-size:16px;margin-top:2px}
 .pager a.next{margin-left:auto;text-align:right}
-/* ---- Telefon sürümü (≤760 px); masaüstü düzeni değişmez ---- */
+/* ---- Phone version (≤760 px); the desktop layout does not change ---- */
 .menu-btn,.cur,.t-mobile{display:none}
 @media (max-width:760px){
   section{padding:36px 0}
@@ -159,123 +159,123 @@ nav a.brand{border-bottom:none}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#genel"><b>NABIZ</b></a>
-  <a href="#genel">Genel bakış</a><a href="#problem">01 Problem</a><a href="#kim">02 Kimin için</a><a href="#cozum">03 Çözüm</a>
-  <a href="#kacak">04 Canlı prototip</a><a href="#depo">05 Depo simülasyonu</a><a href="#fark">06 Farkımız</a>
-  <a href="#test">07 Varsayımlar</a><a href="#kaynak">Kaynaklar</a>
+  <a class="brand" href="#overview"><b>NABIZ</b></a>
+  <a href="#overview">Overview</a><a href="#problem">01 Problem</a><a href="#users">02 Who it is for</a><a href="#solution">03 Solution</a>
+  <a href="#leak-demo">04 Live prototype</a><a href="#tank-demo">05 Tank simulation</a><a href="#difference">06 What is different</a>
+  <a href="#assumptions">07 Assumptions</a><a href="#sources">Sources</a>
 </div></nav>
 
-<section class="view" id="genel" style="padding-top:64px"><div class="wrap grid g2" style="align-items:end">
+<section class="view" id="overview" style="padding-top:64px"><div class="wrap grid g2" style="align-items:end">
   <div>
-    <div class="tag">Water AI Hackathon 2026 · Wilo Türkiye x imece · Binalar</div>
+    <div class="tag">Water AI Hackathon 2026 · Wilo Türkiye x imece · Buildings</div>
     <h1>NABIZ</h1>
-    <p class="lead">Bodrumdaki hidrofor, binanın su nabzını zaten tutuyor.</p>
-    <p>Bu sinyali yapay zekâyla okuyup apartman deposundaki suyu taze, tesisatı sızdırmaz tutuyoruz. Ek sayaç yok: pompanın kalkış-duruş zamanları, basınç ve depo seviyesi yetiyor.</p>
-    <p><a class="btn primary" href="#kacak" style="text-decoration:none;display:inline-block">Canlı prototipi dene</a></p>
+    <p class="lead">The booster pump in the basement already takes the building's water pulse.</p>
+    <p>We read this signal with AI to keep the water in the apartment tank fresh and the plumbing leak-free. No extra meter: the pump's start and stop times, the pressure and the tank level are enough. (<i>Nabız</i> is Turkish for “pulse”.)</p>
+    <p><a class="btn primary" href="#leak-demo" style="text-decoration:none;display:inline-block">Try the live prototype</a> <a class="btn" href="video/" style="text-decoration:none;display:inline-block">Watch the video</a></p>
   </div>
   <div class="card">
-    <div style="margin-bottom:10px"><span class="dot"></span><b style="color:#fff">Sistem durumu</b></div>
+    <div style="margin-bottom:10px"><span class="dot"></span><b style="color:#fff">System status</b></div>
     <div class="status">
-      <span>Aşama</span><span>Proje fikri · ara değerlendirme</span>
-      <span>Konum</span><span>Wilo-Monitor'a eklenen modül</span>
-      <span>Veri kaynağı</span><span>Kontrol ünitesinin kalkış sayacı ve basıncı</span>
-      <span>Ek donanım</span><span>Depo seviye sensörü + motorlu vana</span>
-      <span>Kaçak simülasyonu</span><span id="st-leak">260 test koşusu</span>
-      <span>Depo simülasyonu</span><span>20 senaryo × 180 gün</span>
-      <span>Gerçek bina verisi</span><span><span class="pill">henüz yok</span></span>
+      <span>Stage</span><span>Project idea · interim review</span>
+      <span>Position</span><span>Add-on module for Wilo-Monitor</span>
+      <span>Data source</span><span>Start counter and pressure from the control unit</span>
+      <span>Extra hardware</span><span>Tank level sensor + motorised valve</span>
+      <span>Leak simulation</span><span id="st-leak">260 test runs</span>
+      <span>Tank simulation</span><span>20 scenarios × 180 days</span>
+      <span>Real building data</span><span><span class="pill">not yet</span></span>
     </div>
   </div>
 </div></section>
 
 <section class="view" id="problem"><div class="wrap">
   <div class="tag">01 · Problem</div>
-  <h2>Kesintiler depoyu zorunlu kıldı, depo da yeni bir sorun yarattı</h2>
+  <h2>Water cuts made tanks a necessity, and tanks created a new problem</h2>
   <div class="grid g3">
-    <div class="card"><div class="big">%35 → %52</div><p>Diyarbakır, 200 konut: koliformlu örnek oranı depo girişinde %35, depo çıkışında %52 <sup>[1]</sup>.</p></div>
-    <div class="card"><div class="big">4 / 53</div><p>Adana: 53 apartmandan yalnız 4'ünün deposunda bakiye klor ölçülebildi <sup>[2]</sup>.</p></div>
-    <div class="card"><div class="big">6 ay</div><p>İzmir'de 13 ilçede gece kesintisi (Ağustos 2025 – Şubat 2026) <sup>[3]</sup>; Ankara'da kontrollü su <sup>[4]</sup>.</p></div>
+    <div class="card"><div class="big">35% → 52%</div><p>Diyarbakır, 200 homes: share of coliform-positive samples was 35% at the tank inlet and 52% at the outlet <sup>[1]</sup>.</p></div>
+    <div class="card"><div class="big">4 / 53</div><p>Adana: residual chlorine was measurable in the tanks of only 4 out of 53 apartment buildings <sup>[2]</sup>.</p></div>
+    <div class="card"><div class="big">6 months</div><p>Night-time cuts in 13 districts of İzmir (August 2025 – February 2026) <sup>[3]</sup>; restricted supply in Ankara <sup>[4]</sup>.</p></div>
   </div>
   <div class="grid g3" style="margin-top:18px">
-    <div class="card light"><h3>Depo hep dolu</h3>Su günlerce bekler, klor düşer. Tayvan'da 178 binada depolar kesinti korkusuyla gereğinden büyük yapılmış <sup>[5]</sup>.</div>
-    <div class="card light"><h3>Depo az dolu</h3>Su taze, ama kesintide bina susuz kalır.</div>
-    <div class="card light"><h3>Gece sızıntısı</h3>5 L/saat ≈ 3,6 m³ ≈ 241 TL/ay; ortak faturaya fark edilmeden yansır <sup>[6]</sup>. ABD'de evlerin %10'unda günde 340 L'den (≈14 L/sa) fazla sızıntı var; sık sebep eskiyen klozet contası <sup>[13]</sup>. Türkiye için oran bilinmiyor <span class="pill">varsayım</span></div>
+    <div class="card light"><h3>Tank always full</h3>Water sits for days and chlorine drops. In a study of 178 buildings in Taiwan, tanks were oversized for fear of water cuts <sup>[5]</sup>.</div>
+    <div class="card light"><h3>Tank kept low</h3>The water is fresh, but the building runs dry during a cut.</div>
+    <div class="card light"><h3>Night leak</h3>5 L/h ≈ 3.6 m³ ≈ 241 TL/month, added to the shared bill unnoticed <sup>[6]</sup>. In the US, 10% of homes leak more than 340 L a day (≈14 L/h); a common cause is a worn toilet flapper <sup>[13]</sup>. The rate for Türkiye is unknown <span class="pill">assumption</span></div>
   </div>
 </div></section>
 
-<section class="view" id="kim"><div class="wrap">
-  <div class="tag">02 · Kimin için · 03 · Bugün nasıl yapılıyor</div>
-  <h2>Site yönetimi bu kararları bugün veri olmadan veriyor</h2>
+<section class="view" id="users"><div class="wrap">
+  <div class="tag">02 · Who it is for · 03 · How it is done today</div>
+  <h2>Building managers make these decisions without data today</h2>
   <div class="grid g2">
     <div class="card">
-      <h3>Site yönetim firması ve apartman yöneticisi</h3>
-      <p class="small">Merkezi depo + hidroforlu binalar. Önce Wilo SiBoost'lu siteler (veri kontrol ünitesinde hazır <sup>[12][14]</sup>), sonra basınç şalterli hidroforlu apartmanlar (retrofit sensörle <sup>[15][18]</sup>).</p>
+      <h3>Property management company and building manager</h3>
+      <p class="small">Buildings with a central tank and booster pump. First, complexes with Wilo SiBoost (data is ready in the control unit <sup>[12][14]</sup>), then apartment buildings with pressure-switch pumps (with a retrofit sensor <sup>[15][18]</sup>).</p>
       <ul>
-        <li>Kesinti takvimi değişince depoyu ne kadar dolduracağı</li>
-        <li>Depoyu ne zaman temizleteceği</li>
-        <li>Ortak fatura artınca nedenini bulmak</li>
+        <li>How far to fill the tank when the cut schedule changes</li>
+        <li>When to have the tank cleaned</li>
+        <li>Finding out why the shared bill went up</li>
       </ul>
-      <span class="pill">varsayım</span> <span class="small">Final öncesi mülakatlarla doğrulanacak</span>
+      <span class="pill">assumption</span> <span class="small">To be checked with interviews before the final</span>
     </div>
     <div class="card">
       <table>
-        <tr><th>Karar</th><th>Bugün</th><th>Eksik</th></tr>
-        <tr><td><b>Seviye</b></td><td>Şamandıra hep tam doldurur. Tanktronic elle girilen takvim kullanır <sup>[7]</sup>.</td><td>Kesinti riski, su yaşı yok</td></tr>
-        <tr><td><b>Temizlik</b></td><td>Adana: temizleyenlerin %55,1'i kapıcı; depoların %22,5'i zamanında temizleniyor <sup>[8]</sup>.</td><td>Konut için bağlayıcı periyot bulamadık <sup>[9]</sup></td></tr>
-        <tr><td><b>Kaçak</b></td><td>Grundfos SCALA2, DAB Esybox: evet/hayır alarmı, pompayı durdurur <sup>[10][11]</sup>. Wilo SiBoost: SCADA ile kaçak algılama, yöntemi yayımlanmamış <sup>[14]</sup>.</td><td>Grundfos/DAB: debi, maliyet yok, ev tipi. SiBoost'un ne raporladığı bilinmiyor.</td></tr>
+        <tr><th>Decision</th><th>Today</th><th>What is missing</th></tr>
+        <tr><td><b>Level</b></td><td>The float valve always fills to the top. Tanktronic uses a manually entered schedule <sup>[7]</sup>.</td><td>No outage risk, no water age</td></tr>
+        <tr><td><b>Cleaning</b></td><td>Adana: 55.1% of those cleaning tanks are caretakers; 22.5% of tanks are cleaned on time <sup>[8]</sup>.</td><td>We found no binding interval for homes <sup>[9]</sup></td></tr>
+        <tr><td><b>Leak</b></td><td>Grundfos SCALA2, DAB Esybox: yes/no alarm, stops the pump <sup>[10][11]</sup>. Wilo SiBoost: leak detection via SCADA, method unpublished <sup>[14]</sup>.</td><td>Grundfos/DAB: no flow or cost, single-home units. What SiBoost reports is unknown.</td></tr>
       </table>
     </div>
   </div>
 </div></section>
 
-<section class="view" id="cozum"><div class="wrap">
-  <div class="tag">03 · Çözüm</div>
-  <h2>Hidrofor zaten konuşuyor; NABIZ onu Wilo-Monitor'da dinler</h2>
+<section class="view" id="solution"><div class="wrap">
+  <div class="tag">03 · Solution</div>
+  <h2>The booster pump is already talking; NABIZ listens to it in Wilo-Monitor</h2>
   <div class="chain">
-    <div class="card node"><h3>Şebeke</h3></div><div class="arrow">→</div>
-    <div class="card node"><h3>Motorlu vana</h3><div class="new">YENİ · normalde açık</div></div><div class="arrow">→</div>
-    <div class="card node"><h3>Depo</h3><div class="new">YENİ · seviye sensörü</div></div><div class="arrow">→</div>
-    <div class="card node"><h3>Hidrofor</h3><div class="old">MEVCUT · kalkış sayacı</div></div><div class="arrow">→</div>
-    <div class="card node"><h3>Daireler</h3></div>
+    <div class="card node"><h3>Mains</h3></div><div class="arrow">→</div>
+    <div class="card node"><h3>Motorised valve</h3><div class="new">NEW · normally open</div></div><div class="arrow">→</div>
+    <div class="card node"><h3>Tank</h3><div class="new">NEW · level sensor</div></div><div class="arrow">→</div>
+    <div class="card node"><h3>Booster pump</h3><div class="old">EXISTING · start counter</div></div><div class="arrow">→</div>
+    <div class="card node"><h3>Apartments</h3></div>
   </div>
   <div class="grid g3" style="margin-top:18px">
-    <div class="card"><h3>NABIZ modülü · Wilo-Monitor</h3><b>Faz 1, bulutta:</b> Kontrol ünitesinin kalkış sayacı 1 dk arayla gelse de yeter; debi, maliyet ve depo önerisi buradan hesaplanır <sup>[17]</sup>. <b>Faz 2, ünitenin yanında:</b> Kaçak türü saniyelik basınç istiyor.</div>
-    <div class="card"><h3>Depo: önce öneri modu</h3>NABIZ beklenen kesintiyi köprüleyecek seviyeyi önerir, yönetici onaylar. Vanayı kendisi yönetmesi pilottan sonra: otomatik modda simülasyonda 166 günde ≈6 susuz saat var.</div>
-    <div class="card"><h3>Emniyet bugünkü gibi</h3>Şamandıra yerinde kalır. Cihaz arızalanırsa vana açık kalır, sistem bugünkü gibi çalışır.</div>
+    <div class="card"><h3>NABIZ module · Wilo-Monitor</h3><b>Phase 1, in the cloud:</b> The control unit's start counter is enough even at 1-minute intervals; flow, cost and the tank suggestion are computed from it <sup>[17]</sup>. <b>Phase 2, next to the unit:</b> Leak type needs per-second pressure.</div>
+    <div class="card"><h3>Tank: suggestion mode first</h3>NABIZ suggests a level that bridges the expected cut and the manager approves it. Controlling the valve on its own comes after a pilot: in automatic mode the simulation shows ≈6 dry hours in 166 days.</div>
+    <div class="card"><h3>As safe as today</h3>The float valve stays in place. If the device fails, the valve stays open and the system works as it does today.</div>
   </div>
   <div class="grid g2" style="margin-top:18px">
-    <div class="card light"><h3>İş modeli <span class="pill">varsayım</span></h3>WiloCare paketleri aylık sabit ücretle uzaktan veri ve aylık durum raporu veriyor <sup>[16]</sup>. NABIZ bu pakete modül olarak eklenir; ödeyen site yönetim firması. Basit hidroforlu apartmanlara bayi ve tesisatçı kanalıyla retrofit kit.</div>
-    <div class="card light"><h3>Pompaya yükü de görünür</h3>Kaçak tankı boşalttıkça pompa kendiliğinden kalkar. 24 L basınç tankında 10 L/sa kaçak günde ≈48 fazladan kalkış demek (simülasyon). Karne bunu da gösterir.</div>
+    <div class="card light"><h3>Business model <span class="pill">assumption</span></h3>WiloCare packages provide remote data and a monthly status report for a fixed monthly fee <sup>[16]</sup>. NABIZ is added to that package as a module, paid for by the property management company. Apartment buildings with simple pumps get a retrofit kit through dealers and plumbers.</div>
+    <div class="card light"><h3>The load on the pump shows too</h3>As a leak drains the vessel, the pump starts on its own. With a 24 L pressure vessel, a 10 L/h leak means ≈48 extra starts a day (simulation). The report shows this as well.</div>
   </div>
 </div></section>
 
-<section class="view" id="kacak"><div class="wrap">
-  <div class="tag">04 · Canlı prototip · gece kaçağı</div>
-  <h2>Pompa gece ne sıklıkla çalışıyor? Kaçağı bu söylüyor</h2>
-  <p style="max-width:860px">Gece kimse su kullanmıyorken bodrumdaki hidroforun susması gerekir. Bir yerde su sızıyorsa basınç tankı yavaşça boşalır ve pompa <b>hep aynı aralıkla</b> kendi kendine çalışır. NABIZ bu ritmi dinler: kaç dakikada bir çalıştığından sızan suyun miktarını, basıncın nasıl düştüğünden de kaynağını çıkarır. Aşağıdaki bina tarayıcında simüle ediliyor; NABIZ yalnız bir gerçek binada da okunabilecek iki sinyali görüyor: basınç (0,1 bar adımlı) ve "pompa çalışıyor" bilgisi.</p>
+<section class="view" id="leak-demo"><div class="wrap">
+  <div class="tag">04 · Live prototype · night leak</div>
+  <h2>How often does the pump run at night? That is what reveals the leak</h2>
+  <p style="max-width:860px">At night, when no one is using water, the booster pump in the basement should be silent. If water is leaking somewhere, the pressure vessel slowly empties and the pump runs by itself <b>at the same interval every time</b>. NABIZ listens to that rhythm: how often the pump runs gives the amount of water leaking, and how the pressure falls gives the source. The building below is simulated in your browser; NABIZ sees only two signals that could also be read in a real building: pressure (in 0.1 bar steps) and the "pump running" bit.</p>
 
   <div class="seg presets" id="preset">
-    <button data-v="none">Kaçak yok</button>
-    <button data-v="res20" class="on">Sızdıran klozet · 20 L/sa</button>
-    <button data-v="pipe10">Boru sızıntısı · 10 L/sa</button>
-    <button data-v="pipe5">Küçük sızıntı · 5 L/sa</button>
-    <button data-v="custom">Kendin ayarla</button>
+    <button data-v="none">No leak</button>
+    <button data-v="res20" class="on">Leaking toilet · 20 L/h</button>
+    <button data-v="pipe10">Pipe leak · 10 L/h</button>
+    <button data-v="pipe5">Small leak · 5 L/h</button>
+    <button data-v="custom">Set your own</button>
   </div>
   <div class="card controls custom" id="custom" hidden>
-    <div><label>Sızıntı: <b id="v-leak" style="color:#fff">10</b> L/saat</label><input id="leak" type="range" min="0" max="50" step="1" value="10"></div>
-    <div><label>Sızıntının kaynağı</label><div class="seg" id="kind"><button data-v="pipe" class="on">Boru / bağlantı</button><button data-v="reservoir">Klozet rezervuarı</button></div></div>
-    <div><label>Gece su kullanımı: <b id="v-use" style="color:#fff">1.5</b> kez/saat (sifon, musluk)</label><input id="use" type="range" min="0" max="3" step="0.1" value="1.5"></div>
-    <div><label>Hidroforun basınç tankı</label><div class="seg" id="tank"><button data-v="24" class="on">24 L</button><button data-v="50">50 L</button><button data-v="100">100 L</button></div></div>
+    <div><label>Leak: <b id="v-leak" style="color:#fff">10</b> L/h</label><input id="leak" type="range" min="0" max="50" step="1" value="10"></div>
+    <div><label>Leak source</label><div class="seg" id="kind"><button data-v="pipe" class="on">Pipe / joint</button><button data-v="reservoir">Toilet cistern</button></div></div>
+    <div><label>Night water use: <b id="v-use" style="color:#fff">1.5</b> times/hour (flush, tap)</label><input id="use" type="range" min="0" max="3" step="0.1" value="1.5"></div>
+    <div><label>Pump's pressure vessel</label><div class="seg" id="tank"><button data-v="24" class="on">24 L</button><button data-v="50">50 L</button><button data-v="100">100 L</button></div></div>
   </div>
 
   <div class="simgrid">
     <div class="card scene" id="scene">
       <div class="scenebar">
-        <span class="clock" id="clock">Gece 1/7 · 00:00</span>
-        <span class="seg" id="speed"><button data-v="900">Yavaş</button><button data-v="2400" class="on">Normal</button><button data-v="9000">Hızlı</button></span>
+        <span class="clock" id="clock">Night 1/7 · 00:00</span>
+        <span class="seg" id="speed"><button data-v="900">Slow</button><button data-v="2400" class="on">Normal</button><button data-v="9000">Fast</button></span>
         <button class="btn icon" id="play"></button>
-        <button class="btn primary icon" id="skip"><svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7zM13 5l8 7-8 7z"/></svg>Sonuca atla</button>
+        <button class="btn primary icon" id="skip"><svg viewBox="0 0 24 24"><path d="M5 5l8 7-8 7zM13 5l8 7-8 7z"/></svg>Skip to result</button>
       </div>
-      <svg id="bld" viewBox="0 0 540 420" role="img" aria-label="Apartman ve bodrumdaki hidroforun animasyonlu kesiti">
+      <svg id="bld" viewBox="0 0 540 420" role="img" aria-label="Animated cross-section of the apartment building and the booster pump in the basement">
         <defs>
           <clipPath id="ptclip"><rect x="436" y="318" width="34" height="76" rx="14"/></clipPath>
         </defs>
@@ -293,7 +293,7 @@ nav a.brand{border-bottom:none}
         <path id="riserflow" class="flow" d="M396 372 V 92" fill="none" stroke="#2EC4C6" stroke-width="4" stroke-dasharray="6 10"/>
         <!-- leak -->
         <g id="leakmark">
-          <text id="leaklabel" x="300" y="196" fill="#E4572E" font-size="12" font-weight="700" text-anchor="middle">sızıntı</text>
+          <text id="leaklabel" x="300" y="196" fill="#E4572E" font-size="12" font-weight="700" text-anchor="middle">leak</text>
           <path class="drop d1" d="M300 202 c-4 6 -6 9 -6 12 a6 6 0 0 0 12 0 c0 -3 -2 -6 -6 -12z" fill="#E4572E"/>
         </g>
         <!-- NABIZ module + data line -->
@@ -307,21 +307,21 @@ nav a.brand{border-bottom:none}
         <circle id="nled" cx="504" cy="256" r="5" fill="#2EC4C6"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle>
         <!-- basement -->
         <rect x="20" y="306" width="500" height="104" rx="8" fill="#08262A" stroke="#1E5A62"/>
-        <text x="32" y="324" fill="#9FD8D9" font-size="11" letter-spacing="1">BODRUM</text>
+        <text x="32" y="324" fill="#9FD8D9" font-size="11" letter-spacing="1">BASEMENT</text>
         <rect x="40" y="332" width="90" height="64" rx="6" fill="none" stroke="#9FD8D9"/>
         <rect x="42" y="346" width="86" height="48" rx="4" fill="#0F7C83" opacity=".7"/>
-        <text x="85" y="404" fill="#9FD8D9" font-size="11" text-anchor="middle">Depo</text>
+        <text x="85" y="404" fill="#9FD8D9" font-size="11" text-anchor="middle">Tank</text>
         <line x1="130" y1="378" x2="280" y2="378" stroke="#2EC4C6" stroke-width="4" opacity=".55"/>
         <g id="pump">
           <circle cx="305" cy="372" r="26" fill="#12424A" stroke="#9FD8D9" stroke-width="2"/>
           <g id="imp" class="imp"><path d="M305 372 L305 352 M305 372 L322 382 M305 372 L288 382" stroke="#D7ECEC" stroke-width="4" stroke-linecap="round"/></g>
           <circle id="led" cx="327" cy="350" r="5" fill="#5B6B6E"/>
         </g>
-        <text x="305" y="410" fill="#9FD8D9" font-size="11" text-anchor="middle">Hidrofor</text>
+        <text x="305" y="410" fill="#9FD8D9" font-size="11" text-anchor="middle">Booster pump</text>
         <line x1="331" y1="372" x2="436" y2="372" stroke="#2EC4C6" stroke-width="4" opacity=".55"/>
         <rect x="436" y="318" width="34" height="76" rx="14" fill="none" stroke="#9FD8D9" stroke-width="2"/>
         <rect id="ptwater" x="436" y="356" width="34" height="38" fill="#2EC4C6" opacity=".75" clip-path="url(#ptclip)"/>
-        <text x="453" y="410" fill="#9FD8D9" font-size="11" text-anchor="middle">Basınç tankı</text>
+        <text x="453" y="410" fill="#9FD8D9" font-size="11" text-anchor="middle">Pressure vessel</text>
         <!-- gauge -->
         <g id="gauge" transform="translate(196,340)">
           <path d="M-22 8 A24 24 0 1 1 22 8" fill="none" stroke="#1E5A62" stroke-width="6"/>
@@ -332,117 +332,117 @@ nav a.brand{border-bottom:none}
         </g>
       </svg>
       <div class="prog" id="prog"></div>
-      <div class="legend" style="margin-top:8px"><span><i style="background:var(--amber)"></i>Yanan pencere: sifon / musluk kullanımı</span><span><i style="background:var(--coral)"></i>Kırmızı damla: sızıntı (NABIZ görmez)</span><span><i style="background:var(--aqua)"></i>Kesikli hat: NABIZ'ın okuduğu tek veri</span></div>
+      <div class="legend" style="margin-top:8px"><span><i style="background:var(--amber)"></i>Lit window: toilet flush / tap in use</span><span><i style="background:var(--coral)"></i>Red drop: the leak (NABIZ cannot see it)</span><span><i style="background:var(--aqua)"></i>Dashed line: the only data NABIZ reads</span></div>
     </div>
 
     <div class="card">
-      <h3 class="livehead">NABIZ ne görüyor? <span class="livebadge"><i></i>CANLI</span></h3>
+      <h3 class="livehead">What does NABIZ see? <span class="livebadge"><i></i>LIVE</span></h3>
       <div class="live">
-        <div><span class="small">Pompa</span><b id="lv-pump">–</b></div>
-        <div><span class="small">Basınç</span><b id="lv-p">–</b></div>
-        <div><span class="small">Bu duruş</span><b id="lv-off">–</b></div>
+        <div><span class="small">Pump</span><b id="lv-pump">–</b></div>
+        <div><span class="small">Pressure</span><b id="lv-p">–</b></div>
+        <div><span class="small">This stop</span><b id="lv-off">–</b></div>
       </div>
       <ol class="steps" id="steps">
-        <li data-s="1"><b>Pompa durur.</b> Basınç tankı dolu, bina tanktaki suyla beslenir.</li>
-        <li data-s="2"><b>Basınç yavaşça düşer.</b> Su ya kullanılıyor ya da bir yerden sızıyor.</li>
-        <li data-s="3"><b>3 bar'da pompa çalışır</b> ve tankı yeniden doldurur.</li>
+        <li data-s="1"><b>The pump stops.</b> The pressure vessel is full and feeds the building.</li>
+        <li data-s="2"><b>Pressure slowly falls.</b> Water is either being used or leaking somewhere.</li>
+        <li data-s="3"><b>At 3 bar the pump runs</b> and refills the vessel.</li>
       </ol>
-      <div class="small" style="margin:12px 0 4px">Pompanın her duruşu kaç dakika sürdü? (biriken sayım)</div>
+      <div class="small" style="margin:12px 0 4px">How many minutes did each pump stop last? (running count)</div>
       <canvas id="hist" height="170"></canvas>
-      <p class="note" id="histnote">Sızıntı varsa duruşlar hep aynı uzunlukta olur ve tek bir sütun yükselir. Sızıntı yoksa duruşlar sifon ve musluk kullanımına göre dağınıktır.</p>
+      <p class="note" id="histnote">With a leak, stops are all the same length and a single bar grows. Without one, stops are scattered by flush and tap use.</p>
     </div>
   </div>
 
   <div class="card result" id="result" hidden></div>
 
   <details class="card" style="margin-top:18px">
-    <summary>Mühendis görünümü: 1. gecenin ham sinyali</summary>
-    <div class="legend"><span><i style="background:var(--aqua)"></i>Basınç (bar, 0,1 adımlı)</span><span><i style="background:var(--coral)"></i>Pompa çalışıyor</span><span><i style="background:var(--amber)"></i>Gece kullanımı</span></div>
+    <summary>Engineer's view: raw signal from night 1</summary>
+    <div class="legend"><span><i style="background:var(--aqua)"></i>Pressure (bar, 0.1 steps)</span><span><i style="background:var(--coral)"></i>Pump running</span><span><i style="background:var(--amber)"></i>Night use</span></div>
     <canvas id="night" height="240"></canvas>
-    <p class="note">00:00–05:00. Simülasyon; gerçek ölçüm değil. Python sürümü ve 260 koşuluk test: <code>scripts/run_leak.py</code>, ayrıntı <code>results/summary.md</code>.</p>
+    <p class="note">00:00–05:00. Simulation, not a real measurement. Python version and 260-run test: <code>scripts/run_leak.py</code>, details <code>results/summary.md</code>.</p>
   </details>
   <div class="grid g3" style="margin-top:18px" id="leakstats"></div>
 </div></section>
 
-<section class="view" id="depo"><div class="wrap">
-  <div class="tag">05 · Depo simülasyonu</div>
-  <h2>Takvim değişince sabit kural çöküyor, öğrenen sistem uyum sağlıyor</h2>
-  <p>36 kişilik bina, 10 m³ depo, 180 gün. Kesinti takvimi İzmir'deki gibi sıklaşıyor ve Ankara'daki gibi gündüze kayıyor; ayrıca habersiz kesintiler var <span class="pill">senaryo varsayımı</span>. Grafik, kesintiler her gün 08–22 olduktan sonraki bir haftayı gösterir.</p>
+<section class="view" id="tank-demo"><div class="wrap">
+  <div class="tag">05 · Tank simulation</div>
+  <h2>When the schedule changes, the fixed rule breaks down and the learning system adapts</h2>
+  <p>Building with 36 people, 10 m³ tank, 180 days. Cuts become more frequent as in İzmir and move to daytime as in Ankara; there are also unannounced cuts <span class="pill">scenario assumption</span>. The chart shows one week after cuts became daily, 08–22.</p>
   <div class="seg" id="pol" style="margin-bottom:10px"></div>
   <div class="card">
-    <div class="legend"><span><i style="background:rgba(228,87,46,.5)"></i>Şebekede su yok</span><span><i style="background:var(--aqua)"></i>Depo seviyesi (m³)</span><span><i style="background:var(--amber)"></i>Su yaşı (saat, sağ eksen)</span></div>
+    <div class="legend"><span><i style="background:rgba(228,87,46,.5)"></i>No mains water</span><span><i style="background:var(--aqua)"></i>Tank level (m³)</span><span><i style="background:var(--amber)"></i>Water age (hours, right axis)</span></div>
     <canvas id="week" height="260"></canvas>
   </div>
   <div class="card" style="margin-top:18px;overflow-x:auto">
-    <table id="kpi"><tr><th>Politika</th><th class="c">Ortalama su yaşı (sa)</th><th class="c">Susuz saat (166 gün)</th><th class="c">Ortalama seviye (m³)</th></tr></table>
-    <p class="note">20 senaryonun ortalaması. Dürüst okuma: NABIZ şamandıraya göre suyu %35 daha taze tutuyor ama birkaç susuz saat kabul ediyor; kurulumda girilen sabit takvime göre aynı tazelikte 6 kat daha az susuz saat veriyor; en iyi ayarlanmış sabit kurala göre fark küçük; ama o ayar ancak sonradan bilinebiliyor. Ayrıntı: <code>results/summary.md</code>.</p>
+    <table id="kpi"><tr><th>Policy</th><th class="c">Mean water age (h)</th><th class="c">Dry hours (166 days)</th><th class="c">Mean level (m³)</th></tr></table>
+    <p class="note">Mean of 20 scenarios. An honest reading: NABIZ keeps water 35% fresher than the float valve but accepts a few dry hours; at the same freshness it gives 6 times fewer dry hours than the fixed schedule set at installation; compared with the best-tuned fixed rule the gap is small, but that tuning is only known in hindsight. Details: <code>results/summary.md</code>.</p>
   </div>
 </div></section>
 
-<section class="view" id="fark"><div class="wrap">
-  <div class="tag">06 · Farkımız</div>
-  <h2>Kaçak alarmı yeni değil; debi, maliyet ve depo tazeliği yeni</h2>
+<section class="view" id="difference"><div class="wrap">
+  <div class="tag">06 · What is different</div>
+  <h2>Leak alarms are not new; flow, cost and tank freshness are</h2>
   <div class="card" style="overflow-x:auto">
   <table>
     <tr><th></th><th class="c">Grundfos SCALA2</th><th class="c">DAB Esybox</th><th class="c">Phyn Plus</th><th class="c">Keraflo Tanktronic</th><th class="c">Wilo SiBoost (SCADA)</th><th class="c"><b style="color:#fff">NABIZ</b></th></tr>
-    <tr><td>Kaçak var / yok</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td></tr>
-    <tr><td>Kaçak debisi ve TL/ay</td><td class="c">–</td><td class="c">–</td><td class="c">çap</td><td class="c">–</td><td class="c">?</td><td class="c">✓ (simülasyonda %10 hata)</td></tr>
-    <tr><td>Çok daireli bina ünitesi</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr>
-    <tr><td>Depo seviyesini kesinti riskine göre önerme</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">elle takvim</td><td class="c">–</td><td class="c">✓ öğrenir</td></tr>
-    <tr><td>Depo su yaşı</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td></tr>
-    <tr><td>Kaçak türü (boru / rezervuar)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">?</td><td class="c">✓ (simülasyonda %97)</td></tr>
+    <tr><td>Leak yes / no</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td></tr>
+    <tr><td>Leak rate and TL/month</td><td class="c">–</td><td class="c">–</td><td class="c">hole size</td><td class="c">–</td><td class="c">?</td><td class="c">✓ (10% error in simulation)</td></tr>
+    <tr><td>Unit for multi-apartment buildings</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr>
+    <tr><td>Suggests tank level from outage risk</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">manual schedule</td><td class="c">–</td><td class="c">✓ learns</td></tr>
+    <tr><td>Tank water age</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td></tr>
+    <tr><td>Leak type (pipe / cistern)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">?</td><td class="c">✓ (97% in simulation)</td></tr>
   </table>
-  <p class="note">Kaçak türü: boru kaçağı basınca bağlı akar (Q ∝ √p), rezervuar kaçağı darbeli ve basınçtan bağımsızdır; iki imza birlikte simülasyonda %97 doğrulukla ayırdı. Rezervuar çok küçük darbelerle doluyorsa doğruluk %63'e düşüyor; düzenekle doğrulanacak. ? = yayımlanmış bilgi yok, Wilo'ya soru. Kaynaklar: ürün kılavuzları, broşürler ve ürün sayfaları <sup>[7][10][11][14]</sup>.</p>
+  <p class="note">Leak type: a pipe leak depends on pressure (Q ∝ √p), a cistern leak is pulsed and independent of pressure; together the two signatures gave 97% accuracy in simulation. If the cistern refills in very small pulses, accuracy drops to 63%; to be verified on the rig. ? = no published information, a question for Wilo. Sources: product manuals, brochures and product pages <sup>[7][10][11][14]</sup>.</p>
   </div>
 </div></section>
 
-<section class="view" id="test"><div class="wrap">
-  <div class="tag">07 · Varsayımlar ve ilk test</div>
-  <h2>Neyi bildiğimizi, neyi bilmediğimizi açıkça yazıyoruz</h2>
+<section class="view" id="assumptions"><div class="wrap">
+  <div class="tag">07 · Assumptions and first test</div>
+  <h2>We state plainly what we know and what we do not</h2>
   <div class="card" style="overflow-x:auto">
   <table>
-    <tr><th>Varsayım</th><th>Durum</th><th>Nasıl sınanacak</th></tr>
-    <tr><td>Wilo kontrol ünitesi basınç, çalışma biti, kalkış sayacı veriyor</td><td><span class="pill ok">kılavuzda doğrulandı</span></td><td>SC2.0-Booster kılavuzu, Modbus tablosu <sup>[12]</sup></td></tr>
-    <tr><td>Kaçak, 0,1 bar ve gece kullanımı altında duruş süresinden ölçülebilir</td><td><span class="pill ok">simülasyonda evet</span></td><td>≥20 L/sa %100, 10 L/sa %85–90 tespit; %5 yanlış alarm. Finalde 12 V hidrofor düzeneğinde, teraziyle ölçülen gerçek debiye karşı.</td></tr>
-    <tr><td>Öğrenen seviye kontrolü sabit takvimden iyi</td><td><span class="pill ok">simülasyonda evet</span></td><td>Gerçek kesinti kaydı olan bir binada pilot.</td></tr>
-    <tr><td>Kaçak türü (boru / rezervuar) ayrılabilir</td><td><span class="pill ok">simülasyonda %97</span></td><td>Küçük rezervuar darbesinde %63. Finalde düzenekte gerçek klozet rezervuarı ve iğneli vanayla.</td></tr>
-    <tr><td>Veri buluttan seyrek gelse de (1 dk) kaçak bulunur</td><td><span class="pill ok">simülasyonda evet</span></td><td>Kalkış sayacıyla 5–50 L/sa'te tespit %88, debi hatası %5. Pompanın "çalışıyor" biti seyrek okununca kalkışları kaçırıyor (60 sn'de %6). Wilo-Monitor'un gerçek veri aralığı Wilo'dan öğrenilecek.</td></tr>
-    <tr><td>Site yönetimi bu kararları veri olmadan veriyor ve bu bilgi için ödemeye razı</td><td><span class="pill">doğrulanmadı</span></td><td>Site yöneticisi, sakin, tesisatçı ve bir Wilo bayisi/servisiyle mülakat.</td></tr>
-    <tr><td>Basit hidroforlu apartmanlar retrofit sensörle izlenebilir</td><td><span class="pill">doğrulanmadı</span></td><td>Wilo-Connect sensor LPWAN üçüncü taraf pompaları akım trafosuyla izliyor <sup>[15]</sup>; kalkış sayısını gönderip göndermediği Wilo'ya soru.</td></tr>
-    <tr><td>Wilo SiBoost'un kendi kaçak algılaması debi ve maliyet vermiyor</td><td><span class="pill">bilinmiyor</span></td><td>Yöntemi yayımlanmamış <sup>[14]</sup>. Wilo'ya ilk soru; veriyorsa NABIZ'ın katkısı depo kararı ve kaçak türüne kayar.</td></tr>
-    <tr><td>Yöntem frekans konvertörlü (SCe) sistemde de çalışır</td><td><span class="pill ok">simülasyonda evet</span></td><td>Sıfır debi eşiğinin altındaki kaçaklar ölçülüyor (10 L/sa ve üstü %100); üstündekiler "gece durmadı" diye büyük kaçak olarak işaretleniyor. Tür için SCe'ye ayrı model gerekiyor (%99). Gerçek eşik Wilo'dan öğrenilecek.</td></tr>
-    <tr><td>Basınç tankı havasını kaybedince tahmin bozulmaz</td><td><span class="pill ok">çözüm simülasyonda</span></td><td>1 bar kayıpta hata %34'e çıkıyor; pompa çalışma süresinden yeniden kalibrasyonla %3. Finalde modele eklenecek.</td></tr>
-    <tr><td>Kalabalık gecelerde de çalışır (saatte 3–5 kullanım)</td><td><span class="pill">kısmen</span></td><td>Tespit %73'e, yanlış alarm %10'a çıkıyor. 14 gecelik gözlem denenecek.</td></tr>
-    <tr><td>Çek valf sızıntısı bina kaçağından ayrılır</td><td><span class="pill">hayır</span></td><td>İkisi de "boru kaçağı" gibi görünür; raporda tesisatçıya ilk kontrol noktası olarak yazılır.</td></tr>
+    <tr><th>Assumption</th><th>Status</th><th>How it will be tested</th></tr>
+    <tr><td>The Wilo control unit provides pressure, running bit and start counter</td><td><span class="pill ok">confirmed in manual</span></td><td>SC2.0-Booster manual, Modbus table <sup>[12]</sup></td></tr>
+    <tr><td>A leak can be measured from stop time with 0.1 bar steps and night use</td><td><span class="pill ok">yes in simulation</span></td><td>Detection 100% at ≥20 L/h, 85–90% at 10 L/h; 5% false alarms. In the final, on a 12 V pump rig, against the true flow measured by weight.</td></tr>
+    <tr><td>Learning level control beats a fixed schedule</td><td><span class="pill ok">yes in simulation</span></td><td>Pilot in a building with a real outage record.</td></tr>
+    <tr><td>Leak type (pipe / cistern) can be told apart</td><td><span class="pill ok">97% in simulation</span></td><td>63% with small cistern pulses. In the final, on the rig with a real toilet cistern and a needle valve.</td></tr>
+    <tr><td>Leaks are found even with sparse cloud data (1 min)</td><td><span class="pill ok">yes in simulation</span></td><td>With the start counter: 88% detection and 5% flow error at 5–50 L/h. The pump's "running" bit misses starts when read sparsely (6% at 60 s). Wilo-Monitor's actual data interval is a question for Wilo.</td></tr>
+    <tr><td>Managers make these decisions without data and would pay for this information</td><td><span class="pill">not verified</span></td><td>Interviews with a building manager, a resident, a plumber and a Wilo dealer/service partner.</td></tr>
+    <tr><td>Buildings with simple pumps can be monitored with a retrofit sensor</td><td><span class="pill">not verified</span></td><td>Wilo-Connect sensor LPWAN monitors third-party pumps with a current transformer <sup>[15]</sup>; whether it sends the number of starts is a question for Wilo.</td></tr>
+    <tr><td>Wilo SiBoost's own leak detection does not give flow and cost</td><td><span class="pill">unknown</span></td><td>Its method is unpublished <sup>[14]</sup>. First question for Wilo; if it does, NABIZ's contribution shifts to the tank decision and leak type.</td></tr>
+    <tr><td>The method also works with frequency-converter (SCe) systems</td><td><span class="pill ok">yes in simulation</span></td><td>Leaks below the zero-flow threshold are measured (100% at 10 L/h and above); larger ones are flagged as a large leak because the pump "never stopped at night". Leak type needs a separate model for SCe (99%). The real threshold is a question for Wilo.</td></tr>
+    <tr><td>The estimate holds when the pressure vessel loses air</td><td><span class="pill ok">solved in simulation</span></td><td>With a 1 bar loss the error rises to 34%; recalibrating from pump run time brings it to 3%. To be added to the model in the final.</td></tr>
+    <tr><td>It also works on busy nights (3–5 uses per hour)</td><td><span class="pill">partly</span></td><td>Detection drops to 73% and false alarms rise to 10%. A 14-night observation window will be tried.</td></tr>
+    <tr><td>A leaking check valve can be told apart from a building leak</td><td><span class="pill">no</span></td><td>Both look like a "pipe leak"; the report lists it as the plumber's first check.</td></tr>
   </table>
   </div>
 </div></section>
 
-<section class="view" id="kaynak"><div class="wrap">
-  <div class="tag">Kaynaklar</div>
+<section class="view" id="sources"><div class="wrap">
+  <div class="tag">Sources</div>
   <ol class="src">
-    <li>Çalık O., tıpta uzmanlık tezi, Diyarbakır (özet) — <a href="https://acikbilim.yok.gov.tr/handle/20.500.12812/292765">YÖK Açık Bilim</a></li>
+    <li>Çalık O., medical specialty thesis, Diyarbakır (abstract, in Turkish) — <a href="https://acikbilim.yok.gov.tr/handle/20.500.12812/292765">YÖK Açık Bilim</a></li>
     <li>Aydın R., Atakav Y., Ç.Ü. Müh.-Mim. Fak. Dergisi 33(1), 2018 — <a href="https://dergipark.org.tr/en/pub/cukurovaummfd/article/420689">DergiPark</a></li>
     <li>İZSU, 06.02.2026 — <a href="https://izsu.gov.tr/haberler/tahtali-yukselise-gecti-gece-kesintileri-sona-erdi">izsu.gov.tr</a></li>
     <li>Habertürk / AA, 04.12.2025 — <a href="https://www.haberturk.com/baskentte-kontrollu-su-donemi-3842844">haberturk.com</a></li>
     <li>Wang G.S., Chen H.W., Water Sci. & Tech.: Water Supply 6(2), 2006 — doi:10.2166/ws.2006.046</li>
-    <li>İSKİ konut 1. kademe, Kasım 2026: su 44,63 + atıksu 22,28 = 66,91 TL/m³ (KDV hariç; İSKİ tarifesi her ay güncelleniyor) — <a href="https://www.endeks24.com/istanbul-da-suya-her-ay-zam-2027-de-de-surecek-tavan-yuzde-2">Endeks24, 19.11.2026</a></li>
-    <li>Keraflo Tanktronic broşürü 2022 — <a href="https://cdn.shopify.com/s/files/1/0620/6219/8980/files/Tanktronic-6p-Flyer-2022-ID-42803.pdf">PDF</a></li>
+    <li>İSKİ (Istanbul) residential tier 1, November 2026: water 44.63 + wastewater 22.28 = 66.91 TL/m³ (excl. VAT; the tariff is updated monthly) — <a href="https://www.endeks24.com/istanbul-da-suya-her-ay-zam-2027-de-de-surecek-tavan-yuzde-2">Endeks24, 19.11.2026</a></li>
+    <li>Keraflo Tanktronic brochure 2022 — <a href="https://cdn.shopify.com/s/files/1/0620/6219/8980/files/Tanktronic-6p-Flyer-2022-ID-42803.pdf">PDF</a></li>
     <li>Aydın, Atakav, Ceylan, Ç.Ü. Müh.-Mim. Fak. Dergisi 31(ÖS 2), 2016 — <a href="https://dergipark.org.tr/en/download/article-file/307763">DergiPark</a></li>
-    <li>Lejyoner Hastalığı Kontrol Usul ve Esasları Hakkında Yönetmelik, RG 29354 — <a href="https://hsgm.saglik.gov.tr/depo/birimler/mikrobiyoloji-referans-laboratuvarlari-ve-biyolojik-urunler-db/Dokumanlar/LEJYONER_HASTALIGI_KONTROL_USUL_VE_ESASLARI_YONETMELIK.pdf">PDF</a></li>
-    <li>Grundfos SCALA2 kılavuzu §10.3.4 — <a href="https://api.grundfos.com/literature/Grundfosliterature-5769057.pdf">PDF</a></li>
-    <li>DAB Esybox Pop kılavuzu §7.2.3.10 — <a href="https://www.dabpumps.com/sites/default/files/document/esybox_pop_dab_instruction_manual_web_version_multi_60231842.pdf">PDF</a></li>
-    <li>Wilo-Control SC2.0-Booster kılavuzu — <a href="https://cms.media.wilo.com/dcidocpfinder/wilo629451/7984526/wilo629451.pdf">PDF</a></li>
+    <li>Turkish regulation on Legionnaires' disease control, Official Gazette 29354 — <a href="https://hsgm.saglik.gov.tr/depo/birimler/mikrobiyoloji-referans-laboratuvarlari-ve-biyolojik-urunler-db/Dokumanlar/LEJYONER_HASTALIGI_KONTROL_USUL_VE_ESASLARI_YONETMELIK.pdf">PDF</a></li>
+    <li>Grundfos SCALA2 manual §10.3.4 — <a href="https://api.grundfos.com/literature/Grundfosliterature-5769057.pdf">PDF</a></li>
+    <li>DAB Esybox Pop manual §7.2.3.10 — <a href="https://www.dabpumps.com/sites/default/files/document/esybox_pop_dab_instruction_manual_web_version_multi_60231842.pdf">PDF</a></li>
+    <li>Wilo-Control SC2.0-Booster manual — <a href="https://cms.media.wilo.com/dcidocpfinder/wilo629451/7984526/wilo629451.pdf">PDF</a></li>
     <li>US EPA WaterSense, Fix a Leak Week — <a href="https://www3.epa.gov/watersense/pubs/fixleak.html">epa.gov</a></li>
-    <li>Wilo SiBoost2.0 Smart Helix VE ürün sayfası — <a href="https://wilo.com/il/en/Products/en/products/siboost2-0-smart-helix-ve_id495">wilo.com</a></li>
+    <li>Wilo SiBoost2.0 Smart Helix VE product page — <a href="https://wilo.com/il/en/Products/en/products/siboost2-0-smart-helix-ve_id495">wilo.com</a></li>
     <li>Wilo-Connect sensor LPWAN — <a href="https://wilo.com/at/de/Katalog/en/accessory/wilo-connect-sensor-lpwan">wilo.com</a></li>
-    <li>WiloCare servis broşürü — <a href="https://cms.media.wilo.com/cdndoc/wilo443711/4966228/wilo443711.pdf">PDF</a></li>
+    <li>WiloCare service brochure — <a href="https://cms.media.wilo.com/cdndoc/wilo443711/4966228/wilo443711.pdf">PDF</a></li>
     <li>Wilo Digital Solutions / Wilo-Monitor — <a href="https://wilo.com/gb/en/Digital-Energy/Digital-Solutions/">wilo.com</a></li>
-    <li>Wilo-Initial Jet System (basınç şalteri + diyaframlı tank) — <a href="https://wilo.com/gb/en/Products/en/products-expertise/wilo-initial-jet-system">wilo.com</a></li>
+    <li>Wilo-Initial Jet System (pressure switch + diaphragm tank) — <a href="https://wilo.com/gb/en/Products/en/products-expertise/wilo-initial-jet-system">wilo.com</a></li>
   </ol>
 </div></section>
 
-<footer><div class="wrap">NABIZ · Water AI Hackathon 2026 proje fikri · Bu sayfadaki sayısal sonuçlar simülasyondur, gerçek bina ölçümü değildir.</div></footer>
+<footer><div class="wrap">NABIZ · Water AI Hackathon 2026 project idea · The numbers on this page come from simulation, not from measurements in a real building.</div></footer>
 
 <script>
 // ---------- seeded RNG ----------
@@ -543,9 +543,9 @@ function setWin(w){if(w===litWin)return;if(litWin>=0)$('w'+litWin).classList.rem
 const PRESETS={none:{lph:0,kind:'pipe'},res20:{lph:20,kind:'reservoir'},pipe10:{lph:10,kind:'pipe'},pipe5:{lph:5,kind:'pipe'}};
 let S={preset:'res20',lph:20,kind:'reservoir',use:1.5,tank:24,seed:1};
 let SIM=null, play={t:0,speed:2400,running:true,last:0,done:false,shown:0};
-const tl=l=>l*24*30/1000*(44.63+22.28); // İSKİ konut 1. kademe, Kasım 2026, KDV hariç
-const f1=v=>v.toFixed(1).replace('.',',');
-const BTN={"pause": "<svg viewBox=\"0 0 24 24\"><path d=\"M6 5h4v14H6zM14 5h4v14h-4z\"/></svg>Durdur", "play": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 5l12 7-12 7z\"/></svg>Devam", "replay": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z\"/></svg>Baştan oynat"};
+const tl=l=>l*24*30/1000*(44.63+22.28); // İSKİ residential tier 1, November 2026, excl. VAT
+const f1=v=>v.toFixed(1);
+const BTN={"pause": "<svg viewBox=\"0 0 24 24\"><path d=\"M6 5h4v14H6zM14 5h4v14h-4z\"/></svg>Pause", "play": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 5l12 7-12 7z\"/></svg>Resume", "replay": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z\"/></svg>Replay"};
 function setPlay(k){$('play').innerHTML=BTN[k]}
 
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(o=>o.classList.remove('on'));bt.classList.add('on');cb(bt.dataset.v)})}
@@ -559,11 +559,11 @@ function buildSim(){
   SIM={b,cal,nights,e,done,naive,tmax:Math.max(...e.iv.map(x=>x.t),60)};
   play.t=0;play.done=false;play.shown=-1;$('result').hidden=true;
   $('leakmark').style.display=S.lph>0?'':'none';
-  $('leaklabel').textContent=S.kind==='reservoir'?'sızdıran klozet':'boru sızıntısı';
+  $('leaklabel').textContent=S.kind==='reservoir'?'leaking toilet':'pipe leak';
   $('nled').setAttribute('fill','#2EC4C6');
-  $('prog').innerHTML=Array.from({length:7},(_,k)=>`<span><i></i><em>${k+1}. gece</em></span>`).join('');
+  $('prog').innerHTML=Array.from({length:7},(_,k)=>`<span><i></i><em>Night ${k+1}</em></span>`).join('');
   drawNight(nights[0]);drawHist(0,false)}
-function fmtMin(s){return s<90?`${Math.round(s)} sn`:`${Math.round(s/60)} dk`}
+function fmtMin(s){return s<90?`${Math.round(s)} s`:`${Math.round(s/60)} min`}
 function frame(now){
   if(!SIM){requestAnimationFrame(frame);return}
   const dt=play.last?Math.min(0.1,(now-play.last)/1000):0;play.last=now;
@@ -572,11 +572,11 @@ function frame(now){
   const gi=Math.floor(play.t),j=Math.floor(gi/NIGHT_S),i=gi%NIGHT_S,n=SIM.nights[j];
   const p=n.P[i],run=n.R[i]===1;
   const hh=Math.floor(i/3600),mm=Math.floor(i%3600/60);
-  $('clock').textContent=`Gece ${j+1}/7 · 0${hh}:${String(mm).padStart(2,'0')}`;
+  $('clock').textContent=`Night ${j+1}/7 · 0${hh}:${String(mm).padStart(2,'0')}`;
   setGauge(p);setTank(p);setWin(n.win[i]);
   $('prog').querySelectorAll('i').forEach((el,k)=>{el.style.width=(k<j?100:k>j?0:100*i/NIGHT_S)+'%'});
   $('scene').classList.toggle('running',run);
-  $('lv-pump').textContent=run?'ÇALIŞIYOR':'duruyor';$('lv-pump').style.color=run?'#E4572E':'#2EC4C6';
+  $('lv-pump').textContent=run?'RUNNING':'stopped';$('lv-pump').style.color=run?'#E4572E':'#2EC4C6';
   $('lv-p').textContent=f1(p)+' bar';
   let st=0;if(!run){let k=i;while(k>0&&n.R[k-1]===0)k--;st=i-k}
   $('lv-off').textContent=run?'–':fmtMin(st);
@@ -597,37 +597,37 @@ function drawHist(count,reveal){
   for(let v=0;v<=ymax;v+=Math.max(1,Math.ceil(ymax/4))){const y=T+ph*(1-v/ymax);x.beginPath();x.moveTo(L,y);x.lineTo(w-6,y);x.stroke();x.fillText(v,6,y+4)}
   bins.forEach((v,k)=>{const bh=ph*v/ymax;x.fillStyle=clBins.has(k)?css('--aqua'):'#5B8A8F';x.fillRect(L+k*bwPx+1,T+ph-bh,Math.max(1,bwPx-2),bh)});
   x.fillStyle=css('--muted');const lab=Math.max(1,Math.ceil(nb/8));
-  for(let k=0;k<nb;k+=lab)x.fillText(`${k*bw}`,L+k*bwPx,h-8);x.fillText('dk',w-20,h-8);
-  $('histnote').textContent=reveal?(SIM.e.q>0?`Vurgulanan sütun: 7 gecede ${SIM.e.cl.length} duruş aynı uzunlukta (≈${Math.round(SIM.e.tmed/60)} dk) tekrar etti. Bu düzen sızıntının izi.`:`7 gecede ${SIM.e.n} duruş oldu ama uzunlukları dağınık; tekrar eden bir ritim yok.`)
-    :`${count} duruş sayıldı. Sızıntı varsa duruşlar hep aynı uzunlukta olur ve tek bir sütun yükselir; yoksa dağınık kalır.`}
+  for(let k=0;k<nb;k+=lab)x.fillText(`${k*bw}`,L+k*bwPx,h-8);x.fillText('min',w-24,h-8);
+  $('histnote').textContent=reveal?(SIM.e.q>0?`Highlighted bar: over 7 nights, ${SIM.e.cl.length} stops had the same length (≈${Math.round(SIM.e.tmed/60)} min). This pattern is the mark of a leak.`:`There were ${SIM.e.n} stops over 7 nights, but their lengths are scattered; no repeating rhythm.`)
+    :`${count} stops counted. With a leak, stops are all the same length and a single bar grows; without one they stay scattered.`}
 function finish(){play.done=true;play.running=false;setPlay('replay');$('nled').setAttribute('fill',SIM.e.q>0?'#E4572E':'#2EC4C6');
   play.shown=-1;drawHist(SIM.done.length,true);showResult()}
 function showResult(){const e=SIM.e,r=$('result');r.hidden=false;
-  const truth=S.lph>0?`${S.lph} L/sa, ${S.kind==='reservoir'?'klozet rezervuarı':'boru / bağlantı'}`:'sızıntı yok';
+  const truth=S.lph>0?`${S.lph} L/h, ${S.kind==='reservoir'?'toilet cistern':'pipe / joint'}`:'no leak';
   const ok=(e.q>0)===(S.lph>0)&&(!e.type||!S.lph||e.type.kind===S.kind);
   const tile=(k,v,sub,cls='')=>`<div class="kpi ${cls}"><span>${k}</span><b>${v}</b><small>${sub}</small></div>`;
   let head,tiles,advice;
   if(e.q>0){const m3=e.q*24*30/1000;
-    head=`Gece saatte ≈ ${f1(e.q)} L su sızıyor`;
-    tiles=tile('Sızıntı',`${f1(e.q)} L/sa`,'gece ortalaması','coral')+tile('Aylık kayıp',`${f1(m3)} m³`,`≈ ${Math.round(m3*1000/146)} kişinin günlük suyu`)
-      +tile('Aylık maliyet',`≈ ${Math.round(tl(e.q))} TL`,'İSKİ Kasım 2026, su + atıksu')
-      +tile('Olası kaynak',e.type?(e.type.kind==='reservoir'?'Klozet':'Boru / bağlantı'):'belirsiz',e.type?(e.type.p>=0.995?'model güveni %99+':`model güveni %${Math.round(e.type.p*100)}`):'model yüklenemedi')
-      +tile('Kanıt',`${e.cl.length} duruş`,`${e.nn} gecede ≈${Math.round(e.tmed/60)} dk ritim`);
-    advice=e.type&&e.type.kind==='reservoir'?'<b>Öneri:</b> Tesisatçı önce klozet rezervuarlarını kontrol etsin; basınç basamak basamak ve basınçtan bağımsız düşüyor, bu darbeli dolumun izi.'
-      :'<b>Öneri:</b> Tesisatçı görünür boruları ve bağlantıları kontrol etsin; sızıntı yüksek basınçta hızlanıyor, bu bir delik ya da gevşek bağlantının izi.';
-  }else{head='Düzenli bir sızıntı izi yok';
-    tiles=tile('Sızıntı','yok','tekrar eden ritim bulunmadı')+tile('Gece duruşu',`${e.n}`,'7 gecede toplam')+tile('Neden','dağınık','duruşlar sifon/musluğa göre değişiyor');
-    advice='<b>Öneri:</b> İşlem gerekmiyor. NABIZ her gece dinlemeye devam eder; ritim belirirse haber verir.'}
-  r.innerHTML=`<div class="reporthead"><div><div class="tag">Haftalık rapor · NABIZ'ın yöneticiye mesajı</div><h3>${head}</h3></div>
-    <span class="verdict ${ok?'ok':'bad'}">${ok?'Doğru tespit':'Hatalı tespit'}</span></div>
+    head=`≈ ${f1(e.q)} L of water leaks per hour at night`;
+    tiles=tile('Leak',`${f1(e.q)} L/h`,'night average','coral')+tile('Monthly loss',`${f1(m3)} m³`,`≈ daily water for ${Math.round(m3*1000/146)} people`)
+      +tile('Monthly cost',`≈ ${Math.round(tl(e.q))} TL`,'İSKİ November 2026, water + wastewater')
+      +tile('Likely source',e.type?(e.type.kind==='reservoir'?'Toilet':'Pipe / joint'):'unclear',e.type?(e.type.p>=0.995?'model confidence 99%+':`model confidence ${Math.round(e.type.p*100)}%`):'model not loaded')
+      +tile('Evidence',`${e.cl.length} stops`,`≈${Math.round(e.tmed/60)} min rhythm on ${e.nn} nights`);
+    advice=e.type&&e.type.kind==='reservoir'?'<b>Suggestion:</b> The plumber should check the toilet cisterns first; the pressure falls in steps and independently of its level, the mark of a pulsed refill.'
+      :'<b>Suggestion:</b> The plumber should check visible pipes and joints; the leak speeds up at higher pressure, the mark of a hole or a loose joint.';
+  }else{head='No sign of a steady leak';
+    tiles=tile('Leak','none','no repeating rhythm found')+tile('Night stops',`${e.n}`,'total over 7 nights')+tile('Pattern','scattered','stops vary with flush/tap use');
+    advice='<b>Suggestion:</b> No action needed. NABIZ keeps listening every night and will report if a rhythm appears.'}
+  r.innerHTML=`<div class="reporthead"><div><div class="tag">Weekly report · NABIZ's message to the manager</div><h3>${head}</h3></div>
+    <span class="verdict ${ok?'ok':'bad'}">${ok?'Correct':'Incorrect'}</span></div>
   <div class="kpis">${tiles}</div><p class="advice">${advice}</p>
-  <table><tr><th>Kim ne gördü?</th><th>Sonuç</th></tr>
-  <tr><td>Simülasyondaki gerçek durum <span class="small">(NABIZ bunu bilmiyor)</span></td><td>${truth}</td></tr>
-  <tr class="hl"><td>NABIZ: 7 gecenin duruş ritmi</td><td>${e.q>0?f1(e.q)+' L/sa'+(e.type?', '+(e.type.kind==='reservoir'?'klozet':'boru'):''):'sızıntı yok'}</td></tr>
-  <tr><td>Basit hesap: pompanın bastığı su / süre</td><td>${f1(SIM.naive)} L/sa <span class="small">gece kullanımını da sızıntı sayıyor</span></td></tr>
-  <tr><td>Pompanın kendi debi göstergesi</td><td>0 L/sa <span class="small">100 L/sa'lik adımla ölçüyor</span></td></tr></table>
-  <div class="reportfoot"><span class="note">Tek bir senaryo; şans payı var. 260 koşuluk test sonuçları aşağıda.</span>
-  <button class="btn icon" id="again"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Yeni gece verisi</button></div>`;
+  <table><tr><th>Who saw what?</th><th>Result</th></tr>
+  <tr><td>Ground truth in the simulation <span class="small">(NABIZ does not know this)</span></td><td>${truth}</td></tr>
+  <tr class="hl"><td>NABIZ: stop rhythm over 7 nights</td><td>${e.q>0?f1(e.q)+' L/h'+(e.type?', '+(e.type.kind==='reservoir'?'toilet':'pipe'):''):'no leak'}</td></tr>
+  <tr><td>Simple calculation: pumped water / time</td><td>${f1(SIM.naive)} L/h <span class="small">also counts night use as a leak</span></td></tr>
+  <tr><td>The pump's own flow reading</td><td>0 L/h <span class="small">measures in 100 L/h steps</span></td></tr></table>
+  <div class="reportfoot"><span class="note">A single scenario, so chance plays a part. Results of the 260-run test are below.</span>
+  <button class="btn icon" id="again"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>New night data</button></div>`;
   $('again').onclick=()=>{S.seed++;buildSim();play.running=true;setPlay('pause')}}
 
 // ---------- controls ----------
@@ -641,21 +641,21 @@ $('use').oninput=e=>{$('v-use').textContent=(+e.target.value).toFixed(1)};$('use
 $('play').onclick=()=>{if(play.done){play.t=0;play.done=false;play.shown=-1;$('result').hidden=true}
   play.running=!play.running;setPlay(play.running?'pause':'play')};
 $('skip').onclick=()=>{play.t=7*NIGHT_S-1;finish()};
-document.querySelector('#kacak details').addEventListener('toggle',()=>SIM&&drawNight(SIM.nights[0]));
+document.querySelector('#leak-demo details').addEventListener('toggle',()=>SIM&&drawNight(SIM.nights[0]));
 // start playing when the section scrolls into view
 new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!play.started){play.started=true;play.running=true}}),{threshold:.3}).observe($('scene'));
 play.running=false;
 
 // ---------- results from Python ----------
 let TANK=null,TRACE=null,pol=null;
-const POLS=['Şamandıra (hep dolu)','Sabit takvim (kurulumda girilen)','NABIZ (taban 18 sa)'];
+const POLS=['Float valve (always full)','Fixed schedule (set at installation)','NABIZ (18 h base)'];
 function drawWeek(){if(!TRACE)return;const c=$('week');c.height=260;const{x,w,h}=setup(c);
   const L=40,Rr=40,T=10,B=26,pw=w-L-Rr,ph=h-T-B,d=TRACE[pol],N=d.level_l.length,X=i=>L+pw*i/N;
   const Y=v=>T+ph*(1-v/10.5),Ya=v=>T+ph*(1-v/60);
   x.fillStyle='rgba(228,87,46,.18)';{const so=TRACE.supply_on;let i=0;while(i<N){if(!so[i]){let j=i;while(j<N&&!so[j])j++;x.fillRect(X(i),T,X(j)-X(i),ph);i=j}else i++}}
   x.fillStyle=css('--muted');x.font='11px system-ui';x.strokeStyle='rgba(159,216,217,.15)';
   for(let v=0;v<=10;v+=2){x.beginPath();x.moveTo(L,Y(v));x.lineTo(w-Rr,Y(v));x.stroke();x.fillText(v,L-18,Y(v)+4);x.fillText(v*6,w-Rr+6,Ya(v*6)+4)}
-  for(let dd=0;dd<=7;dd++)x.fillText(`gün ${TRACE.start_day+dd}`,X(dd*24)-16,h-8);
+  for(let dd=0;dd<=7;dd++)x.fillText(`day ${TRACE.start_day+dd}`,X(dd*24)-16,h-8);
   const line=(arr,f,col)=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();arr.forEach((v,i)=>i?x.lineTo(X(i),f(v)):x.moveTo(X(i),f(v)));x.stroke()};
   line(d.level_l,v=>Y(v/1000),css('--aqua'));line(d.age_h,Ya,css('--amber'))}
 async function loadResults(){
@@ -668,13 +668,13 @@ async function loadResults(){
       tr2.innerHTML=`<td>${r.policy}</td><td class="c">${r.mean_age_h.toFixed(1)}</td><td class="c">${r.dry_hours.toFixed(1)}</td><td class="c">${(r.mean_level_l/1000).toFixed(1)}</td>`;tb.appendChild(tr2)});
     TM=lk.type_model||null;
     const ls=$('leakstats');
-    [[`${lk.min_leak_lph_90pct_detection} L/sa`,'%90+ tespit edilen en küçük kaçak (7 gece, test kümesi)'],
-     [`%${Math.round(lk.mape_detected*100)}`,'Tespit edilen kaçaklarda debi hatası. Basit yöntem: %'+Math.round(lk.naive_pumped_mape*100)],
-     [`%${Math.round(lk.type_accuracy_detected*100)}`,'Kaçak türü (boru / rezervuar) doğruluğu, tespit edilen kaçaklarda'],
-     [`%${Math.round(lk.false_alarm_rate_no_leak*100)}`,'Kaçak yokken yanlış alarm (20 test binası)']]
+    [[`${lk.min_leak_lph_90pct_detection} L/h`,'Smallest leak with 90%+ detection (7 nights, test set)'],
+     [`${Math.round(lk.mape_detected*100)}%`,'Flow error on detected leaks. Simple method: '+Math.round(lk.naive_pumped_mape*100)+'%'],
+     [`${Math.round(lk.type_accuracy_detected*100)}%`,'Leak type (pipe / cistern) accuracy on detected leaks'],
+     [`${Math.round(lk.false_alarm_rate_no_leak*100)}%`,'False alarms with no leak (20 test buildings)']]
      .forEach(([v,t2])=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="big">${v}</div><div class="small">${t2}</div>`;ls.appendChild(d)});
-    $('st-leak').textContent=`${lk.n_test_runs} test koşusu`;
-  }catch(e){$('depo').querySelector('p').insertAdjacentHTML('afterend','<p class="pill">Sonuç dosyaları yüklenemedi. Sayfayı bir web sunucusundan açın.</p>')}
+    $('st-leak').textContent=`${lk.n_test_runs} test runs`;
+  }catch(e){$('tank-demo').querySelector('p').insertAdjacentHTML('afterend','<p class="pill">Result files could not be loaded. Open the page from a web server.</p>')}
 }
 window.addEventListener('resize',()=>{if(SIM){play.shown=-1;drawNight(SIM.nights[0])}drawWeek()});
 setPlay('pause');
@@ -688,19 +688,21 @@ loadResults().finally(()=>{buildSim();requestAnimationFrame(frame)});
   views.forEach((v,i)=>{
     const prev=views[i-1],next=views[i+1],wrap=v.querySelector('.wrap');
     if(!wrap)return;
-    const pg=document.createElement('nav');pg.className='pager';pg.setAttribute('aria-label','Bölümler arası geçiş');
+    const pg=document.createElement('nav');pg.className='pager';pg.setAttribute('aria-label','Move between sections');
     pg.style.cssText='position:static;background:none;backdrop-filter:none;border-bottom:none';
-    pg.innerHTML=(prev?`<a href="#${prev.id}">← Önceki<b>${title(prev.id)}</b></a>`:'')+(next?`<a class="next" href="#${next.id}">Sonraki →<b>${title(next.id)}</b></a>`:'');
+    pg.innerHTML=(prev?`<a href="#${prev.id}">← Previous<b>${title(prev.id)}</b></a>`:'')+(next?`<a class="next" href="#${next.id}">Next →<b>${title(next.id)}</b></a>`:'');
     wrap.appendChild(pg);
   });
+  // old section links keep working
+  const OLD={genel:'overview',kim:'users',cozum:'solution',kacak:'leak-demo',depo:'tank-demo',fark:'difference',test:'assumptions',kaynak:'sources'};
   function route(){
-    let id=(location.hash||'').slice(1);
-    if(!views.some(v=>v.id===id))id='genel';
+    let id=(location.hash||'').slice(1);id=OLD[id]||id;
+    if(!views.some(v=>v.id===id))id='overview';
     views.forEach(v=>v.classList.toggle('active',v.id===id));
     links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);
       if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
     window.scrollTo(0,0);
-    document.title=(id==='genel'?'':title(id)+' · ')+'NABIZ';
+    document.title=(id==='overview'?'':title(id)+' · ')+'NABIZ';
     // canvases measure their width: redraw once the view is visible
     requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
   }
@@ -709,14 +711,14 @@ loadResults().finally(()=>{buildSim();requestAnimationFrame(frame)});
 })();
 </script>
 <script>
-/* Telefon sürümü: sekme menüsü ve tablolar */
+/* Phone version: tab menu and tables */
 (function(){
   const nav=document.querySelector('body>nav'),wrap=nav.querySelector('.wrap'),brand=wrap.querySelector('.brand');
   const cur=document.createElement('span');cur.className='cur';
-  const btn=document.createElement('button');btn.className='menu-btn';btn.type='button';btn.textContent='☰ Bölümler';btn.setAttribute('aria-expanded','false');
+  const btn=document.createElement('button');btn.className='menu-btn';btn.type='button';btn.textContent='☰ Sections';btn.setAttribute('aria-expanded','false');
   brand.after(cur,btn);
-  btn.onclick=()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕ Kapat':'☰ Bölümler'};
-  function sync(){const a=wrap.querySelector('a.on');cur.textContent=a?a.textContent:'';nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Bölümler'}
+  btn.onclick=()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕ Close':'☰ Sections'};
+  function sync(){const a=wrap.querySelector('a.on');cur.textContent=a?a.textContent:'';nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰ Sections'}
   addEventListener('hashchange',sync);sync();
   document.querySelectorAll('section.view table').forEach(t=>{
     const rows=[...t.rows];if(rows.length<2)return;

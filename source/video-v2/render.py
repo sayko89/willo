@@ -14,5 +14,5 @@ async def main():
             ff.stdin.write(base64.b64decode(d[23:]))
             if f%600==0: print(f,N,round(time.time()-t0),flush=True)
         ff.stdin.close(); rc=ff.wait(); await b.close()
-        if rc==0: os.rename('tmp_nabiz_v2.mp4','Periapsis_NABIZ_Video_v2.mp4'); print('done',round(time.time()-t0))
+        if rc==0: os.rename('tmp_nabiz_v2.mp4','NABIZ_Video.mp4'); print('done',round(time.time()-t0))
 asyncio.run(main())

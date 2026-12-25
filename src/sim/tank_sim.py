@@ -1,10 +1,10 @@
-"""Apartment storage tank ("Taze Depo") simulator: hourly, with supply interruptions.
+"""Apartment storage tank ("Fresh Tank") simulator: hourly, with supply interruptions.
 
 Compares fill policies on two goals that pull against each other:
 - freshness: age of the water delivered from the tank (fully mixed model, EPANET "MIXED")
 - security: hours in which the tank cannot meet demand during a supply cut
 
-All numbers are assumptions [V] unless marked [K]; see docs/taze-depo-validation.md.
+All numbers are assumptions [V] unless marked [K]; see docs/fresh-tank-validation.md.
 """
 from __future__ import annotations
 
@@ -50,9 +50,9 @@ def make_supply(days: int, rng: np.random.Generator) -> tuple[np.ndarray, list[d
     unannounced cuts are assumptions [V]."""
     on = np.ones(days * 24, dtype=bool)
     phases = [
-        {"days": (0, 60), "every": 3, "start": 23, "hours": 6, "label": "3 günde 1, 23-05"},
-        {"days": (60, 120), "every": 2, "start": 9, "hours": 12, "label": "2 günde 1, 09-21"},
-        {"days": (120, days), "every": 1, "start": 8, "hours": 14, "label": "her gün, 08-22"},
+        {"days": (0, 60), "every": 3, "start": 23, "hours": 6, "label": "every 3rd day, 23-05"},
+        {"days": (60, 120), "every": 2, "start": 9, "hours": 12, "label": "every 2nd day, 09-21"},
+        {"days": (120, days), "every": 1, "start": 8, "hours": 14, "label": "every day, 08-22"},
     ]
     for ph in phases:
         for day in range(*ph["days"]):
@@ -71,7 +71,7 @@ def make_supply(days: int, rng: np.random.Generator) -> tuple[np.ndarray, list[d
 
 class Float:
     """Today: float valve keeps the tank full."""
-    name = "Şamandıra (hep dolu)"
+    name = "Float valve (always full)"
 
     def target(self, t, hist, b):
         return b.capacity_l
@@ -82,7 +82,7 @@ class FixedDay:
 
     def __init__(self, k: float = 1.0):
         self.k = k
-        self.name = f"Sabit kural ({k:g} günlük)"
+        self.name = f"Fixed rule ({k:g}-day)"
 
     def target(self, t, hist, b):
         return self.k * b.daily_l
@@ -91,7 +91,7 @@ class FixedDay:
 class FixedSchedule:
     """Timer configured once at install (Tanktronic-like): fill up before the
     outage schedule known at that time (every 3rd day from 23:00), else 1 day."""
-    name = "Sabit takvim (kurulumda girilen)"
+    name = "Fixed schedule (set at installation)"
 
     def target(self, t, hist, b):
         day, hour = divmod(t, 24)
@@ -112,7 +112,7 @@ class Nabiz:
     def __init__(self, window_d: int = 10, p_cut: float = 0.25, q: float = 90,
                  base_h: int = 12, lead_h: int = 8):
         self.window_d, self.p_cut, self.q, self.base_h, self.lead_h = window_d, p_cut, q, base_h, lead_h
-        self.name = f"NABIZ (taban {base_h} sa)"
+        self.name = f"NABIZ ({base_h} h base)"
 
     def target(self, t, hist, b):
         if t < 48:
