@@ -1,4 +1,4 @@
-<p align="center"><img src="site/assets/nabiz-water.png" alt="NABIZ logo: a water drop on an orbit, Water AI Hackathon 2026" width="520"></p>
+
 
 <p align="center">
   <a href="https://sayko89.github.io/willo/"><img src="docs/img/banner.svg" alt="NABIZ — The booster pump in the basement already takes the building's water pulse" width="100%"></a>
